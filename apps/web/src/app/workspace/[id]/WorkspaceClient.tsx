@@ -43,6 +43,7 @@ export function WorkspaceClient({ roadmapItem, projectId }: WorkspaceClientProps
   const [reviewData, setReviewData] = useState<any>(null)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [confidential, setConfidential] = useState(false)
+  const [generatedRoadmap, setGeneratedRoadmap] = useState<any | null>(null)
 
   // Map templates based on challenge title for high-fidelity interactive details
   const getChallengeContext = (title: string) => {
@@ -151,6 +152,18 @@ Output Format Matrix:
     setIsSubmitting(true)
     setSubmitStep(1) // Show AI analyzing animation
 
+    // Fetch previous score
+    let prevScore = 42
+    try {
+      const scoreRes = await fetch('/api/readiness/me')
+      if (scoreRes.ok) {
+        const scoreJson = await scoreRes.json()
+        prevScore = Math.round((scoreJson.composite > 1 ? scoreJson.composite / 100 : scoreJson.composite) * 100)
+      }
+    } catch (e) {
+      console.error('Failed to fetch previous score', e)
+    }
+
     // Simulate multi-step AI Review process
     const steps = [
       'Orchestrating AI Reviewer node...',
@@ -183,6 +196,52 @@ Output Format Matrix:
         const result = await response.json()
         if (result.success) {
           setReviewData(result.review)
+          
+          // Fetch new score to calculate delta and weakest dimension
+          let newScore = prevScore
+          let weakestDimension = 'Foundations'
+          try {
+            const scoreRes = await fetch('/api/readiness/me')
+            if (scoreRes.ok) {
+              const scoreJson = await scoreRes.json()
+              newScore = Math.round((scoreJson.composite > 1 ? scoreJson.composite / 100 : scoreJson.composite) * 100)
+              
+              const subscores = scoreJson.subscores || scoreJson.dimensions || {}
+              let minScore = 999
+              for (const [dim, val] of Object.entries(subscores)) {
+                const numericVal = typeof val === 'number' ? val : 0
+                if (numericVal < minScore) {
+                  minScore = numericVal
+                  weakestDimension = dim
+                }
+              }
+            }
+          } catch (e) {
+            console.error('Failed to fetch post-submit score data', e)
+          }
+
+          // Generate Agentic Roadmap
+          try {
+            const roadmapRes = await fetch('/api/ai/generate-roadmap', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                previousScore: prevScore,
+                newScore: newScore,
+                weakestDimension: weakestDimension,
+                completedChallenge: roadmapItem.title
+              })
+            })
+            if (roadmapRes.ok) {
+              const roadmapJson = await roadmapRes.json()
+              setGeneratedRoadmap(roadmapJson)
+            }
+          } catch (e) {
+            console.error('Failed to generate agentic roadmap', e)
+          }
+
           setSubmitStep(2) // Transition to review report
         } else {
           setErrorMsg(result.error || 'Failed to submit solution')
@@ -207,6 +266,7 @@ Output Format Matrix:
     setFile(null)
     setSubmitStep(0)
     setReviewData(null)
+    setGeneratedRoadmap(null)
   }
 
   if (submitStep === 1) {
@@ -299,6 +359,43 @@ Output Format Matrix:
               </div>
             </div>
           </div>
+
+          {/* Agentic Improvement Roadmap */}
+          {generatedRoadmap && (
+            <div className="mt-6 pt-6 border-t border-border-secondary flex flex-col gap-4">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#2B5FFF]" />
+                <h4 className="text-xs font-mono text-text-primary uppercase tracking-wider font-bold">
+                  AGENTIC_IMPROVEMENT_ROADMAP
+                </h4>
+              </div>
+              <p className="text-xs text-text-secondary leading-relaxed bg-bg-panel border border-border-primary p-3.5 rounded-md italic">
+                "{generatedRoadmap.rationale}"
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-1">
+                {(generatedRoadmap.steps || []).map((step: any, idx: number) => (
+                  <div key={idx} className="bg-bg-panel border border-border-primary rounded-md p-4 flex flex-col justify-between gap-3 hover:border-[#2B5FFF]/40 transition-colors">
+                    <div className="flex flex-col gap-1">
+                      <span className="text-[10px] font-mono text-[#E1562A] font-bold">
+                        STEP_0{step.step || idx + 1}
+                      </span>
+                      <h5 className="text-xs font-bold text-text-primary mt-0.5 leading-snug">
+                        {step.action}
+                      </h5>
+                    </div>
+                    <div className="flex flex-col gap-1.5 pt-2 border-t border-border-secondary/60">
+                      <span className="text-[9px] font-mono font-bold bg-[#2B5FFF]/15 border border-[#2B5FFF]/20 text-[#2B5FFF] px-2 py-0.5 rounded self-start uppercase">
+                        {step.dimension}
+                      </span>
+                      <p className="text-[10px] text-text-secondary leading-normal">
+                        {step.why}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Artifact Details */}
           <div className="mt-4 pt-4 border-t border-border-secondary flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono text-text-secondary">

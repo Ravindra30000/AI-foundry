@@ -39,6 +39,7 @@ export function MentorClient({ userId, initialThreads }: MentorClientProps) {
   const [isStreaming, setIsStreaming] = useState(false)
   const [streamedText, setStreamedText] = useState('')
   const [streamedAttribution, setStreamedAttribution] = useState<string | null>(null)
+  const [activeTool, setActiveTool] = useState<string | null>(null)
   
   // Modals/Creation state
   const [showCreateModal, setShowCreateModal] = useState(false)
@@ -142,6 +143,7 @@ export function MentorClient({ userId, initialThreads }: MentorClientProps) {
     setIsStreaming(true)
     setStreamedText('')
     setStreamedAttribution(null)
+    setActiveTool(null)
 
     // Add local user message immediately
     const tempUserMsg: Message = {
@@ -194,11 +196,15 @@ export function MentorClient({ userId, initialThreads }: MentorClientProps) {
               const parsed = JSON.parse(dataStr)
               
               if (currentEvent === 'token') {
+                setActiveTool(null)
                 fullMentorResponse += parsed.delta
                 setStreamedText(fullMentorResponse)
               } else if (currentEvent === 'signal') {
                 setStreamedAttribution(parsed.attribution)
+              } else if (currentEvent === 'agent_action') {
+                setActiveTool(parsed.tool)
               } else if (currentEvent === 'fallback') {
+                setActiveTool(null)
                 fullMentorResponse = parsed.message
                 setStreamedText(fullMentorResponse)
               }
@@ -248,6 +254,7 @@ export function MentorClient({ userId, initialThreads }: MentorClientProps) {
       setIsStreaming(false)
       setStreamedText('')
       setStreamedAttribution(null)
+      setActiveTool(null)
     }
   }
 
@@ -413,7 +420,7 @@ export function MentorClient({ userId, initialThreads }: MentorClientProps) {
               ))}
 
               {/* Active Stream Response */}
-              {isStreaming && streamedText && (
+              {isStreaming && (streamedText || activeTool) && (
                 <div className="max-w-3xl w-full p-6 border self-start bg-bg-surface/20 border-border-secondary">
                   <div className="flex items-center gap-2 mb-3 pb-2 border-b border-border-secondary">
                     <div className="w-5 h-5 flex items-center justify-center rounded-[3px] bg-[#2B5FFF]/20 text-[#2B5FFF]">
@@ -423,12 +430,22 @@ export function MentorClient({ userId, initialThreads }: MentorClientProps) {
                       AI MENTOR
                     </span>
                     <span className="ml-auto text-[9px] font-mono tracking-widest text-white bg-[#E1562A] px-1.5 py-0.5 rounded-[2px] uppercase animate-pulse">
-                      Streaming
+                      {activeTool ? 'Tool Executing' : 'Streaming'}
                     </span>
                   </div>
-                  <div className="text-xs font-mono text-text-primary leading-relaxed whitespace-pre-line">
-                    {renderMessageContent(streamedText)}
-                  </div>
+                  
+                  {activeTool && (
+                    <div className="flex items-center gap-2 mb-4 px-3 py-2 bg-[#2B5FFF]/10 border border-[#2B5FFF]/20 text-[#2B5FFF] text-[10px] font-mono rounded">
+                      <span className="animate-pulse">🔍</span>
+                      <span>Agent calling database tool: <strong className="font-bold">{activeTool}</strong>...</span>
+                    </div>
+                  )}
+
+                  {streamedText && (
+                    <div className="text-xs font-mono text-text-primary leading-relaxed whitespace-pre-line">
+                      {renderMessageContent(streamedText)}
+                    </div>
+                  )}
                 </div>
               )}
 

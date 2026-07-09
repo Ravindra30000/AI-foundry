@@ -83,6 +83,153 @@ class HolisticScoreInput(BaseModel):
     artifact_id: str
     submission_text: str
 
+class RoadmapInput(BaseModel):
+    user_id: str
+    previous_score: float
+    new_score: float
+    weakest_dimension: str
+    completed_challenge: str
+
+# =========================================================================
+# Agent Tools Declaration for Gemini Function Calling
+# =========================================================================
+
+AGENT_TOOLS = [
+    {
+        "name": "get_user_readiness_score",
+        "description": (
+            "Fetches the user's current AI readiness composite score, level, "
+            "and confidence interval from the database. Call this to ground "
+            "advice in the user's actual measured capability."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": []
+        }
+    },
+    {
+        "name": "get_weakest_dimensions",
+        "description": (
+            "Returns the user's 3 lowest-scoring capability dimensions with their "
+            "scores. Use this to recommend targeted improvement areas."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": []
+        }
+    },
+    {
+        "name": "get_latest_artifact",
+        "description": (
+            "Retrieves the user's most recently submitted artifact — the solution "
+            "text and AI review result. Use this to give feedback grounded in what "
+            "the user actually submitted."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": []
+        }
+    },
+    {
+        "name": "suggest_next_challenge",
+        "description": (
+            "Given the user's current score profile, suggests the single best "
+            "next challenge they should work on for maximum capability gain."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "weakest_dimension": {
+                    "type": "string",
+                    "description": "The name of the weakest capability dimension."
+                }
+            },
+            "required": ["weakest_dimension"]
+        }
+    }
+]
+
+def execute_tool_call(tool_name: str, tool_args: dict, user_id: str, db: Session) -> str:
+    """
+    Dispatcher: runs the requested tool and returns a string result
+    that gets fed back to Gemini as the tool response.
+    """
+    try:
+        if tool_name == "get_user_readiness_score":
+            score_row = db.execute(
+                text("SELECT composite, ci_low, ci_high, level FROM readiness.scores WHERE profile_id = :uid"),
+                {"uid": user_id}
+            ).fetchone()
+            if score_row:
+                return (
+                    f"Composite Score: {float(score_row.composite):.1f}/100 | "
+                    f"Level: {score_row.level} | "
+                    f"95% CI: [{float(score_row.ci_low):.1f}, {float(score_row.ci_high):.1f}]"
+                )
+            return "No score recorded yet (cold start). Score: 50.0, Level: L1 (Exploring)"
+
+        elif tool_name == "get_weakest_dimensions":
+            snap = db.execute(
+                text("SELECT dna FROM readiness.snapshots WHERE profile_id = :uid ORDER BY created_at DESC LIMIT 1"),
+                {"uid": user_id}
+            ).fetchone()
+            if snap and snap[0]:
+                dna = snap[0]
+                if isinstance(dna, str):
+                    dna = json.loads(dna)
+                dims = dna.get("dimensions", {})
+                sorted_dims = sorted(dims.items(), key=lambda x: x[1].get("score", 50))
+                bottom3 = sorted_dims[:3]
+                return "\n".join([f"- {d}: {v.get('score', 50):.1f}/100" for d, v in bottom3])
+            return "Dimension data not available yet."
+
+        elif tool_name == "get_latest_artifact":
+            row = db.execute(
+                text("""
+                    SELECT a.solution_text, a.review_result
+                    FROM work.artifacts a
+                    JOIN work.challenge_attempts ca ON a.attempt_id = ca.id
+                    WHERE ca.user_id = :uid
+                    ORDER BY a.created_at DESC LIMIT 1
+                """),
+                {"uid": user_id}
+            ).fetchone()
+            if row:
+                review = row[1]
+                if isinstance(review, str):
+                    review = json.loads(review or '{}')
+                elif not review:
+                    review = {}
+                score = review.get("score", "N/A")
+                strengths = ", ".join(review.get("strengths", [])[:2])
+                return (
+                    f"Last submission score: {score}/100. "
+                    f"Strengths: {strengths}. "
+                    f"Text snippet: {str(row[0])[:200]}..."
+                )
+            return "No artifact submissions found yet."
+
+        elif tool_name == "suggest_next_challenge":
+            weakest = tool_args.get("weakest_dimension", "Foundations")
+            CHALLENGE_MAP = {
+                "Foundations": "Structured Schema Extraction — practice extracting typed data from unstructured text",
+                "Prompting & Direction": "Multi-Agent API Pipelines — chain API calls with explicit memory and retry logic",
+                "Automation & Leverage": "High-Volume Campaign Pipeline — automate 50 task variations in a single script",
+                "Judgment & Decision-Making": "Critical Code Audit & Safety Gates — enforce safety validators before any output",
+                "Ethics, Safety & Governance": "Governance & Output Compliance — audit LLM output against regulatory rules",
+            }
+            suggestion = CHALLENGE_MAP.get(weakest, "Structured Schema Extraction")
+            return f"Recommended next challenge: {suggestion}"
+
+    except Exception as e:
+        logger.error(f"Tool execution error [{tool_name}]: {e}")
+        return f"Tool {tool_name} returned an error: {str(e)}"
+
+    return f"Unknown tool: {tool_name}"
+
 # =========================================================================
 # S-10 MENTOR: Thread / Message Endpoints
 # =========================================================================
@@ -312,25 +459,63 @@ async def sse_mentor_generator(thread_id: str, user_id: str, message_text: str, 
     try:
         model = genai.GenerativeModel(
             model_name=config.GEMINI_MODEL,
-            system_instruction=system_prompt
+            system_instruction=system_prompt,
+            tools=AGENT_TOOLS
         )
         
-        # Call Gemini in streaming mode
-        gemini_response = model.generate_content(message_text, stream=True)
+        chat = model.start_chat(enable_automatic_function_calling=False)
+        response = chat.send_message(message_text)
         
-        for chunk in gemini_response:
-            text_chunk = chunk.text
-            if text_chunk:
-                response_started = True
-                full_response_text += text_chunk
-                yield f"event: token\ndata: {json.dumps({'delta': text_chunk})}\n\n"
+        MAX_TOOL_ROUNDS = 5
+        rounds = 0
+        
+        while rounds < MAX_TOOL_ROUNDS:
+            # Detect function calls in response parts
+            function_calls = [part.function_call for part in response.candidates[0].content.parts if part.function_call]
+            
+            if function_calls:
+                fn_call = function_calls[0]
+                tool_name = fn_call.name
+                tool_args = dict(fn_call.args)
+                
+                logger.info(f"Agent executing tool: {tool_name} with args {tool_args} for user {user_id}")
+                
+                # Emit agent action telemetry to client UI
+                yield f"event: agent_action\ndata: {json.dumps({'tool': tool_name})}\n\n"
+                
+                # Run the actual tool implementation
+                tool_result = execute_tool_call(tool_name, tool_args, user_id, db)
+                
+                # Feed response back to model
+                response = chat.send_message(
+                    genai.protos.Content(
+                        parts=[
+                            genai.protos.Part(
+                                function_response=genai.protos.FunctionResponse(
+                                    name=tool_name,
+                                    response={"result": tool_result}
+                                )
+                            )
+                        ]
+                    )
+                )
+                rounds += 1
+            else:
+                # final response text received
+                text_content = response.text
+                if text_content:
+                    response_started = True
+                    full_response_text = text_content
+                    # Split into lines/paragraphs or yield as single token chunk to trigger UI print
+                    yield f"event: token\ndata: {json.dumps({'delta': text_content})}\n\n"
+                break
                 
     except Exception as gemini_err:
-        logger.error(f"Gemini streaming failed: {gemini_err}")
+        logger.error(f"Gemini agentic loop failed: {gemini_err}", exc_info=True)
         if not response_started:
-            # Send fallback SSE event if we failed before streaming any tokens
             yield f"event: fallback\ndata: {json.dumps({'type': 'kb_answer', 'message': 'The AI Mentor is currently offline or busy. Precompile your regex patterns outside processing loops for a performance gain.'})}\n\n"
             full_response_text = "The AI Mentor is currently offline or busy. Precompile your regex patterns outside processing loops for a performance gain."
+
 
     # Save mentor response to database
     if full_response_text:
@@ -535,3 +720,58 @@ def score_holistic(data: HolisticScoreInput):
             "attribution": 0.9,
             "confidence": 0.88
         }
+
+@app.post("/internal/ai/generate-roadmap", dependencies=[Depends(verify_service_token)])
+def generate_agentic_roadmap(data: RoadmapInput):
+    """Generates an agentic roadmap/improvement plan after workspace challenge submission."""
+    try:
+        if not config.GEMINI_API_KEY:
+            raise Exception("Gemini API key is not configured")
+            
+        model = genai.GenerativeModel(config.GEMINI_MODEL)
+        score_delta = data.new_score - data.previous_score
+        direction = "improved" if score_delta > 0 else "dropped"
+
+        prompt = (
+            f"You are an AI Readiness coach generating a personalised improvement roadmap.\n\n"
+            f"USER STATE:\n"
+            f"- Just completed: {data.completed_challenge}\n"
+            f"- Score {direction} by {abs(score_delta):.1f} points to {data.new_score:.1f}/100\n"
+            f"- Weakest dimension currently: {data.weakest_dimension}\n\n"
+            "Generate a structured 3-step improvement plan. Output a raw JSON object ONLY, with no markdown code fence blocks or backticks, conforming to the schema below:\n"
+            "{\n"
+            '  "rationale": "Why these 3 steps",\n'
+            '  "steps": [\n'
+            '    {"step": 1, "action": "...", "dimension": "...", "why": "..."},\n'
+            '    {"step": 2, "action": "...", "dimension": "...", "why": "..."},\n'
+            '    {"step": 3, "action": "...", "dimension": "...", "why": "..."}\n'
+            '  ]\n'
+            "}"
+        )
+
+        res = model.generate_content(prompt)
+        text_res = res.text or ""
+        match = re.search(r"(\{.*\})", text_res, re.DOTALL)
+        if match:
+            return json.loads(match.group(1))
+
+        return {
+            "rationale": f"Good work on completing {data.completed_challenge}. Build on this base to boost your overall capability.",
+            "steps": [
+                {"step": 1, "action": f"Revisit {data.weakest_dimension} principles", "dimension": data.weakest_dimension, "why": "Strengthen weakest link"},
+                {"step": 2, "action": "Pre-compile extraction configurations", "dimension": "Foundations", "why": "Drive schema safety"},
+                {"step": 3, "action": "Audit validation gates", "dimension": "Ethics, Safety & Governance", "why": "Secure outputs"}
+            ]
+        }
+
+    except Exception as e:
+        logger.error(f"Roadmap generation failed: {e}")
+        return {
+            "rationale": "Continue targeting your lowest scoring dimension to drive capability growth.",
+            "steps": [
+                {"step": 1, "action": "Revisit prompt structure basics", "dimension": data.weakest_dimension, "why": "Foundation strengthening"},
+                {"step": 2, "action": "Submit a schema extraction challenge", "dimension": "Foundations", "why": "High-signal evidence"},
+                {"step": 3, "action": "Ask the AI Mentor to review your submission", "dimension": "Ethics, Safety & Governance", "why": "Feedback loop closure"}
+            ]
+        }
+
