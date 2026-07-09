@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Privacy Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-variant": "#e2e2e8",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "primary-fixed": "#dde1ff",
+                        "inverse-surface": "#2f3035",
+                        "surface-container-highest": "#e2e2e8",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-fixed": "#00201b",
+                        "on-secondary-fixed": "#3a0a00",
+                        "outline-variant": "#c3c5d9",
+                        "primary-container": "#2b5fff",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "outline": "#747687",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d9d9df",
+                        "on-surface": "#1a1c20",
+                        "error": "#ba1a1a",
+                        "secondary": "#ae3204",
+                        "surface-container-low": "#f3f3f9",
+                        "on-surface-variant": "#434656",
+                        "on-primary-fixed": "#001452",
+                        "surface-container-high": "#e8e8ed",
+                        "secondary-fixed": "#ffdbd1",
+                        "background": "#f9f9ff",
+                        "inverse-primary": "#b7c4ff",
+                        "surface-container": "#ededf3",
+                        "secondary-container": "#fd6a3d",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-secondary-fixed-variant": "#862300",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "tertiary-container": "#007e6c",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#f3f2ff",
+                        "on-background": "#1a1c20",
+                        "tertiary-fixed": "#65fade",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#5f1600",
+                        "primary": "#0045dd",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f0f0f6",
+                        "surface-tint": "#024bee",
+                        "tertiary": "#006355",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#cafff1"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    },
+                    spacing: {
+                        gutter: "16px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        unit: "4px"
+                    },
+                    fontFamily: {
+                        display: ["Geist Sans", "sans-serif"],
+                        "body-lg": ["Geist Sans", "sans-serif"],
+                        "label-caps": ["JetBrains Mono", "monospace"],
+                        "headline-lg": ["Geist Sans", "sans-serif"],
+                        "headline-md": ["Geist Sans", "sans-serif"],
+                        "data-sm": ["JetBrains Mono", "monospace"],
+                        "data-lg": ["JetBrains Mono", "monospace"],
+                        "body-md": ["Geist Sans", "sans-serif"],
+                        "headline-lg-mobile": ["Geist Sans", "sans-serif"]
+                    },
+                    fontSize: {
+                        display: ["48px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "600" }],
+                        "body-lg": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "label-caps": ["11px", { lineHeight: "1.1", letterSpacing: "0.08em", fontWeight: "700" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "headline-md": ["20px", { lineHeight: "1.4", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "data-sm": ["12px", { lineHeight: "1.2", fontWeight: "500" }],
+                        "data-lg": ["16px", { lineHeight: "1.4", fontWeight: "500" }],
+                        "body-md": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #c3c5d9;
+            border-radius: 2px;
+        }
+        
+        /* Clinical minimalist toggle switch */
+        .toggle-switch {
+            appearance: none;
+            width: 32px;
+            height: 16px;
+            background-color: #e2e2e8;
+            border-radius: 2px;
+            position: relative;
+            outline: 1px solid #c3c5d9;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 1px;
+            left: 1px;
+            width: 14px;
+            height: 14px;
+            background-color: #fff;
+            border: 1px solid #c3c5d9;
+            border-radius: 2px;
+            transition: all 0.2s ease;
+        }
+        .toggle-switch:checked {
+            background-color: #0045dd;
+            outline-color: #0045dd;
+        }
+        .toggle-switch:checked::after {
+            left: 17px;
+            border-color: #0045dd;
+        }
+    </style>
+</head>
+<body class="bg-[#F5F7FA] text-on-surface font-body-md min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- Shared SideNavBar -->
+<nav class="w-[280px] h-screen fixed left-0 top-0 border-r border-outline-variant bg-background flex flex-col py-margin-desktop overflow-y-auto hidden md:flex custom-scrollbar z-50">
+<div class="px-gutter mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="A stylized, minimalist avatar icon featuring crisp geometric shapes in a cool, light-mode palette. The icon represents an AI foundry system operator with precise lines and subtle blue gradients. The overall aesthetic is highly professional, clean, and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkkM5i60FlJMMKdtzCoh1EL3ZAOnoHeCFna4bmAshy-vJ0SW4Txra5WEVDc4XSzMx9x6iEzFRZbc-QuhYNS-M37BS1EiA9agJNLsZbXRXDBJfzdHXvevzp4sWNc8KA2ZShZIzwNbNkd1rlJidIQ1h9BasMqHUv7gdLtftZoFYzdyG_NFyfkgHc_12Jrzludg_X0PKKWb7Mxwmunk0WKoQVTg1RbK7cxqIa09Bj5rwxhvkHkR5cXLCzDg"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">AI Foundry</h1>
+<p class="font-data-sm text-data-sm text-on-surface-variant">System Operator</p>
+</div>
+</div>
+<ul class="flex flex-col flex-1 px-4 gap-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+                    Profile
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">manage_accounts</span>
+                    Account
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">security</span>
+                    Security
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+                    Notifications
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">payments</span>
+                    Billing
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-primary font-bold border-r-2 border-primary hover:bg-surface-container-high transition-colors duration-200 opacity-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">privacy_tip</span>
+                    Privacy
+                </a>
+</li>
+</ul>
+<div class="px-4 mt-auto pt-6 border-t border-outline-variant">
+<button class="w-full py-2 px-4 rounded-DEFAULT border border-outline-variant bg-surface hover:bg-surface-container transition-colors text-on-surface font-data-sm text-data-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">monitoring</span>
+                System Status
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-[280px] flex flex-col min-h-screen">
+<!-- Shared TopAppBar -->
+<header class="bg-surface border-b border-outline-variant flex justify-between items-center w-full px-margin-desktop h-16 docked full-width top-0 sticky z-40">
+<h2 class="font-headline-md text-headline-md font-extrabold text-on-surface">System Settings</h2>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-64 pl-10 pr-4 py-1.5 bg-surface-container-lowest border border-outline-variant rounded-DEFAULT focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-data-sm text-data-sm text-on-surface transition-all" placeholder="Search settings..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors active:scale-95 duration-100 p-2 rounded hover:bg-surface-container-high">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors active:scale-95 duration-100 p-2 rounded hover:bg-surface-container-high">
+<span class="material-symbols-outlined">settings_suggest</span>
+</button>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop max-w-container-max w-full mx-auto overflow-x-hidden">
+<!-- Header -->
+<div class="mb-8">
+<h2 class="font-headline-lg text-headline-lg md:text-headline-lg text-on-surface tracking-tight mb-2">Transparency Dashboard</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Manage your data footprint, review active consent grants, and control third-party access parameters with clinical precision.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column (Main Configs) -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- Consent Registry Panel -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded p-6">
+<div class="flex items-center justify-between mb-6 border-b border-outline-variant pb-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Consent Registry</h3>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-1">Active permission grants for telemetry and processing.</p>
+</div>
+<span class="material-symbols-outlined text-primary">policy</span>
+</div>
+<div class="space-y-0">
+<!-- Item 1 -->
+<div class="flex items-start justify-between py-4 border-b border-surface-variant group">
+<div class="pr-8">
+<h4 class="font-body-lg text-body-lg text-on-surface font-medium mb-1">Telemetry &amp; Analytics</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-2">Collection of usage metrics to improve system reliability and model performance.</p>
+<div class="flex gap-4">
+<span class="font-data-sm text-data-sm px-2 py-0.5 bg-surface-container-high text-on-surface-variant rounded-sm border border-outline-variant">v2.1.0</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Granted: Oct 12, 2023</span>
+</div>
+</div>
+<div class="shrink-0 pt-1">
+<input checked="" class="toggle-switch" type="checkbox"/>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-start justify-between py-4 border-b border-surface-variant group">
+<div class="pr-8">
+<h4 class="font-body-lg text-body-lg text-on-surface font-medium mb-1">Model Fine-Tuning (Opt-In)</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-2">Allow anonymized interaction logs to be used for personalized model adaptation.</p>
+<div class="flex gap-4">
+<span class="font-data-sm text-data-sm px-2 py-0.5 bg-surface-container-high text-on-surface-variant rounded-sm border border-outline-variant">v1.4.2</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> Granted: Nov 05, 2023</span>
+</div>
+</div>
+<div class="shrink-0 pt-1">
+<input class="toggle-switch" type="checkbox"/>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column (Context & Actions) -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- Data We Hold Bento -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-6 flex flex-col h-full">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-on-surface">database</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Data Dimensions</h3>
+</div>
+<div class="flex-1 flex flex-col gap-3">
+<div class="flex justify-between items-center py-2 border-b border-surface-variant">
+<span class="font-data-sm text-data-sm text-on-surface">Account Metadata</span>
+<span class="font-data-sm text-data-sm text-primary bg-primary-fixed px-2 py-0.5 rounded">0.4 MB</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-surface-variant">
+<span class="font-data-sm text-data-sm text-on-surface">Interaction Logs</span>
+<span class="font-data-sm text-data-sm text-primary bg-primary-fixed px-2 py-0.5 rounded">12.8 MB</span>
+</div>
+</div>
+<div class="mt-8 pt-4 border-t border-outline-variant flex flex-col gap-3">
+<button class="w-full py-2.5 px-4 bg-primary text-on-primary font-data-sm text-data-sm rounded border border-transparent hover:bg-surface-tint transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                                Export My Data
+                            </button>
+<button class="w-full py-2.5 px-4 bg-transparent text-error font-data-sm text-data-sm rounded border border-error hover:bg-error-container hover:text-on-error-container transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">delete_forever</span>
+                                Request Deletion
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

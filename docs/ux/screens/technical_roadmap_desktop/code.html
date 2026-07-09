@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Technical Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#fd6a3d",
+                      "on-secondary-container": "#5f1600",
+                      "on-primary-container": "#f3f2ff",
+                      "primary-container": "#2b5fff",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#ffb59f",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#d9d9df",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#0038b7",
+                      "tertiary": "#006355",
+                      "primary": "#0045dd",
+                      "on-surface": "#1a1c20",
+                      "on-secondary-fixed-variant": "#862300",
+                      "on-tertiary-container": "#cafff1",
+                      "on-secondary-fixed": "#3a0a00",
+                      "background": "#f9f9ff",
+                      "surface-variant": "#e2e2e8",
+                      "inverse-primary": "#b7c4ff",
+                      "surface-tint": "#024bee",
+                      "secondary": "#ae3204",
+                      "on-error-container": "#93000a",
+                      "on-background": "#1a1c20",
+                      "on-primary-fixed": "#001452",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#e8e8ed",
+                      "outline": "#747687",
+                      "tertiary-fixed-dim": "#41ddc2",
+                      "surface-container-highest": "#e2e2e8",
+                      "secondary-fixed": "#ffdbd1",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "outline-variant": "#c3c5d9",
+                      "on-surface-variant": "#434656",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "surface-container": "#ededf3",
+                      "inverse-on-surface": "#f0f0f6",
+                      "on-tertiary-fixed": "#00201b",
+                      "surface-container-low": "#f3f3f9",
+                      "primary-fixed": "#dde1ff",
+                      "on-tertiary-fixed-variant": "#005045",
+                      "tertiary-container": "#007e6c",
+                      "tertiary-fixed": "#65fade",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#2f3035",
+                      "surface": "#f9f9ff",
+                      "surface-bright": "#f9f9ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "unit": "4px",
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "data-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-md": [
+                              "Geist Sans"
+                      ],
+                      "data-lg": [
+                              "JetBrains Mono"
+                      ],
+                      "body-lg": [
+                              "Geist Sans"
+                      ],
+                      "display": [
+                              "Geist Sans"
+                      ],
+                      "body-md": [
+                              "Geist Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist Sans"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg": [
+                              "Geist Sans"
+                      ]
+              },
+              "fontSize": {
+                      "data-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #F5F7FA;
+            color: #1a1c20;
+            -webkit-font-smoothing: antialiased;
+        }
+        .text-ember { color: #E1562A; }
+        .bg-ember { background-color: #E1562A; }
+        .border-ember { border-color: #E1562A; }
+        
+        .text-signal-blue { color: #024bee; }
+        .bg-signal-blue { background-color: #024bee; }
+        .border-signal-blue { border-color: #024bee; }
+        
+        .text-mint { color: #007e6c; }
+        
+        /* Grid background pattern for subtle texture */
+        .bg-grid-pattern {
+            background-size: 32px 32px;
+            background-image: linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+        }
+        
+        /* Timeline styling */
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 48px;
+            bottom: -32px;
+            width: 1px;
+            background-color: #c3c5d9;
+            z-index: 0;
+        }
+        .timeline-item:last-child .timeline-line {
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md bg-grid-pattern h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[280px] bg-surface-container-lowest border-r border-outline-variant flex flex-col py-gutter px-4 z-50">
+<div class="mb-8 px-4 flex items-center space-x-3">
+<div class="w-8 h-8 bg-surface-variant rounded flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist, geometric AI logo consisting of interconnected nodes forming an abstract shape in stark black and white. Clean lines, clinical aesthetic, light mode styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLHd4ny9-wFTjvWEh1VC0nqFpbmxJRR7bjg4hap-zSmnoN11pC1DITFJCsBqoFI2QBTulGIP6lfGoYem2vmPfVQnR4qCLtYK1QgPcJbZcYd02ld2J_pGLHRDBf8xln3LPFwipwrgOt9dtAQQCz8mnjBSvsxth0uxVF-0V_U5sjSnYOcIs_m3PBuTJBsxRTu57bWisYgUBxvTHKbp3mYOsp5gmASHyu2Qzkvvzhz8tB8MGGaxZugxj41A"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">AI Foundry</h1>
+<p class="font-data-sm text-data-sm text-on-surface-variant">Precision Workflow</p>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<a class="flex items-center space-x-3 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors cursor-pointer active:scale-95 duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+<span class="font-body-md text-body-md font-medium">Foundry</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2 rounded-lg text-primary font-bold bg-primary-fixed hover:bg-primary-fixed-dim transition-colors cursor-pointer active:scale-95 duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="font-body-md text-body-md">Roadmap</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors cursor-pointer active:scale-95 duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="font-body-md text-body-md font-medium">Artifacts</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors cursor-pointer active:scale-95 duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]">rebase_edit</span>
+<span class="font-body-md text-body-md font-medium">The Loop</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors cursor-pointer active:scale-95 duration-150 group" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-body-md text-body-md font-medium">Settings</span>
+</a>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant space-y-4">
+<button class="w-full flex items-center justify-center space-x-2 py-2.5 px-4 bg-surface-container-lowest border border-outline-variant rounded text-on-surface-variant font-label-caps text-label-caps hover:bg-surface-container hover:text-on-surface transition-colors cursor-pointer active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+<span>Regenerate plan</span>
+</button>
+<div class="space-y-1">
+<a class="flex items-center space-x-3 px-4 py-1.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">help_outline</span>
+<span class="font-body-md text-body-md text-sm">Support</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-1.5 rounded text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">description</span>
+<span class="font-body-md text-body-md text-sm">Documentation</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-[280px] w-full h-full flex flex-col relative overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full h-16 px-margin-desktop bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-40">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">Technical Roadmap</div>
+<div class="flex items-center space-x-6">
+<div class="flex space-x-6">
+<a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-body-md font-medium" href="#">Modules</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-body-md text-body-md font-bold" href="#">Challenges</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-body-md text-body-md font-medium" href="#">Practice</a>
+</div>
+<div class="w-px h-6 bg-outline-variant"></div>
+<div class="flex items-center space-x-4">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded font-label-caps text-label-caps hover:bg-surface-tint transition-colors ml-2">
+                        Start Next
+                    </button>
+</div>
+</div>
+</header>
+<!-- Scrollable Roadmap Content -->
+<div class="flex-1 overflow-y-auto px-margin-desktop py-8">
+<div class="max-w-3xl mx-auto">
+<!-- Header Section -->
+<div class="mb-12 flex justify-between items-end">
+<div>
+<h2 class="font-display text-display text-on-surface mb-2">Execution Path</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                            Your personalized sequence of technical modules and challenges based on the latest heuristic assessment.
+                        </p>
+</div>
+<div class="flex flex-col items-end">
+<button class="flex items-center space-x-2 text-signal-blue font-label-caps text-label-caps border border-signal-blue px-3 py-1.5 rounded hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[16px]">autorenew</span>
+<span>Regenerate plan</span>
+</button>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-2 text-right">Roadmap adapts to new evidence.</p>
+</div>
+</div>
+<!-- Timeline / Roadmap List -->
+<div class="relative pb-24 pl-2">
+<!-- COMPLETED ITEM -->
+<div class="timeline-item relative pl-12 mb-8 group opacity-70 hover:opacity-100 transition-opacity">
+<div class="timeline-line"></div>
+<!-- Node indicator -->
+<div class="absolute left-[12px] top-4 w-4 h-4 rounded-full bg-surface-container-lowest border-2 border-mint z-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-mint text-[12px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<!-- Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-6 shadow-sm flex justify-between items-center transition-all group-hover:border-outline">
+<div>
+<div class="flex items-center space-x-3 mb-2">
+<span class="font-data-sm text-data-sm px-2 py-0.5 bg-surface-variant text-on-surface-variant rounded">Module 3</span>
+<span class="font-label-caps text-label-caps text-mint flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-1">done_all</span> Completed
+                                    </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface line-through text-on-surface-variant">Data Normalization</h3>
+</div>
+<div class="font-data-sm text-data-sm text-on-surface-variant text-right">
+<div class="mb-1">Score: 94/100</div>
+<div>Log: 24h ago</div>
+</div>
+</div>
+</div>
+<!-- ACTIVE ITEM -->
+<div class="timeline-item relative pl-12 mb-8">
+<div class="timeline-line bg-ember bg-opacity-30"></div>
+<!-- Node indicator (Pulse effect for active) -->
+<div class="absolute left-[10px] top-6 w-5 h-5 rounded-full bg-ember z-10 flex items-center justify-center shadow-[0_0_0_4px_rgba(225,86,42,0.2)]">
+<div class="w-2 h-2 bg-white rounded-full"></div>
+</div>
+<!-- Active Card (The Spark) -->
+<div class="bg-surface-container-lowest border-l-4 border-ember border-y border-r border-outline rounded shadow-md p-0 overflow-hidden relative">
+<!-- Subtle highlight background -->
+<div class="absolute inset-0 bg-ember opacity-[0.02] pointer-events-none"></div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center space-x-3">
+<span class="font-data-sm text-data-sm px-2 py-0.5 bg-surface-variant text-on-surface-variant rounded">Module 4A</span>
+<span class="font-label-caps text-label-caps text-ember border border-ember border-opacity-30 px-2 py-0.5 rounded text-[10px]">CHALLENGE</span>
+</div>
+<div class="font-data-lg text-data-lg font-bold text-on-surface flex items-center bg-surface px-3 py-1 border border-outline-variant rounded">
+<span class="material-symbols-outlined text-[16px] mr-2 text-on-surface-variant">timer</span>
+                                        ~12 MIN
+                                    </div>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-bold mb-4">Heuristic Evaluation</h3>
+<div class="bg-surface border border-outline-variant rounded p-4 mb-6 flex space-x-3">
+<span class="material-symbols-outlined text-signal-blue mt-0.5">info</span>
+<div>
+<div class="font-data-sm text-data-sm text-on-surface-variant font-bold mb-1">Why this:</div>
+<p class="font-body-md text-body-md text-on-surface">Prioritized because your Technical dimension showed the highest uncertainty during baseline assessment.</p>
+</div>
+</div>
+<div class="flex justify-end">
+<button class="bg-ember text-white px-6 py-2.5 rounded font-label-caps text-label-caps hover:bg-opacity-90 transition-all active:scale-95 flex items-center space-x-2 shadow-sm">
+<span>START CHALLENGE</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- FUTURE ITEM -->
+<div class="timeline-item relative pl-12 mb-8 opacity-60 hover:opacity-80 transition-opacity">
+<div class="timeline-line"></div>
+<!-- Node indicator -->
+<div class="absolute left-[14px] top-6 w-3 h-3 rounded-full bg-surface-variant border border-outline-variant z-10"></div>
+<!-- Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-6 shadow-sm border-dashed">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center space-x-3">
+<span class="font-data-sm text-data-sm px-2 py-0.5 bg-surface-variant text-on-surface-variant rounded">Module 4B</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant border border-outline-variant px-2 py-0.5 rounded text-[10px]">PROJECT</span>
+</div>
+<div class="font-data-sm text-data-sm text-on-surface-variant flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-1">schedule</span>
+                                    ~45 MIN
+                                </div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface-variant mb-3">Topology Mapping</h3>
+<div class="text-sm font-body-md text-on-surface-variant border-l-2 border-outline-variant pl-3">
+<span class="font-data-sm text-data-sm font-bold mr-1">Dep:</span> Dependent on completing Heuristic Evaluation to establish baseline variance.
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

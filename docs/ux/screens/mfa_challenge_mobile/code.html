@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - MFA Verification</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#747687",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-surface-variant": "#434656",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#65fade",
+                        "on-tertiary-fixed": "#00201b",
+                        "on-primary-container": "#f3f2ff",
+                        "surface-variant": "#e2e2e8",
+                        "surface-container": "#ededf3",
+                        "outline-variant": "#c3c5d9",
+                        "tertiary-container": "#007e6c",
+                        "on-secondary-fixed-variant": "#862300",
+                        "tertiary": "#006355",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#fd6a3d",
+                        "secondary": "#ae3204",
+                        "primary-container": "#2b5fff",
+                        "surface-container-low": "#f3f3f9",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "on-secondary-fixed": "#3a0a00",
+                        "on-primary-fixed": "#001452",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "secondary-fixed": "#ffdbd1",
+                        "inverse-primary": "#b7c4ff",
+                        "surface-container-highest": "#e2e2e8",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "background": "#f9f9ff",
+                        "inverse-on-surface": "#f0f0f6",
+                        "surface-bright": "#f9f9ff",
+                        "primary": "#0045dd",
+                        "on-error-container": "#93000a",
+                        "surface": "#f9f9ff",
+                        "inverse-surface": "#2f3035",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#024bee",
+                        "on-secondary-container": "#5f1600",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "surface-dim": "#d9d9df",
+                        "primary-fixed": "#dde1ff",
+                        "on-tertiary-container": "#cafff1",
+                        "on-background": "#1a1c20",
+                        "surface-container-high": "#e8e8ed",
+                        "on-surface": "#1a1c20",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "margin-desktop": "32px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Geist Sans"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display": ["Geist Sans"],
+                        "headline-lg-mobile": ["Geist Sans"],
+                        "headline-lg": ["Geist Sans"],
+                        "body-lg": ["Geist Sans"],
+                        "data-sm": ["JetBrains Mono"],
+                        "body-md": ["Geist Sans"]
+                    },
+                    "fontSize": {
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #F2EFE8; /* Paper background from prompt */
+        }
+        .mfa-input {
+            width: 48px;
+            height: 56px;
+            text-align: center;
+        }
+        .mfa-input::-webkit-outer-spin-button,
+        .mfa-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .mfa-input[type=number] {
+            -moz-appearance: textfield;
+        }
+        .mfa-input:focus {
+            outline: none;
+            border-color: theme('colors.primary');
+            box-shadow: 0 0 0 1px theme('colors.primary');
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col items-center justify-center p-margin-mobile">
+<!-- Main Container -->
+<main class="w-full max-w-[400px] bg-surface-container-lowest border border-outline-variant rounded-lg p-margin-desktop flex flex-col gap-6 shadow-sm">
+<!-- Header -->
+<header class="flex flex-col gap-2">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 0;">shield_lock</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background">Enter your 6-digit code</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">We've sent a verification code to your device. Please enter it below to continue.</p>
+</header>
+<!-- Form Area -->
+<form class="flex flex-col gap-8" id="mfaForm">
+<!-- Code Inputs -->
+<div class="flex justify-between gap-2 w-full" id="codeInputGroup">
+<input aria-label="Digit 1" autofocus="" class="mfa-input bg-surface border border-outline-variant rounded font-data-lg text-data-lg text-on-background transition-colors duration-200" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+<input aria-label="Digit 2" class="mfa-input bg-surface border border-outline-variant rounded font-data-lg text-data-lg text-on-background transition-colors duration-200" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+<input aria-label="Digit 3" class="mfa-input bg-surface border border-outline-variant rounded font-data-lg text-data-lg text-on-background transition-colors duration-200" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+<input aria-label="Digit 4" class="mfa-input bg-surface border border-outline-variant rounded font-data-lg text-data-lg text-on-background transition-colors duration-200" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+<input aria-label="Digit 5" class="mfa-input bg-surface border border-outline-variant rounded font-data-lg text-data-lg text-on-background transition-colors duration-200" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+<input aria-label="Digit 6" class="mfa-input bg-surface border border-outline-variant rounded font-data-lg text-data-lg text-on-background transition-colors duration-200" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
+</div>
+<!-- Action Area -->
+<div class="flex flex-col gap-4">
+<button class="w-full bg-[#E1562A] text-on-primary font-body-lg text-body-lg rounded h-12 flex items-center justify-center transition-transform active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
+                    Verify
+                </button>
+<div class="text-center">
+<button class="font-body-md text-body-md text-primary hover:underline focus:outline-none" type="button">
+                        Resend code
+                    </button>
+</div>
+</div>
+</form>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('.mfa-input');
+            
+            inputs.forEach((input, index) => {
+                // Focus next input on typing
+                input.addEventListener('input', (e) => {
+                    const val = e.target.value;
+                    // Ensure only numbers
+                    if (!/^\d*$/.test(val)) {
+                        e.target.value = '';
+                        return;
+                    }
+                    
+                    if (val.length === 1 && index < inputs.length - 1) {
+                        inputs[index + 1].focus();
+                    }
+                });
+
+                // Handle backspace to go to previous input
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                        inputs[index - 1].focus();
+                        inputs[index - 1].value = ''; // Optional: clear previous on backspace
+                    }
+                });
+                
+                // Handle paste event
+                input.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    const pastedData = e.clipboardData.getData('text').slice(0, 6).replace(/\D/g, '');
+                    if(pastedData) {
+                        for(let i = 0; i < pastedData.length; i++) {
+                            if(inputs[i]) {
+                                inputs[i].value = pastedData[i];
+                            }
+                        }
+                        if(pastedData.length < 6) {
+                            inputs[pastedData.length].focus();
+                        } else {
+                            inputs[5].focus();
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body></html>

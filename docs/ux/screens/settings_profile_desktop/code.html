@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Profile Settings</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#e2e2e8",
+                      "secondary-fixed-dim": "#ffb59f",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#41ddc2",
+                      "primary-fixed": "#dde1ff",
+                      "inverse-surface": "#2f3035",
+                      "surface-container-highest": "#e2e2e8",
+                      "surface-bright": "#f9f9ff",
+                      "on-tertiary-fixed": "#00201b",
+                      "on-secondary-fixed": "#3a0a00",
+                      "outline-variant": "#c3c5d9",
+                      "primary-container": "#2b5fff",
+                      "on-tertiary-fixed-variant": "#005045",
+                      "outline": "#747687",
+                      "on-error": "#ffffff",
+                      "surface-dim": "#d9d9df",
+                      "on-surface": "#1a1c20",
+                      "error": "#ba1a1a",
+                      "secondary": "#ae3204",
+                      "surface-container-low": "#f3f3f9",
+                      "on-surface-variant": "#434656",
+                      "on-primary-fixed": "#001452",
+                      "surface-container-high": "#e8e8ed",
+                      "secondary-fixed": "#ffdbd1",
+                      "background": "#f9f9ff",
+                      "inverse-primary": "#b7c4ff",
+                      "surface-container": "#ededf3",
+                      "secondary-container": "#fd6a3d",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "on-secondary-fixed-variant": "#862300",
+                      "on-primary-fixed-variant": "#0038b7",
+                      "tertiary-container": "#007e6c",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-container": "#f3f2ff",
+                      "on-background": "#1a1c20",
+                      "tertiary-fixed": "#65fade",
+                      "on-error-container": "#93000a",
+                      "on-secondary-container": "#5f1600",
+                      "primary": "#0045dd",
+                      "surface-container-lowest": "#ffffff",
+                      "surface": "#f9f9ff",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#f0f0f6",
+                      "surface-tint": "#024bee",
+                      "tertiary": "#006355",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-container": "#cafff1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px",
+                      "container-max": "1280px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "display": [
+                              "Geist Sans"
+                      ],
+                      "body-lg": [
+                              "Geist Sans"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg": [
+                              "Geist Sans"
+                      ],
+                      "headline-md": [
+                              "Geist Sans"
+                      ],
+                      "data-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "data-lg": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Geist Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist Sans"
+                      ]
+              },
+              "fontSize": {
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "data-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        /* Custom Custom Styles based on design system */
+        body { background-color: #F5F7FA; } /* Cool Vapor */
+        
+        .border-hairline { border-width: 1px; }
+        
+        /* Custom Inputs */
+        .ai-input {
+            border: 1px solid theme('colors.outline-variant');
+            border-radius: 4px;
+            background-color: theme('colors.surface-container-lowest');
+            transition: border-color 0.2s ease;
+        }
+        .ai-input:focus {
+            outline: none;
+            border-color: theme('colors.primary');
+            box-shadow: 0 0 0 1px theme('colors.primary');
+        }
+
+        /* Toggle */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: theme('colors.primary');
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: theme('colors.primary');
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: white;
+        }
+    </style>
+</head>
+<body class="text-on-background font-body-md antialiased overflow-hidden flex h-screen">
+<!-- Shared Component: SideNavBar -->
+<nav class="w-[280px] h-screen fixed left-0 top-0 border-r border-outline-variant dark:border-outline bg-background dark:bg-inverse-surface flex flex-col py-margin-desktop overflow-y-auto hidden md:flex shrink-0">
+<!-- Header -->
+<div class="px-margin-desktop mb-8 flex items-center gap-4">
+<img alt="User profile photo" class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A minimal, clinical workspace in light mode, featuring sharp geometric lines and subtle grid patterns. Soft white lighting, deep ink shadows, and a clean, high-tech aesthetic. Focus on precision and order." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyGk2klvkvl9Dt1FQUsUpHOsTwpX4WmanLUBcZve41vpnBAcurfcFaA4VP52r4FHVdM73SIIK5ynle_LQuqm55ii0x2kiy8xDOABLl-q9qOQck_8O4uaAbcXZkmjaY33rgGmm5Tcnp2TTEt6zdCx_GfWJHs7Uh-dbLlrY3DT_BIxRMbIFvuOeOcRc290A4DON7BHfg0Z1XAt4qqgag7IUl4786jrG2u-FMOct5VQFlHXR8RsEJ9AfHRA"/>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">AI Foundry</h1>
+<p class="font-data-sm text-data-sm text-on-surface-variant">System Operator</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<ul class="flex-1 px-4 space-y-1">
+<!-- Active Tab: Profile -->
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-primary dark:text-primary-fixed font-bold border-r-2 border-primary dark:border-primary-fixed bg-surface-container-highest dark:bg-surface-variant opacity-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-body-md text-body-md">Profile</span>
+</a>
+</li>
+<!-- Inactive Tabs -->
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+<span class="font-body-md text-body-md">Account</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">security</span>
+<span class="font-body-md text-body-md">Security</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="font-body-md text-body-md">Notifications</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="font-body-md text-body-md">Billing</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant dark:text-surface-variant font-medium hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">privacy_tip</span>
+<span class="font-body-md text-body-md">Privacy</span>
+</a>
+</li>
+</ul>
+<!-- CTA -->
+<div class="px-margin-desktop mt-auto">
+<button class="w-full flex items-center justify-center gap-2 py-2 border border-outline-variant rounded bg-surface-container-lowest text-on-surface hover:border-primary transition-colors duration-200 font-data-sm text-data-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+                System Status
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col md:ml-[280px] h-screen overflow-hidden">
+<!-- Shared Component: TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin-desktop h-16 border-b border-outline-variant dark:border-outline bg-surface dark:bg-surface-dim shrink-0 z-10">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Trigger -->
+<button class="md:hidden p-2 -ml-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-headline-md text-headline-md font-extrabold text-on-surface dark:text-inverse-on-surface">System Settings</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="ai-input pl-10 pr-4 py-1.5 w-64 text-body-md font-body-md placeholder:text-on-surface-variant" placeholder="Search settings..." type="text"/>
+</div>
+<button class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 duration-100 p-2">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-95 duration-100 p-2">
+<span class="material-symbols-outlined">settings_suggest</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop pb-24">
+<div class="max-w-4xl mx-auto space-y-8">
+<!-- Header Info -->
+<div class="flex justify-between items-end border-b border-outline-variant pb-4">
+<div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-1">Public Profile</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage how your identity is presented across the Foundry network.</p>
+</div>
+<a class="flex items-center gap-1 text-primary hover:underline font-data-sm text-data-sm" href="#">
+                        Preview Public Page
+                        <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</a>
+</div>
+<!-- Main Settings Grid (Bento-style layout) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Identity -->
+<div class="lg:col-span-8 space-y-gutter">
+<!-- Avatar & Basic Info Card -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-sm">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant mb-6 uppercase">Identity Core</h4>
+<div class="flex flex-col sm:flex-row gap-6 mb-8 items-start">
+<!-- Avatar Upload Area -->
+<div class="relative group cursor-pointer shrink-0">
+<div class="w-24 h-24 rounded-full border border-outline-variant overflow-hidden bg-surface-container-low flex items-center justify-center">
+<img alt="Current avatar" class="w-full h-full object-cover" data-alt="A pristine, light-mode avatar placeholder graphic featuring a subtle geometric mesh pattern in cool greys and clean whites. Professional and clinical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKdJiGWz09lorcupY5MXgUF9lhSpOO-0kphLUzfBejTXbHhBwumYQfs79Zx8UsA9-HQ3biv49VzYq-T7w13cih7_fE-UWKoBbP94jTOtCZgl8DO1IzMDxfyGdtmXa0PKOn9mLjUfNf_PsPAFUAx-q6CLuq9-RUyTpwL2TxROWsrscwHP6ySXxxw7kNGc25f9cLNNjBf0Ase3C9LH-664x6cWuyAm0aQVjgmLxaeu-GGiKuGMcwc5Ml-Q"/>
+</div>
+<div class="absolute inset-0 bg-on-background/50 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-surface-container-lowest">upload</span>
+</div>
+</div>
+<div class="flex-1 space-y-4 w-full">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="font-data-sm text-data-sm text-on-surface-variant">Display Name</label>
+<input class="ai-input w-full px-3 py-2 text-body-md font-body-md text-on-surface" type="text" value="System Operator"/>
+</div>
+<div class="space-y-1.5">
+<label class="font-data-sm text-data-sm text-on-surface-variant">Professional Handle</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-data-sm text-data-sm text-on-surface-variant">@</span>
+<input class="ai-input w-full pl-8 pr-3 py-2 text-data-sm font-data-sm text-on-surface font-mono" type="text" value="operator_01"/>
+</div>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="font-data-sm text-data-sm text-on-surface-variant">Tagline</label>
+<input class="ai-input w-full px-3 py-2 text-body-md font-body-md text-on-surface" type="text" value="Architecting efficient AI integrations."/>
+</div>
+</div>
+</div>
+</div>
+<!-- Bio / Description Card -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-sm">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant uppercase">Bio Readout</h4>
+<span class="font-data-sm text-data-sm text-on-surface-variant">240/500</span>
+</div>
+<textarea class="ai-input w-full p-3 text-body-md font-body-md text-on-surface h-32 resize-none" placeholder="Enter professional summary...">Senior integration specialist focusing on high-density data pipelines and automated workflows within the Foundry ecosystem. Background in clinical UI design and systems architecture.</textarea>
+</div>
+</div>
+<!-- Right Column: Meta & Actions -->
+<div class="lg:col-span-4 space-y-gutter">
+<!-- Visibility Card -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-sm">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant mb-6 uppercase">Visibility status</h4>
+<div class="flex items-center justify-between py-2 border-b border-outline-variant">
+<div>
+<p class="font-data-lg text-data-lg text-on-surface">Public Profile</p>
+<p class="font-body-md text-body-md text-on-surface-variant text-xs mt-0.5">Discoverable in network</p>
+</div>
+<!-- Custom Toggle -->
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-surface-container-lowest border-2 border-outline appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out" id="toggle_public" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-variant cursor-pointer transition-colors duration-200 ease-in-out" for="toggle_public"></label>
+</div>
+</div>
+<div class="flex items-center justify-between py-3">
+<div>
+<p class="font-data-lg text-data-lg text-on-surface">Show Contact Info</p>
+<p class="font-body-md text-body-md text-on-surface-variant text-xs mt-0.5">Allow direct messages</p>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-surface-container-lowest border-2 border-outline appearance-none cursor-pointer z-10 transition-transform duration-200 ease-in-out" id="toggle_contact" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-variant cursor-pointer transition-colors duration-200 ease-in-out" for="toggle_contact"></label>
+</div>
+</div>
+</div>
+<!-- Metrics / Status Card (Visual interest) -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-sm relative overflow-hidden">
+<div class="absolute -right-4 -top-4 text-surface-container-highest pointer-events-none opacity-50">
+<span class="material-symbols-outlined text-[120px]">hub</span>
+</div>
+<h4 class="font-label-caps text-label-caps text-on-surface-variant mb-4 uppercase relative z-10">Network Integrity</h4>
+<div class="space-y-4 relative z-10">
+<div>
+<div class="flex justify-between font-data-sm text-data-sm mb-1">
+<span class="text-on-surface-variant">Profile Completion</span>
+<span class="text-primary font-bold">85%</span>
+</div>
+<div class="w-full bg-surface-variant h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 85%"></div>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-2">
+<span class="material-symbols-outlined text-tertiary-container text-[18px]">verified</span>
+<span class="font-data-sm text-data-sm text-on-surface">Verified Operator</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Footer for Actions -->
+<div class="fixed bottom-0 left-0 md:left-[280px] right-0 bg-surface/80 backdrop-blur-md border-t border-outline-variant p-4 flex justify-end gap-3 shrink-0 z-20">
+<button class="px-4 py-2 border border-outline-variant rounded font-data-lg text-data-lg text-on-surface hover:bg-surface-variant transition-colors">Discard</button>
+<!-- The Spark (Ember/Secondary color action) -->
+<button class="px-6 py-2 bg-secondary text-on-secondary rounded font-data-lg text-data-lg hover:bg-secondary/90 transition-colors shadow-sm">Save Changes</button>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dimension Detail - Automation Readiness</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#024bee",
+                        "surface-bright": "#f9f9ff",
+                        "primary": "#0045dd",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#001452",
+                        "outline": "#747687",
+                        "on-tertiary-fixed": "#00201b",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#862300",
+                        "inverse-primary": "#b7c4ff",
+                        "surface-dim": "#d9d9df",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#5f1600",
+                        "surface-variant": "#e2e2e8",
+                        "tertiary": "#006355",
+                        "outline-variant": "#c3c5d9",
+                        "inverse-on-surface": "#f0f0f6",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "surface-container-high": "#e8e8ed",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "on-surface-variant": "#434656",
+                        "surface-container-low": "#f3f3f9",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "primary-container": "#2b5fff",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "surface-container": "#ededf3",
+                        "tertiary-fixed": "#65fade",
+                        "on-secondary-fixed": "#3a0a00",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#f3f2ff",
+                        "background": "#f9f9ff",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2f3035",
+                        "secondary-fixed": "#ffdbd1",
+                        "on-background": "#1a1c20",
+                        "secondary-container": "#fd6a3d",
+                        "tertiary-container": "#007e6c",
+                        "surface-container-highest": "#e2e2e8",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "secondary": "#ae3204",
+                        "primary-fixed": "#dde1ff",
+                        "on-tertiary-container": "#cafff1",
+                        "on-surface": "#1a1c20"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-desktop": "32px",
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "display": ["Geist Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "data-sm": ["JetBrains Mono"],
+                        "body-md": ["Geist Sans"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist Sans"],
+                        "headline-lg": ["Geist Sans"],
+                        "body-lg": ["Geist Sans"],
+                        "headline-md": ["Geist Sans"]
+                    },
+                    "fontSize": {
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Setup strict grid baseline */
+        body { background-color: #F5F7FA; }
+        .ember-accent { stroke: #ae3204; color: #ae3204; fill: #ae3204; }
+        .ember-bg { background-color: #ae3204; color: white; }
+    </style>
+</head>
+<body class="font-display text-on-surface antialiased bg-[#F5F7FA] h-screen flex overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<nav class="fixed left-0 top-0 h-full w-[280px] bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant dark:border-outline flex flex-col py-6 px-4 z-50">
+<div class="mb-8">
+<h1 class="font-display text-headline-md font-bold text-on-surface">Foundry Workbench</h1>
+<p class="font-display text-body-md font-body-md text-on-surface-variant">Instrument Suite v1.0</p>
+</div>
+<ul class="flex flex-col space-y-2 flex-grow">
+<!-- Inactive -->
+<li class="flex items-center px-4 py-3 rounded text-on-surface-variant dark:text-on-surface-variant cursor-pointer transition-all duration-150 hover:bg-surface-container dark:hover:bg-surface-container-high">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 0;">account_tree</span>
+<span class="font-display text-body-md font-body-md">Workflows</span>
+</li>
+<li class="flex items-center px-4 py-3 rounded text-on-surface-variant dark:text-on-surface-variant cursor-pointer transition-all duration-150 hover:bg-surface-container dark:hover:bg-surface-container-high">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 0;">psychology</span>
+<span class="font-display text-body-md font-body-md">Mentor</span>
+</li>
+<!-- Active (Mapped from Readiness Intent) -->
+<li class="flex items-center px-4 py-3 rounded text-primary dark:text-primary-fixed font-semibold bg-surface-container-high dark:bg-surface-container-highest cursor-pointer transition-all duration-150">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-display text-body-md font-body-md">Readiness</span>
+</li>
+<li class="flex items-center px-4 py-3 rounded text-on-surface-variant dark:text-on-surface-variant cursor-pointer transition-all duration-150 hover:bg-surface-container dark:hover:bg-surface-container-high">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 0;">groups</span>
+<span class="font-display text-body-md font-body-md">Community</span>
+</li>
+<li class="flex items-center px-4 py-3 rounded text-on-surface-variant dark:text-on-surface-variant cursor-pointer transition-all duration-150 hover:bg-surface-container dark:hover:bg-surface-container-high">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 0;">folder_shared</span>
+<span class="font-display text-body-md font-body-md">Portfolio</span>
+</li>
+</ul>
+<button class="w-full py-3 px-4 mt-6 border border-primary text-primary font-display text-body-md rounded cursor-pointer hover:bg-primary-container hover:text-on-primary-container transition-colors">
+            New Workflow
+        </button>
+<div class="mt-8 border-t border-outline-variant pt-4">
+<ul class="flex flex-col space-y-2">
+<li class="flex items-center px-4 py-2 text-on-surface-variant cursor-pointer hover:text-primary transition-colors">
+<span class="material-symbols-outlined mr-3 text-[20px]" style="font-variation-settings: 'FILL' 0;">menu_book</span>
+<span class="font-display text-body-md font-body-md">Documentation</span>
+</li>
+<li class="flex items-center px-4 py-2 text-on-surface-variant cursor-pointer hover:text-primary transition-colors">
+<span class="material-symbols-outlined mr-3 text-[20px]" style="font-variation-settings: 'FILL' 0;">monitor_heart</span>
+<span class="font-display text-body-md font-body-md">System Health</span>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] flex-1 overflow-y-auto w-full p-margin-desktop">
+<div class="max-w-container-max mx-auto space-y-6">
+<!-- Breadcrumbs -->
+<div class="flex items-center space-x-2 text-on-surface-variant font-data-sm text-data-sm uppercase tracking-wider mb-8">
+<a class="hover:text-primary transition-colors" href="#">Readiness</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface font-semibold">Automation Readiness</span>
+</div>
+<!-- Top Header & Actions -->
+<div class="flex justify-between items-end mb-4">
+<div>
+<h2 class="font-display text-display text-on-surface mb-2">Automation Readiness</h2>
+<p class="font-display text-body-lg text-on-surface-variant max-w-2xl">
+                        The capability to architect, monitor, and fail-safe automated agentic workflows with high reliability and minimal human oversight.
+                    </p>
+</div>
+<div class="flex items-center space-x-4">
+<a class="text-primary font-display text-body-md hover:underline" href="#">See related challenges</a>
+<button class="bg-primary text-on-primary px-6 py-2 rounded font-display text-body-md font-medium hover:opacity-90 transition-opacity">
+                        Practice this
+                    </button>
+</div>
+</div>
+<!-- Bento Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Hero Section: Readiness Dial (The Ember) -->
+<div class="col-span-12 md:col-span-5 bg-surface-container-lowest border border-outline-variant p-6 rounded flex flex-col items-center justify-center min-h-[320px]">
+<div class="relative w-48 h-48 mb-6">
+<!-- Dial SVG -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<!-- Background Track -->
+<circle cx="50" cy="50" fill="transparent" r="45" stroke="#e2e2e8" stroke-dasharray="283" stroke-dashoffset="0" stroke-width="4"></circle>
+<!-- Progress Track (64%) -->
+<circle class="ember-accent" cx="50" cy="50" fill="transparent" r="45" stroke-dasharray="283" stroke-dashoffset="101.8" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-data-lg text-[48px] font-bold text-on-surface leading-none mb-1">64</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant uppercase tracking-widest">Score</span>
+</div>
+</div>
+<div class="flex flex-col items-center border-t border-outline-variant pt-4 w-full">
+<span class="font-data-sm text-data-sm text-on-surface-variant uppercase mb-1">Confidence Interval</span>
+<div class="font-data-lg text-data-lg text-on-surface bg-surface-variant px-3 py-1 rounded">
+                            60 — 68
+                        </div>
+</div>
+</div>
+<!-- Trajectory Chart -->
+<div class="col-span-12 md:col-span-7 bg-surface-container-lowest border border-outline-variant p-6 rounded flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-display text-headline-md text-on-surface">Historical Trajectory (90d)</h3>
+<div class="font-data-sm text-data-sm text-primary px-2 py-1 bg-primary-fixed rounded flex items-center">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span> +22 pts
+                        </div>
+</div>
+<!-- Chart Placeholder / Mockup -->
+<div class="flex-grow w-full border-b border-l border-outline-variant relative mt-4 h-[200px]">
+<!-- Grid Lines -->
+<div class="absolute top-[25%] left-0 w-full border-t border-dashed border-outline-variant/50"></div>
+<div class="absolute top-[50%] left-0 w-full border-t border-dashed border-outline-variant/50"></div>
+<div class="absolute top-[75%] left-0 w-full border-t border-dashed border-outline-variant/50"></div>
+<!-- Y-Axis Labels -->
+<div class="absolute top-0 -left-8 font-data-sm text-[10px] text-on-surface-variant">100</div>
+<div class="absolute top-[50%] -left-6 font-data-sm text-[10px] text-on-surface-variant">50</div>
+<div class="absolute bottom-0 -left-4 font-data-sm text-[10px] text-on-surface-variant">0</div>
+<!-- Signal Blue Line (Mocked with SVG) -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<!-- Line moving 42 -> 64 -->
+<polyline fill="none" points="0,58 25,55 50,48 75,40 100,36" stroke="#0045dd" stroke-linejoin="round" stroke-width="2"></polyline>
+<!-- Data points -->
+<circle cx="0" cy="58" fill="#0045dd" r="1.5"></circle>
+<circle cx="25" cy="55" fill="#0045dd" r="1.5"></circle>
+<circle cx="50" cy="48" fill="#0045dd" r="1.5"></circle>
+<circle cx="75" cy="40" fill="#0045dd" r="1.5"></circle>
+<circle cx="100" cy="36" fill="#0045dd" r="2.5"></circle>
+</svg>
+<!-- X-Axis Labels -->
+<div class="absolute -bottom-6 left-0 font-data-sm text-[10px] text-on-surface-variant">90d ago</div>
+<div class="absolute -bottom-6 right-0 font-data-sm text-[10px] text-on-surface-variant">Today</div>
+</div>
+</div>
+<!-- Provenance / Evidence List -->
+<div class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded">
+<div class="p-4 border-b border-outline-variant">
+<h3 class="font-display text-headline-md text-on-surface">Provenance / Evidence List</h3>
+</div>
+<div class="w-full flex flex-col">
+<!-- Table Header -->
+<div class="flex items-center px-4 py-2 bg-surface-variant border-b border-outline-variant font-data-sm text-[11px] text-on-surface-variant uppercase tracking-wider">
+<div class="flex-grow">Activity Vector</div>
+<div class="w-24 text-right">Delta</div>
+<div class="w-32 text-right">Timestamp</div>
+</div>
+<!-- Rows -->
+<div class="flex items-center px-4 py-3 border-b border-outline-variant hover:bg-surface transition-colors cursor-default">
+<div class="flex-grow flex items-center">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant mr-3">data_object</span>
+<span class="font-display text-body-md text-on-surface font-medium">Data Stream Normalization</span>
+</div>
+<div class="w-24 text-right font-data-lg text-data-lg text-tertiary">+4.2</div>
+<div class="w-32 text-right font-data-sm text-data-sm text-on-surface-variant">2024-05-12</div>
+</div>
+<div class="flex items-center px-4 py-3 border-b border-outline-variant hover:bg-surface transition-colors cursor-default">
+<div class="flex-grow flex items-center">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant mr-3">architecture</span>
+<span class="font-display text-body-md text-on-surface font-medium">Architectural Pattern Recognition</span>
+</div>
+<div class="w-24 text-right font-data-lg text-data-lg text-tertiary">+6.1</div>
+<div class="w-32 text-right font-data-sm text-data-sm text-on-surface-variant">2024-05-08</div>
+</div>
+<div class="flex items-center px-4 py-3 border-b border-outline-variant hover:bg-surface transition-colors cursor-default">
+<div class="flex-grow flex items-center">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant mr-3">speed</span>
+<span class="font-display text-body-md text-on-surface font-medium">Zero-shot Inference Baseline</span>
+</div>
+<div class="w-24 text-right font-data-lg text-data-lg text-tertiary">+2.8</div>
+<div class="w-32 text-right font-data-sm text-data-sm text-on-surface-variant">2024-04-29</div>
+</div>
+<div class="flex items-center px-4 py-3 hover:bg-surface transition-colors cursor-default">
+<div class="flex-grow flex items-center">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant mr-3">schema</span>
+<span class="font-display text-body-md text-on-surface font-medium">Workflow Orchestration Level 1</span>
+</div>
+<div class="w-24 text-right font-data-lg text-data-lg text-tertiary">+12.0</div>
+<div class="w-32 text-right font-data-sm text-data-sm text-on-surface-variant">2024-04-15</div>
+</div>
+</div>
+</div>
+</div> <!-- End Grid -->
+</div>
+</main>
+</body></html>

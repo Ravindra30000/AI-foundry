@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Sign Up</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#65fade",
+                        "surface": "#F2EFE8", /* Overridden per prompt to Paper */
+                        "secondary-fixed-dim": "#ffb59f",
+                        "surface-dim": "#d9d9df",
+                        "tertiary-container": "#007e6c",
+                        "on-secondary-container": "#5f1600",
+                        "background": "#F2EFE8", /* Overridden per prompt to Paper */
+                        "surface-container-highest": "#e2e2e8",
+                        "inverse-on-surface": "#f0f0f6",
+                        "outline": "#DBD5C7", /* Overridden per prompt to Steel */
+                        "secondary-fixed": "#ffdbd1",
+                        "secondary-container": "#fd6a3d",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#E1562A", /* Overridden per prompt to Ember */
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#2b5fff",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e2e2e8",
+                        "surface-container-low": "#f3f3f9",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#b7c4ff",
+                        "on-primary-container": "#f3f2ff",
+                        "surface-bright": "#ffffff", /* Used for Card */
+                        "on-primary-fixed-variant": "#0038b7",
+                        "on-background": "#1a1c20",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001452",
+                        "primary-fixed": "#dde1ff",
+                        "surface-tint": "#024bee",
+                        "tertiary": "#006355",
+                        "inverse-surface": "#2f3035",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e8e8ed",
+                        "on-tertiary-container": "#cafff1",
+                        "outline-variant": "#c3c5d9",
+                        "primary": "#2B5FFF", /* Overridden per prompt to Signal-Blue */
+                        "on-surface-variant": "#434656",
+                        "on-surface": "#1a1c20",
+                        "surface-container": "#ededf3",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#00201b",
+                        "on-secondary-fixed-variant": "#862300",
+                        "on-secondary-fixed": "#3a0a00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "container-max": "1280px",
+                        "unit": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Geist", "sans-serif"],
+                        "label-caps": ["JetBrains Mono", "monospace"],
+                        "data-lg": ["JetBrains Mono", "monospace"],
+                        "headline-lg": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"],
+                        "data-sm": ["JetBrains Mono", "monospace"],
+                        "headline-lg-mobile": ["Geist", "sans-serif"],
+                        "display": ["Geist", "sans-serif"],
+                        "body-lg": ["Geist", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Hide navigation shell as this is a transactional page */
+        #nav-shell { display: none !important; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex items-center justify-center p-margin-mobile md:p-margin-desktop antialiased">
+<!-- Transactional Canvas -->
+<main class="w-full max-w-[440px]">
+<!-- Main Card -->
+<div class="bg-surface-container-lowest border border-outline rounded-lg p-8 shadow-sm">
+<!-- Header -->
+<div class="flex flex-col items-center mb-8">
+<div class="w-12 h-12 bg-on-background rounded-xl flex items-center justify-center mb-4 relative">
+<span class="font-headline-md text-surface-container-lowest font-bold">F</span>
+<div class="w-2 h-2 bg-secondary rounded-sm absolute bottom-3 right-3"></div>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">AI FOUNDRY</h1>
+</div>
+<!-- Social Auth -->
+<div class="space-y-3 mb-6">
+<button class="w-full flex items-center justify-center gap-3 py-2.5 px-4 bg-surface-container-lowest border border-primary text-primary font-body-md text-body-md rounded-DEFAULT hover:bg-surface-container-low transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1">
+<svg class="w-5 h-5" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+                    Continue with Google
+                </button>
+<button class="w-full flex items-center justify-center gap-3 py-2.5 px-4 bg-surface-container-lowest border border-primary text-primary font-body-md text-body-md rounded-DEFAULT hover:bg-surface-container-low transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path>
+</svg>
+                    Continue with GitHub
+                </button>
+</div>
+<!-- Divider -->
+<div class="flex items-center mb-6">
+<div class="flex-grow border-t border-outline"></div>
+<span class="mx-4 text-on-surface-variant font-data-sm text-data-sm">or</span>
+<div class="flex-grow border-t border-outline"></div>
+</div>
+<!-- Form -->
+<form class="space-y-4">
+<!-- Email Field with Validation Error -->
+<div class="space-y-1">
+<label class="block font-headline-md text-[13px] font-semibold text-on-surface" for="email">Email</label>
+<input aria-describedby="email-error" aria-invalid="true" class="w-full px-3 py-2 bg-surface-container-lowest border border-error text-on-surface font-body-md text-body-md rounded-DEFAULT focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-shadow" id="email" type="email" value="alex@example.com"/>
+<p class="font-data-sm text-data-sm text-error mt-1" id="email-error">This email is already registered</p>
+</div>
+<!-- Password Field -->
+<div class="space-y-1">
+<div class="flex justify-between items-center">
+<label class="block font-headline-md text-[13px] font-semibold text-on-surface" for="password">Password</label>
+</div>
+<input class="w-full px-3 py-2 bg-surface-container-lowest border border-outline text-on-surface font-body-md text-body-md rounded-DEFAULT focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-shadow" id="password" placeholder="••••••••" type="password"/>
+<p class="font-data-sm text-[11px] text-on-surface-variant mt-1 font-label-caps">Must be at least 8 characters</p>
+</div>
+<!-- Submit Action -->
+<button class="w-full mt-6 py-2.5 px-4 bg-secondary text-on-secondary font-headline-md text-[14px] font-semibold rounded-DEFAULT hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="submit">
+                    Create account
+                </button>
+</form>
+<!-- Links -->
+<div class="mt-6 flex flex-col items-center space-y-2">
+<a class="text-primary hover:text-surface-tint font-body-md text-body-md transition-colors" href="#">Email me a magic link</a>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Already have an account? <a class="text-primary hover:text-surface-tint font-semibold transition-colors" href="#">Log in</a>
+</p>
+</div>
+</div>
+<!-- Footer -->
+<div class="mt-6 text-center">
+<p class="font-data-sm text-[11px] text-on-surface-variant">
+                By signing up, you agree to our <a class="underline hover:text-on-surface transition-colors" href="#">Terms of Service</a> and <a class="underline hover:text-on-surface transition-colors" href="#">Privacy Policy</a>.
+            </p>
+</div>
+</main>
+</body></html>

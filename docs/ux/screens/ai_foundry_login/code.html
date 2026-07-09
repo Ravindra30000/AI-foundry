@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Log In</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#65fade",
+                        "surface": "#f9f9ff",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "surface-dim": "#d9d9df",
+                        "tertiary-container": "#007e6c",
+                        "on-secondary-container": "#5f1600",
+                        "background": "#f9f9ff",
+                        "surface-container-highest": "#e2e2e8",
+                        "inverse-on-surface": "#f0f0f6",
+                        "outline": "#747687",
+                        "secondary-fixed": "#ffdbd1",
+                        "secondary-container": "#fd6a3d",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#ae3204",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#2b5fff",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e2e2e8",
+                        "surface-container-low": "#f3f3f9",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#b7c4ff",
+                        "on-primary-container": "#f3f2ff",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "on-background": "#1a1c20",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#001452",
+                        "primary-fixed": "#dde1ff",
+                        "surface-tint": "#024bee",
+                        "tertiary": "#006355",
+                        "inverse-surface": "#2f3035",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e8e8ed",
+                        "on-tertiary-container": "#cafff1",
+                        "outline-variant": "#c3c5d9",
+                        "primary": "#0045dd",
+                        "on-surface-variant": "#434656",
+                        "on-surface": "#1a1c20",
+                        "surface-container": "#ededf3",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#00201b",
+                        "on-secondary-fixed-variant": "#862300",
+                        "on-secondary-fixed": "#3a0a00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "container-max": "1280px",
+                        "unit": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Geist Sans"],
+                        "label-caps": ["JetBrains Mono"],
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-lg": ["Geist Sans"],
+                        "headline-md": ["Geist Sans"],
+                        "data-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist Sans"],
+                        "display": ["Geist Sans"],
+                        "body-lg": ["Geist Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Strict flat minimalist aesthetic overrides */
+        input:focus {
+            box-shadow: 0 0 0 2px var(--color-primary) !important;
+            border-color: transparent !important;
+            outline: none !important;
+        }
+        
+        .spark-button {
+            background-color: var(--color-secondary);
+            color: var(--color-on-secondary);
+        }
+        
+        .spark-button:hover {
+            background-color: var(--color-on-secondary-container);
+        }
+    </style>
+</head>
+<body class="bg-[#F2EFE8] text-on-background font-body-md min-h-screen flex items-center justify-center p-margin-mobile md:p-margin-desktop antialiased">
+<!-- Container for centering -->
+<main class="w-full max-w-[440px] flex flex-col gap-8">
+<!-- Auth Card -->
+<div class="bg-surface-container-lowest border border-[#DBD5C7] rounded-lg p-8 md:p-10 flex flex-col gap-6 shadow-sm">
+<!-- Brand Header -->
+<div class="flex flex-col items-center justify-center gap-3 mb-2">
+<div class="w-12 h-12 bg-on-background text-on-primary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined fill text-2xl" data-icon="polyline">polyline</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">AI FOUNDRY</h1>
+</div>
+<!-- Error Banner -->
+<div class="bg-error-container text-on-error-container border border-error p-3 rounded flex gap-2 items-start" role="alert">
+<span class="material-symbols-outlined text-lg mt-0.5" data-icon="warning">warning</span>
+<p class="font-body-md text-body-md text-sm">The credentials provided do not match our records.</p>
+</div>
+<!-- SSO Methods -->
+<div class="flex flex-col gap-3">
+<button class="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-surface-container-lowest border border-[#DBD5C7] text-on-surface font-data-lg text-data-lg rounded hover:bg-surface-container-low transition-colors focus:ring-2 focus:ring-primary focus:outline-none" type="button">
+<img alt="Google Logo" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgBp6Fv7IUsGJQrT2JzCmiFCR2vYDqMKYXcxvd_8yghs45u4p4IrIesWjzK1TR6cNfAXiwyCQTsFZDrNakB2tP4g03pzRTpoBiWPy3Qze0uu43_xC1k-a-cujZlhcz-kJ_IOAun3WabhjPcZZuVSrygYHL7UJiR4Bm6t5J2-gR-uXX06wUMrzRwLwYPH5BTR1qk3okIKgAz1Z8QmwhnccKpoxy1WMDPFr-1yJZZsa1kCRyLe_RWrtuCA"/>
+                    Continue with Google
+                </button>
+<button class="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-surface-container-lowest border border-[#DBD5C7] text-on-surface font-data-lg text-data-lg rounded hover:bg-surface-container-low transition-colors focus:ring-2 focus:ring-primary focus:outline-none" type="button">
+<img alt="GitHub Logo" class="w-5 h-5 opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVkTl9b3fNWY1J-S7RdXFLJmPWNlU7WxsYmdJbcRtPE3N9aoc_EDaPTIM3uK8sMjmFdz0HXC5__jM0pPvDTn3H28fbtylBUkX3e8CS75L871X3NUDI1Pz-APM4BeumAtBSSlUOgwIieq6NPoLUR2OMKF9Nq6nZrNgaP26r-ixeaUdWWMKkQXBgbPF-ZKRF54qtEe9MkBpBlXWb4w83860XDwABPUqDC59TKos0-C32xT-PAHvLzolg0Q"/>
+                    Continue with GitHub
+                </button>
+</div>
+<!-- Divider -->
+<div class="relative flex items-center py-2">
+<div class="flex-grow border-t border-[#DBD5C7]"></div>
+<span class="flex-shrink-0 mx-4 text-on-surface-variant font-label-caps text-label-caps uppercase">or</span>
+<div class="flex-grow border-t border-[#DBD5C7]"></div>
+</div>
+<!-- Credentials Form -->
+<form action="#" class="flex flex-col gap-5" method="POST" onsubmit="event.preventDefault();">
+<div class="flex flex-col gap-1.5">
+<label class="font-data-sm text-data-sm text-on-surface" for="email">Email Address</label>
+<input class="w-full bg-surface-container-lowest border border-[#DBD5C7] rounded px-3 py-2 font-body-md text-body-md text-on-surface placeholder:text-outline-variant focus:border-transparent focus:ring-2 focus:ring-primary transition-shadow" id="email" name="email" required="" type="email" value="analyst@aifoundry.com"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="font-data-sm text-data-sm text-on-surface" for="password">Password</label>
+<a class="font-body-md text-body-md text-xs text-primary hover:underline focus:outline-none focus:ring-1 focus:ring-primary rounded" href="#">Forgot password?</a>
+</div>
+<input class="w-full bg-surface-container-lowest border border-error rounded px-3 py-2 font-body-md text-body-md text-on-surface placeholder:text-outline-variant focus:border-transparent focus:ring-2 focus:ring-primary transition-shadow" id="password" name="password" required="" type="password" value="*********"/>
+</div>
+<!-- Primary Action (The Spark) -->
+<button class="w-full spark-button font-data-lg text-data-lg py-3 rounded mt-2 transition-colors focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none shadow-sm" type="submit">
+                    Log in
+                </button>
+</form>
+<!-- Sign up link -->
+<div class="text-center mt-2">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    Don't have an account? 
+                    <a class="text-primary hover:underline font-medium focus:outline-none focus:ring-1 focus:ring-primary rounded" href="#">Sign up</a>
+</p>
+</div>
+</div>
+<!-- System Note Footer -->
+<div class="text-center px-4">
+<p class="font-data-sm text-data-sm text-[#1C2333] opacity-70">
+<span class="material-symbols-outlined text-[14px] align-text-bottom mr-1" data-icon="info">info</span>
+                Too many failed attempts. Please wait 15 minutes before trying again.
+            </p>
+</div>
+</main>
+</body></html>

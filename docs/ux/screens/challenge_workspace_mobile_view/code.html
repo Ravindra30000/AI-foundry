@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Challenge Workspace - Mobile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#fd6a3d",
+                        "on-secondary-container": "#5f1600",
+                        "on-primary-container": "#f3f2ff",
+                        "primary-container": "#2b5fff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d9d9df",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "tertiary": "#006355",
+                        "primary": "#0045dd",
+                        "on-surface": "#1a1c20",
+                        "on-secondary-fixed-variant": "#862300",
+                        "on-tertiary-container": "#cafff1",
+                        "on-secondary-fixed": "#3a0a00",
+                        "background": "#f9f9ff",
+                        "surface-variant": "#e2e2e8",
+                        "inverse-primary": "#b7c4ff",
+                        "surface-tint": "#024bee",
+                        "secondary": "#ae3204",
+                        "on-error-container": "#93000a",
+                        "on-background": "#1a1c20",
+                        "on-primary-fixed": "#001452",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e8e8ed",
+                        "outline": "#747687",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "surface-container-highest": "#e2e2e8",
+                        "secondary-fixed": "#ffdbd1",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "outline-variant": "#c3c5d9",
+                        "on-surface-variant": "#434656",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container": "#ededf3",
+                        "inverse-on-surface": "#f0f0f6",
+                        "on-tertiary-fixed": "#00201b",
+                        "surface-container-low": "#f3f3f9",
+                        "primary-fixed": "#dde1ff",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "tertiary-container": "#007e6c",
+                        "tertiary-fixed": "#65fade",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2f3035",
+                        "surface": "#f9f9ff",
+                        "surface-bright": "#f9f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg": ["Geist Sans"],
+                        "data-sm": ["JetBrains Mono"],
+                        "headline-md": ["Geist Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "body-lg": ["Geist Sans"],
+                        "display": ["Geist Sans"],
+                        "body-md": ["Geist Sans"],
+                        "headline-lg-mobile": ["Geist Sans"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Minimal custom styles to ensure the slide-up panel behavior */
+        .mentor-panel {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mentor-panel.collapsed {
+            transform: translateY(calc(100% - 48px)); /* 48px is the height of the tab */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface h-screen w-full overflow-hidden flex flex-col font-body-md">
+<!-- Top Header -->
+<header class="flex justify-between items-center h-16 px-margin-mobile w-full bg-surface-container-lowest border-b border-outline-variant z-50 flex-shrink-0">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">CHALLENGE 04</span>
+<h1 class="font-headline-md text-headline-md font-semibold text-on-surface truncate max-w-[200px]">Agentic Pipeline</h1>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-secondary-fixed text-on-secondary-fixed px-3 py-1.5 rounded-DEFAULT border border-secondary-fixed-dim">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-data-sm text-data-sm font-bold">+2.4 Δ</span>
+</div>
+</header>
+<!-- Main Canvas Area -->
+<main class="flex-grow flex flex-col relative overflow-hidden bg-background">
+<!-- Editor Header -->
+<div class="flex items-center justify-between px-4 py-2 border-b border-outline-variant bg-surface-container-lowest text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">description</span>
+<span class="font-data-sm text-data-sm">pipeline_spec.yaml</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">undo</span>
+</button>
+<button class="hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">redo</span>
+</button>
+</div>
+</div>
+<!-- Editor Content (Mock) -->
+<div class="flex-grow overflow-auto bg-surface-container-lowest font-data-sm text-data-sm p-4 relative">
+<div class="flex w-full">
+<!-- Line Numbers -->
+<div class="flex flex-col items-end pr-4 text-outline select-none border-r border-outline-variant mr-4 min-h-full">
+<span>1</span>
+<span>2</span>
+<span>3</span>
+<span>4</span>
+<span>5</span>
+<span>6</span>
+<span>7</span>
+<span>8</span>
+<span>9</span>
+<span>10</span>
+<span>11</span>
+<span>12</span>
+</div>
+<!-- Code Content -->
+<div class="flex flex-col text-on-surface whitespace-pre overflow-x-auto pb-32">
+<span class="text-tertiary">version:</span> '1.0'
+<span class="text-tertiary">agent:</span>
+<span class="text-primary">name:</span> DataHarvester
+  <span class="text-primary">role:</span> primary_extractor
+  <span class="text-primary">parameters:</span>
+<span class="text-secondary-container">max_depth:</span> <span class="text-on-surface-variant"># TODO: Define depth limit</span>
+<span class="text-secondary-container">timeout_ms:</span> 5000
+    <span class="text-secondary-container">retry_strategy:</span> exponential_backoff
+
+<span class="text-tertiary">nodes:</span>
+  - <span class="text-primary">id:</span> ingest_01
+    <span class="text-primary">type:</span> REST_Source
+                </div>
+</div>
+<!-- Active Line Indicator -->
+<div class="absolute left-0 right-0 top-[112px] h-[24px] bg-primary/10 border-l-2 border-primary pointer-events-none"></div>
+</div>
+</main>
+<!-- Slide-up AI Mentor Panel -->
+<div class="mentor-panel collapsed fixed bottom-[72px] left-0 w-full bg-surface-container-lowest border-t border-outline-variant z-40 shadow-[0_-4px_24px_rgba(0,0,0,0.05)] flex flex-col h-[300px]" id="mentorPanel">
+<!-- Tab Handle -->
+<button class="h-12 w-full flex items-center justify-between px-margin-mobile border-b border-outline-variant bg-surface-container-low hover:bg-surface-container transition-colors focus:outline-none focus:bg-surface-container" id="mentorTabBtn">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-label-caps text-label-caps text-on-surface">MENTOR ADVICE</span>
+<span class="w-2 h-2 rounded-full bg-primary relative flex items-center justify-center">
+<span class="absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 animate-ping"></span>
+</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-300" id="mentorChevron">expand_less</span>
+</button>
+<!-- Panel Content -->
+<div class="flex-grow overflow-y-auto p-margin-mobile flex flex-col gap-4">
+<div class="flex gap-3">
+<div class="w-8 h-8 rounded-DEFAULT bg-primary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-primary-container text-[18px]">smart_toy</span>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-data-sm text-data-sm font-bold text-on-surface">Analysis: Line 6</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        I notice you're configuring the extraction parameters. Consider setting explicit recursive depth limits. Infinite recursion in the <code>DataHarvester</code> could cause an early timeout given your 5000ms threshold.
+                    </p>
+<div class="bg-surface-container p-3 rounded-DEFAULT border border-outline-variant font-data-sm text-data-sm mt-2">
+<span class="text-secondary-container">max_depth:</span> 3
+                    </div>
+<div class="flex gap-2 mt-2">
+<button class="px-3 py-1.5 border border-outline-variant rounded-DEFAULT font-label-caps text-label-caps text-on-surface hover:bg-surface-container transition-colors">DISMISS</button>
+<button class="px-3 py-1.5 bg-surface-container-high border border-primary text-primary rounded-DEFAULT font-label-caps text-label-caps hover:bg-surface-container-highest transition-colors">APPLY SUGGESTION</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pinned Bottom Action -->
+<div class="fixed bottom-0 left-0 w-full h-[72px] bg-surface-container-lowest border-t border-outline-variant px-margin-mobile py-4 z-50 flex items-center justify-center">
+<button class="w-full h-full bg-primary text-on-primary rounded-DEFAULT font-label-caps text-label-caps flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[18px]">publish</span>
+            SUBMIT FOR REVIEW
+        </button>
+</div>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mentorPanel = document.getElementById('mentorPanel');
+            const mentorTabBtn = document.getElementById('mentorTabBtn');
+            const mentorChevron = document.getElementById('mentorChevron');
+
+            mentorTabBtn.addEventListener('click', () => {
+                const isCollapsed = mentorPanel.classList.contains('collapsed');
+                
+                if (isCollapsed) {
+                    mentorPanel.classList.remove('collapsed');
+                    mentorChevron.style.transform = 'rotate(180deg)';
+                } else {
+                    mentorPanel.classList.add('collapsed');
+                    mentorChevron.style.transform = 'rotate(0deg)';
+                }
+            });
+        });
+    </script>
+</body></html>

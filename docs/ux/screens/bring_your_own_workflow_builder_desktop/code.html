@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Workflow Builder - AI Foundry</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#024bee",
+                      "surface-container-highest": "#e2e2e8",
+                      "outline": "#747687",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed": "#dde1ff",
+                      "on-secondary-container": "#5f1600",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "tertiary": "#006355",
+                      "secondary": "#ae3204",
+                      "on-primary-fixed": "#001452",
+                      "background": "#f9f9ff",
+                      "on-secondary-fixed": "#3a0a00",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f3f3f9",
+                      "inverse-on-surface": "#f0f0f6",
+                      "on-primary-fixed-variant": "#0038b7",
+                      "surface": "#f9f9ff",
+                      "on-tertiary-fixed-variant": "#005045",
+                      "on-secondary-fixed-variant": "#862300",
+                      "on-tertiary": "#ffffff",
+                      "surface-bright": "#f9f9ff",
+                      "on-tertiary-fixed": "#00201b",
+                      "tertiary-fixed": "#65fade",
+                      "tertiary-container": "#007e6c",
+                      "surface-variant": "#e2e2e8",
+                      "primary-container": "#2b5fff",
+                      "primary": "#0045dd",
+                      "outline-variant": "#c3c5d9",
+                      "on-surface-variant": "#434656",
+                      "tertiary-fixed-dim": "#41ddc2",
+                      "on-error-container": "#93000a",
+                      "surface-container": "#ededf3",
+                      "on-error": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#e8e8ed",
+                      "inverse-surface": "#2f3035",
+                      "surface-dim": "#d9d9df",
+                      "error": "#ba1a1a",
+                      "on-background": "#1a1c20",
+                      "on-tertiary-container": "#cafff1",
+                      "secondary-fixed-dim": "#ffb59f",
+                      "secondary-container": "#fd6a3d",
+                      "on-primary-container": "#f3f2ff",
+                      "inverse-primary": "#b7c4ff",
+                      "secondary-fixed": "#ffdbd1",
+                      "on-surface": "#1a1c20"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "unit": "4px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "data-sm": ["JetBrains Mono"],
+                      "body-lg": ["Geist"],
+                      "headline-lg-mobile": ["Geist"],
+                      "display": ["Geist"],
+                      "data-lg": ["JetBrains Mono"],
+                      "headline-lg": ["Geist"],
+                      "body-md": ["Geist"],
+                      "headline-md": ["Geist"],
+                      "label-caps": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                      "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                      "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                      "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                      "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                      "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                      "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                      "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                      "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        /* Custom scrollbar for instrument feel */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c3c5d9; border-radius: 2px; }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface h-screen overflow-hidden flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- Shared Component: SideNavBar -->
+<nav class="bg-surface-container-low h-screen w-[280px] fixed left-0 top-0 border-r border-outline-variant flex flex-col overflow-y-auto z-50">
+<div class="px-margin-desktop py-6">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">AI Foundry</h1>
+<p class="font-data-sm text-data-sm text-on-surface-variant uppercase mt-1 tracking-wider">Instrument Panel</p>
+</div>
+<div class="px-margin-mobile mb-6">
+<button class="w-full flex items-center justify-center gap-2 border border-outline-variant bg-surface-container-lowest py-2 font-label-caps text-label-caps text-on-surface hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Workflow
+            </button>
+</div>
+<ul class="flex flex-col flex-1">
+<!-- Active: Workbench -->
+<li>
+<a class="flex items-center gap-3 px-margin-mobile py-3 text-primary font-bold border-r-2 border-primary bg-primary-container/10" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">construction</span>
+<span class="font-body-md text-body-md">Workbench</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-margin-mobile py-3 text-on-surface-variant hover:bg-surface-container transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-body-md text-body-md">Workflows</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-margin-mobile py-3 text-on-surface-variant hover:bg-surface-container transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">deployed_code</span>
+<span class="font-body-md text-body-md">Artifacts</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-margin-mobile py-3 text-on-surface-variant hover:bg-surface-container transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">straighten</span>
+<span class="font-body-md text-body-md">Dimensions</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-margin-mobile py-3 text-on-surface-variant hover:bg-surface-container transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto border-t border-outline-variant">
+<ul class="flex flex-col py-2">
+<li>
+<a class="flex items-center gap-3 px-margin-mobile py-2 text-on-surface-variant hover:bg-surface-container transition-colors cursor-pointer" href="#">
+<span class="material-symbols-outlined text-[18px]">description</span>
+<span class="font-body-md text-body-md text-sm">Documentation</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-margin-mobile py-2 text-on-surface-variant hover:bg-surface-container transition-colors cursor-pointer" href="#">
+<span class="material-symbols-outlined text-[18px]">help</span>
+<span class="font-body-md text-body-md text-sm">Support</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<div class="ml-[280px] flex-1 flex flex-col relative h-full">
+<!-- Shared Component: TopAppBar -->
+<header class="bg-surface h-16 sticky top-0 z-40 border-b border-outline-variant flex justify-between items-center px-margin-desktop">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Workflow Builder</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="pl-9 pr-4 py-1.5 bg-surface-container border border-outline-variant text-body-md font-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64 rounded-none placeholder:text-on-surface-variant" placeholder="Search resources..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<button class="ml-4 border border-outline-variant bg-surface-container-lowest px-4 py-1.5 font-label-caps text-label-caps text-on-surface hover:border-primary transition-colors">
+                    Deploy Loop
+                </button>
+</div>
+</header>
+<!-- Main Scrolling Content -->
+<main class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop">
+<div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Form Area -->
+<div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-6">
+<div class="bg-surface-container-lowest border border-outline-variant p-6 md:p-8">
+<div class="mb-8 border-b border-outline-variant pb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Define Parameters</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Configure the execution logic and expected outputs for this specific run.</p>
+</div>
+<form class="flex flex-col gap-6" id="workflow-form">
+<!-- Field: Workflow Name -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface" for="workflow-name">Workflow Name <span class="text-error">*</span></label>
+<input class="w-full bg-surface border border-outline-variant px-3 py-2 font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="workflow-name" placeholder="e.g., Semantic Data Extraction - V2" type="text"/>
+</div>
+<!-- Field: Task/Goal -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface" for="workflow-goal">Task / Primary Goal</label>
+<textarea class="w-full bg-surface border border-outline-variant px-3 py-2 font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all resize-none" id="workflow-goal" placeholder="Describe the operational objective of this workflow..." rows="3"></textarea>
+</div>
+<!-- Dual Grid Fields -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Field: Inputs -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface" for="workflow-inputs">Data Inputs</label>
+<input class="w-full bg-surface border border-outline-variant px-3 py-2 font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="workflow-inputs" placeholder="API Endpoints, CSV, PDFs..." type="text"/>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-1">Separate sources with commas.</p>
+</div>
+<!-- Field: Expected Artifact -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface" for="workflow-artifact">Expected Artifact</label>
+<input class="w-full bg-surface border border-outline-variant px-3 py-2 font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="workflow-artifact" placeholder="e.g., Structured JSON, Summary Report" type="text"/>
+</div>
+</div>
+<!-- Field: Target Dimensions (Chips) -->
+<div class="flex flex-col gap-3 mt-4 border-t border-outline-variant pt-6">
+<label class="font-label-caps text-label-caps text-on-surface flex justify-between items-center">
+                                    Target Measurement Dimensions
+                                    <span class="font-data-sm text-on-surface-variant font-normal">Select applicable metrics</span>
+</label>
+<div class="flex flex-wrap gap-2" id="dimension-chips">
+<button class="border border-outline-variant bg-surface px-3 py-1 font-data-sm text-data-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors cursor-pointer select-none" type="button">Accuracy</button>
+<button class="border border-outline-variant bg-surface px-3 py-1 font-data-sm text-data-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors cursor-pointer select-none" type="button">Latency</button>
+<button class="border border-outline-variant bg-surface px-3 py-1 font-data-sm text-data-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors cursor-pointer select-none" type="button">Cost Efficiency</button>
+<button class="border border-outline-variant bg-surface px-3 py-1 font-data-sm text-data-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors cursor-pointer select-none" type="button">Toxicity</button>
+<button class="border border-outline-variant bg-surface px-3 py-1 font-data-sm text-data-sm text-on-surface-variant hover:border-primary hover:text-primary transition-colors cursor-pointer select-none" type="button">Relevance</button>
+</div>
+</div>
+</form>
+</div>
+<!-- Quality Gate Info Box -->
+<div class="bg-surface-container p-4 border border-outline-variant flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary mt-0.5">policy</span>
+<div>
+<h4 class="font-data-sm text-data-sm font-bold text-on-surface mb-1">Quality Gate Enforcement</h4>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Workflows deployed to production are automatically measured against the selected target dimensions. Runs falling below a 95% confidence threshold will trigger manual review protocols.</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Live Preview & Actions -->
+<div class="lg:col-span-5 xl:col-span-4 flex flex-col gap-6 sticky top-24">
+<!-- Preview Card -->
+<div class="bg-surface-container-lowest border border-outline-variant flex flex-col">
+<div class="bg-surface-container px-4 py-2 border-b border-outline-variant flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Live Preview</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">visibility</span>
+</div>
+<div class="p-6 flex flex-col gap-4">
+<!-- Preview Content -->
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold break-words" id="preview-name">Untitled Workflow</h3>
+<div class="flex gap-2 mt-2" id="preview-tags-container">
+<span class="bg-surface-container-high px-2 py-0.5 font-data-sm text-[10px] text-on-surface-variant border border-outline-variant">DRAFT</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm line-clamp-3" id="preview-goal">No description provided. Define the primary goal to see it reflected here.</p>
+<div class="grid grid-cols-2 gap-4 pt-4 border-t border-outline-variant">
+<div>
+<span class="block font-label-caps text-[10px] text-on-surface-variant mb-1">INPUTS</span>
+<span class="font-data-sm text-data-sm text-on-surface truncate block" id="preview-inputs">-</span>
+</div>
+<div>
+<span class="block font-label-caps text-[10px] text-on-surface-variant mb-1">OUTPUT</span>
+<span class="font-data-sm text-data-sm text-on-surface truncate block" id="preview-artifact">-</span>
+</div>
+</div>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full bg-secondary-container text-on-secondary-container font-label-caps text-label-caps py-4 border border-secondary-container hover:bg-secondary hover:text-white hover:border-secondary transition-all flex items-center justify-center gap-2 group">
+                        Create Workflow
+                        <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+<!-- Minimal script for interactions -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dimension Chips Interaction
+            const chips = document.querySelectorAll('#dimension-chips button');
+            chips.forEach(chip => {
+                chip.addEventListener('click', function() {
+                    const isActive = this.classList.contains('border-primary');
+                    if (isActive) {
+                        this.classList.remove('border-primary', 'bg-primary-container', 'text-on-primary-container');
+                        this.classList.add('border-outline-variant', 'bg-surface', 'text-on-surface-variant');
+                    } else {
+                        this.classList.remove('border-outline-variant', 'bg-surface', 'text-on-surface-variant');
+                        this.classList.add('border-primary', 'bg-primary-container', 'text-on-primary-container');
+                    }
+                });
+            });
+
+            // Live Preview Sync
+            const nameInput = document.getElementById('workflow-name');
+            const goalInput = document.getElementById('workflow-goal');
+            const inputsInput = document.getElementById('workflow-inputs');
+            const artifactInput = document.getElementById('workflow-artifact');
+
+            const previewName = document.getElementById('preview-name');
+            const previewGoal = document.getElementById('preview-goal');
+            const previewInputs = document.getElementById('preview-inputs');
+            const previewArtifact = document.getElementById('preview-artifact');
+
+            const syncPreview = () => {
+                previewName.textContent = nameInput.value || 'Untitled Workflow';
+                previewName.classList.toggle('text-on-surface-variant', !nameInput.value);
+                
+                previewGoal.textContent = goalInput.value || 'No description provided. Define the primary goal to see it reflected here.';
+                
+                previewInputs.textContent = inputsInput.value || '-';
+                previewArtifact.textContent = artifactInput.value || '-';
+            };
+
+            nameInput.addEventListener('input', syncPreview);
+            goalInput.addEventListener('input', syncPreview);
+            inputsInput.addEventListener('input', syncPreview);
+            artifactInput.addEventListener('input', syncPreview);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - The Operating System for AI Readiness</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f9f9ff",
+                        "surface-container-high": "#e8e8ed",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "tertiary": "#006355",
+                        "on-secondary-container": "#5f1600",
+                        "on-secondary": "#ffffff",
+                        "background": "#f9f9ff",
+                        "surface-container-low": "#f3f3f9",
+                        "secondary-container": "#fd6a3d",
+                        "tertiary-fixed": "#65fade",
+                        "on-background": "#1a1c20",
+                        "inverse-surface": "#2f3035",
+                        "on-primary-container": "#f3f2ff",
+                        "on-secondary-fixed": "#3a0a00",
+                        "primary-fixed": "#dde1ff",
+                        "on-tertiary-container": "#cafff1",
+                        "surface-container": "#ededf3",
+                        "surface-tint": "#024bee",
+                        "on-primary-fixed": "#001452",
+                        "on-secondary-fixed-variant": "#862300",
+                        "primary": "#0045dd",
+                        "secondary": "#ae3204",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#747687",
+                        "secondary-fixed": "#ffdbd1",
+                        "surface-variant": "#e2e2e8",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#00201b",
+                        "primary-container": "#2b5fff",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d9d9df",
+                        "outline-variant": "#c3c5d9",
+                        "surface-container-highest": "#e2e2e8",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "on-error": "#ffffff",
+                        "on-surface": "#1a1c20",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary-container": "#007e6c",
+                        "inverse-primary": "#b7c4ff",
+                        "on-surface-variant": "#434656",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "inverse-on-surface": "#f0f0f6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Geist Sans", "sans-serif"],
+                        "label-caps": ["JetBrains Mono", "monospace"],
+                        "headline-lg": ["Geist Sans", "sans-serif"],
+                        "data-lg": ["JetBrains Mono", "monospace"],
+                        "body-lg": ["Geist Sans", "sans-serif"],
+                        "data-sm": ["JetBrains Mono", "monospace"],
+                        "headline-lg-mobile": ["Geist Sans", "sans-serif"],
+                        "body-md": ["Geist Sans", "sans-serif"],
+                        "display": ["Geist Sans", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- Minimal Top Nav -->
+<header class="bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 sticky top-0 z-50">
+<div class="text-headline-md font-headline-md font-black tracking-tighter text-on-background uppercase">
+            AI FOUNDRY
+        </div>
+<nav class="flex items-center gap-4">
+<button class="bg-surface-container-lowest text-primary font-label-caps text-label-caps border border-primary px-4 py-2 hover:bg-surface-container-low transition-colors uppercase tracking-wider">
+                Enter OS
+            </button>
+</nav>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center justify-center px-margin-mobile md:px-margin-desktop py-24 md:py-32 w-full max-w-container-max mx-auto gap-24">
+<!-- Hero Section -->
+<section class="flex flex-col items-center text-center max-w-3xl gap-8">
+<div class="flex flex-col gap-4">
+<h1 class="text-display font-display text-on-background">
+                    The Operating System for AI Readiness.
+                </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-xl mx-auto">
+                    Clinical. Exact. Calibrated.
+                </p>
+</div>
+<button class="bg-secondary-container text-on-secondary border border-secondary-container px-8 py-4 text-label-caps font-label-caps tracking-wider uppercase hover:opacity-90 transition-opacity mt-4 flex items-center gap-2">
+                BEGIN READINESS ASSESSMENT
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</section>
+<!-- Value Props -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter w-full">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col gap-4 rounded-xl items-start justify-between min-h-[200px]">
+<div class="flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary text-[32px]">science</span>
+<h3 class="text-headline-md font-headline-md text-on-background mt-2">Evidence-based</h3>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                    Driven by empirical data and rigorous telemetry. No assumptions, only verifiable metrics.
+                </p>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col gap-4 rounded-xl items-start justify-between min-h-[200px]">
+<div class="flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary text-[32px]">tune</span>
+<h3 class="text-headline-md font-headline-md text-on-background mt-2">Calibrated Growth</h3>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                    Precision tuning of organizational capabilities. Scaling AI impact with controlled variables.
+                </p>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col gap-4 rounded-xl items-start justify-between min-h-[200px]">
+<div class="flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary text-[32px]">security</span>
+<h3 class="text-headline-md font-headline-md text-on-background mt-2">Mission Critical</h3>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                    Engineered for high-stakes deployment environments where reliability is the baseline constraint.
+                </p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest flex justify-between items-center w-full px-margin-desktop py-4 border-t border-outline-variant mt-auto">
+<div class="text-label-caps font-label-caps text-on-surface-variant">
+            © 2024 AI FOUNDRY. INTERNAL USE ONLY.
+        </div>
+<div class="flex gap-6 items-center">
+<span class="text-data-sm font-data-sm text-on-surface-variant">v4.2.0</span>
+<span class="text-data-sm font-data-sm text-on-surface-variant">API Status: Operational</span>
+<a class="text-label-caps font-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Docs</a>
+</div>
+</footer>
+</body></html>

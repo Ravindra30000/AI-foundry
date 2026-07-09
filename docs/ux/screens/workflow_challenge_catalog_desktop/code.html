@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Workflow Challenge Catalog</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#cafff1",
+                        "on-secondary-container": "#5f1600",
+                        "on-primary": "#ffffff",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed": "#65fade",
+                        "surface-container-low": "#f3f3f9",
+                        "secondary-fixed": "#ffdbd1",
+                        "on-secondary-fixed": "#3a0a00",
+                        "surface-tint": "#024bee",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1c20",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#862300",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "primary": "#0045dd",
+                        "on-background": "#1a1c20",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "inverse-on-surface": "#f0f0f6",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#434656",
+                        "outline-variant": "#c3c5d9",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e2e2e8",
+                        "on-primary-container": "#f3f2ff",
+                        "surface-dim": "#d9d9df",
+                        "primary-fixed": "#dde1ff",
+                        "surface-container-highest": "#e2e2e8",
+                        "outline": "#747687",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "surface-container-high": "#e8e8ed",
+                        "secondary": "#ae3204",
+                        "primary-container": "#2b5fff",
+                        "tertiary": "#006355",
+                        "surface": "#f9f9ff",
+                        "inverse-primary": "#b7c4ff",
+                        "tertiary-container": "#007e6c",
+                        "secondary-container": "#fd6a3d",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "on-primary-fixed": "#001452",
+                        "inverse-surface": "#2f3035",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#00201b",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "surface-container": "#ededf3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "unit": "4px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Geist Sans"],
+                        "body-lg": ["Geist Sans"],
+                        "headline-lg": ["Geist Sans"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist Sans"],
+                        "data-sm": ["JetBrains Mono"],
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Geist Sans"],
+                        "display": ["Geist Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md h-screen w-full overflow-hidden flex">
+<!-- Shared Component: SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[280px] bg-background dark:bg-background border-r border-outline-variant dark:border-outline flex flex-col py-gutter px-4 z-20">
+<!-- Header -->
+<div class="mb-8 mt-4 px-2">
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-surface">AI Foundry</h1>
+<p class="text-on-surface-variant font-data-sm text-data-sm mt-1">Precision Workflow</p>
+<!-- Readiness Indicator -->
+<div class="mt-4 bg-surface-variant text-on-surface px-2 py-1 rounded font-label-caps text-label-caps inline-flex items-center gap-2 border border-outline-variant">
+<span class="material-symbols-outlined text-[14px]">diamond</span>
+                L2 · 58~
+            </div>
+</div>
+<!-- Main Nav -->
+<div class="flex-1 flex flex-col gap-1">
+<!-- Active Tab: Foundry -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-container text-primary dark:text-primary-fixed-dim font-bold cursor-pointer active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+<span class="font-body-md text-body-md">Foundry</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-body-md text-body-md">Roadmap</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-body-md text-body-md">Artifacts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="rebase_edit">rebase_edit</span>
+<span class="font-body-md text-body-md">The Loop</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</div>
+<!-- CTA -->
+<button class="mb-4 w-full py-2 px-4 border border-outline-variant rounded-lg text-on-surface font-data-sm text-data-sm hover:bg-surface-container transition-colors">
+            Regenerate plan
+        </button>
+<!-- Footer Nav -->
+<div class="flex flex-col gap-1 border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-body-md text-body-md">Documentation</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<div class="flex-1 ml-[280px] flex flex-col h-full relative w-[calc(100%-280px)]">
+<!-- Shared Component: TopAppBar -->
+<header class="bg-white dark:bg-surface-container-lowest border-b border-outline-variant dark:border-outline flex justify-between items-center w-full h-16 px-margin-desktop shrink-0">
+<!-- Brand / Title -->
+<div class="flex items-center gap-8">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">
+                    Technical Roadmap
+                </div>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center gap-6 pt-1">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-all" href="#">Modules</a>
+<!-- Active Link: Challenges -->
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1 font-medium transition-transform duration-200" href="#">Challenges</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-all" href="#">Practice</a>
+</nav>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="bg-surface-container-lowest border border-outline-variant text-primary font-data-sm text-data-sm px-4 py-1.5 rounded hover:bg-surface-container transition-colors">
+                    Start Next
+                </button>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<button class="p-1 hover:bg-surface-container rounded transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-1 hover:bg-surface-container rounded transition-colors">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Catalog Area -->
+<main class="flex-1 flex overflow-hidden bg-background">
+<!-- Filter Rail -->
+<aside class="w-[240px] shrink-0 border-r border-outline-variant p-gutter overflow-y-auto flex flex-col gap-8 bg-surface-container-lowest">
+<!-- Filter Section: Profession -->
+<div class="flex flex-col gap-3">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Profession</h3>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1 bg-primary text-on-primary rounded font-data-sm text-data-sm border border-primary transition-colors">PM</button>
+<button class="px-3 py-1 bg-transparent text-on-surface-variant rounded font-data-sm text-data-sm border border-outline-variant hover:border-outline transition-colors">Dev</button>
+<button class="px-3 py-1 bg-transparent text-on-surface-variant rounded font-data-sm text-data-sm border border-outline-variant hover:border-outline transition-colors">Designer</button>
+<button class="px-3 py-1 bg-transparent text-on-surface-variant rounded font-data-sm text-data-sm border border-outline-variant hover:border-outline transition-colors">Ops</button>
+</div>
+</div>
+<!-- Filter Section: Dimension -->
+<div class="flex flex-col gap-3">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Dimension</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input checked="" class="form-checkbox h-4 w-4 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-0 bg-transparent" type="checkbox"/>
+<span class="font-data-sm text-data-sm text-on-surface group-hover:text-primary transition-colors">Automation</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="form-checkbox h-4 w-4 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-0 bg-transparent" type="checkbox"/>
+<span class="font-data-sm text-data-sm text-on-surface group-hover:text-primary transition-colors">Ethics &amp; Guardrails</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="form-checkbox h-4 w-4 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-0 bg-transparent" type="checkbox"/>
+<span class="font-data-sm text-data-sm text-on-surface group-hover:text-primary transition-colors">Data Modeling</span>
+</label>
+</div>
+</div>
+<!-- Filter Section: Level -->
+<div class="flex flex-col gap-3">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Level</h3>
+<div class="flex flex-wrap gap-2">
+<button class="px-2 py-1 bg-transparent text-on-surface-variant rounded font-data-sm text-data-sm border border-outline-variant hover:border-outline transition-colors">L1</button>
+<button class="px-2 py-1 bg-primary text-on-primary rounded font-data-sm text-data-sm border border-primary transition-colors">L2</button>
+<button class="px-2 py-1 bg-transparent text-on-surface-variant rounded font-data-sm text-data-sm border border-outline-variant hover:border-outline transition-colors">L3</button>
+</div>
+</div>
+</aside>
+<!-- Results Grid -->
+<section class="flex-1 p-margin-desktop overflow-y-auto">
+<div class="max-w-4xl mx-auto flex flex-col gap-4">
+<!-- Bring Your Own Workflow Entry -->
+<div class="bg-surface-container-lowest border-2 border-secondary-container rounded-lg p-6 flex items-start justify-between relative overflow-hidden group">
+<div class="absolute inset-0 bg-secondary-container/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary-container" data-icon="add_box">add_box</span>
+<h2 class="font-headline-md text-headline-md font-semibold text-on-surface">Bring your own workflow</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+                                Ingest a custom operational sequence or dataset to generate a bespoke challenge aligned with your specific organizational topology.
+                            </p>
+</div>
+<button class="relative z-10 bg-secondary-container text-on-secondary-container font-data-sm text-data-sm px-4 py-2 rounded-lg font-medium hover:bg-secondary transition-colors whitespace-nowrap">
+                            Initialize Custom
+                        </button>
+</div>
+<!-- Challenge Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col gap-4 hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface group-hover:text-primary transition-colors">Agentic Data Pipeline</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Outcome: Produces a self-healing ETL artifact capable of schema drift detection.</p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="font-label-caps text-label-caps bg-surface-variant text-on-surface px-2 py-1 rounded">45 MIN</span>
+<span class="font-label-caps text-label-caps text-primary border border-primary px-2 py-1 rounded">L2</span>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-4 border-t border-outline-variant">
+<span class="font-data-sm text-data-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">category</span>
+                                Automation
+                            </span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="font-data-sm text-data-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">build</span>
+                                3 Modules
+                            </span>
+</div>
+</div>
+<!-- Challenge Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col gap-4 hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface group-hover:text-primary transition-colors">Ethical Boundary Simulation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Outcome: Establishes a verifiable guardrail matrix against prompt injection vectors.</p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="font-label-caps text-label-caps bg-surface-variant text-on-surface px-2 py-1 rounded">30 MIN</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant border border-outline-variant px-2 py-1 rounded">L1</span>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-4 border-t border-outline-variant">
+<span class="font-data-sm text-data-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+                                Ethics &amp; Guardrails
+                            </span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="font-data-sm text-data-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">build</span>
+                                1 Module
+                            </span>
+</div>
+</div>
+<!-- Challenge Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex flex-col gap-4 hover:border-primary transition-colors cursor-pointer group">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface group-hover:text-primary transition-colors">Semantic Vector Retrieval</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Outcome: Implements a high-density nearest-neighbor search across unstructured text.</p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="font-label-caps text-label-caps bg-surface-variant text-on-surface px-2 py-1 rounded">90 MIN</span>
+<span class="font-label-caps text-label-caps text-error border border-error px-2 py-1 rounded">L3</span>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-4 border-t border-outline-variant">
+<span class="font-data-sm text-data-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">database</span>
+                                Data Modeling
+                            </span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="font-data-sm text-data-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">build</span>
+                                4 Modules
+                            </span>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

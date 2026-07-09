@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Private Portfolio Editor - AI Foundry</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#e8e8ed",
+                        "surface-container": "#ededf3",
+                        "secondary": "#ae3204",
+                        "on-surface": "#1a1c20",
+                        "on-tertiary-container": "#cafff1",
+                        "on-secondary-container": "#5f1600",
+                        "secondary-fixed": "#ffdbd1",
+                        "on-primary-fixed": "#001452",
+                        "surface-dim": "#d9d9df",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e2e2e8",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "on-secondary-fixed-variant": "#862300",
+                        "surface-container-low": "#f3f3f9",
+                        "surface-bright": "#f9f9ff",
+                        "on-secondary": "#ffffff",
+                        "outline": "#747687",
+                        "background": "#f5f7fa", /* Vapor Custom override */
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "tertiary-container": "#007e6c",
+                        "on-secondary-fixed": "#3a0a00",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#024bee",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "primary-container": "#2b5fff",
+                        "on-primary-container": "#f3f2ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#00201b",
+                        "surface": "#f9f9ff",
+                        "primary-fixed": "#dde1ff",
+                        "inverse-surface": "#2f3035",
+                        "inverse-primary": "#b7c4ff",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "on-error": "#ffffff",
+                        "tertiary": "#006355",
+                        "secondary-container": "#fd6a3d",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#1a1c20",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "outline-variant": "#c3c5d9",
+                        "tertiary-fixed": "#65fade",
+                        "inverse-on-surface": "#f0f0f6",
+                        "primary": "#0045dd", /* Signal Blue equivalent */
+                        "on-surface-variant": "#434656",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e2e2e8",
+                        "ember": "#E1562A" /* Custom Ember */
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Geist", "sans-serif"],
+                        "data-sm": ["JetBrains Mono", "monospace"],
+                        "data-lg": ["JetBrains Mono", "monospace"],
+                        "display": ["Geist", "sans-serif"],
+                        "body-md": ["Geist", "sans-serif"],
+                        "label-caps": ["JetBrains Mono", "monospace"],
+                        "body-lg": ["Geist", "sans-serif"],
+                        "headline-lg": ["Geist", "sans-serif"],
+                        "headline-lg-mobile": ["Geist", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Checkbox / Toggle styling */
+        .custom-toggle:checked {
+            background-color: theme('colors.primary');
+            border-color: theme('colors.primary');
+        }
+        .custom-toggle:checked + div {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased">
+<!-- Top Navigation (Shell) -->
+<header class="h-16 w-full border-b border-outline-variant bg-white flex items-center justify-between px-margin-desktop shrink-0">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold text-on-surface">AI Foundry</span>
+<div class="h-4 w-px bg-outline-variant mx-2"></div>
+<span class="text-label-caps font-label-caps text-on-surface-variant px-2 py-1 bg-surface-container rounded-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                PRIVATE-BY-DEFAULT
+            </span>
+</div>
+<div class="flex items-center gap-6">
+<a class="text-body-md font-body-md text-primary hover:text-primary-fixed-dim transition-colors flex items-center gap-1" href="#">
+                Preview public page
+                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</a>
+<div class="flex gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="User Workspace Avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small, professional user avatar placeholder for a highly technical enterprise AI dashboard. Minimalist, light mode, clean." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPE7DZIRK8lQhMhBEJE5FD2yzCKjQKNXb6X25HmQ3FDwEaiHerEzvDjhWpYDVDPBvFgA5ww-fZ1qEQ6cD5tZjNmr2nOWBspz4VW6o1SEa5xyifAlT4tkL3T_a0N1oGdB-LnK3FkcM_OLHPlLB-PiJmYR_ue6m2LR9jEV-p6HFYAxQFpvqGwppj_5qJNnWAbxtLVBWErCHYkcOludrsPMCGwuVw-tF73WQ6wkpTj15Ka6jn3Q74hon0Qg"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Side Navigation (Shell) -->
+<nav class="w-[280px] h-full border-r border-outline-variant bg-white flex flex-col py-gutter overflow-y-auto hidden md:flex shrink-0">
+<div class="px-6 mb-8">
+<span class="text-label-caps font-label-caps text-on-surface-variant">INSTRUMENT PANEL</span>
+</div>
+<div class="flex flex-col flex-1 px-4 gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">today</span>
+<span class="text-body-md font-body-md">Today</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="text-body-md font-body-md">Readiness</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="text-body-md font-body-md">Roadmap</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="text-body-md font-body-md">Workflows</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span class="text-body-md font-body-md">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-body-md font-body-md">Mentor</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-primary font-bold border-r-2 border-primary bg-surface-container-low scale-[0.99] transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">import_contacts</span>
+<span class="text-body-md font-body-md">Portfolio</span>
+</a>
+</div>
+<div class="px-6 mt-auto pt-4">
+<button class="w-full py-2 px-4 border border-primary text-primary text-body-md font-body-md rounded-DEFAULT hover:bg-primary hover:text-white transition-colors">
+                    New Workflow
+                </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-background p-margin-mobile md:p-margin-desktop relative">
+<div class="max-w-container-max mx-auto h-full flex flex-col gap-6">
+<!-- Page Header & Banner -->
+<div class="flex flex-col gap-6">
+<div class="flex items-end justify-between border-b border-outline-variant pb-4">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface mb-2">Portfolio Editor</h1>
+<div class="text-data-lg font-data-lg text-on-surface-variant bg-white border border-outline-variant px-3 py-1.5 rounded-sm inline-flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">public</span>
+                                foundry.ai/jane-doe
+                            </div>
+</div>
+<button class="bg-ember text-white text-body-md font-body-md font-semibold px-6 py-3 rounded-sm shadow-sm hover:opacity-90 transition-opacity flex items-center gap-2">
+                            Update Public Portfolio
+                            <span class="material-symbols-outlined text-[18px]">publish</span>
+</button>
+</div>
+<div class="bg-white border border-primary-fixed-dim border-l-4 border-l-primary p-4 rounded-r-DEFAULT flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-0.5">verified_user</span>
+<div>
+<h3 class="text-body-md font-body-md font-semibold text-on-surface mb-1">Verify Before Publish</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                                Artifacts represent verified milestones in your AI integration journey. Only artifacts explicitly toggled to "Visible" will appear on your public clinical record. Confidential items require re-consent to publish.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Artifacts Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter mt-2">
+<!-- Card 1: Verified & Visible -->
+<div class="bg-white border border-outline-variant rounded-DEFAULT flex flex-col relative group">
+<div class="absolute left-0 top-0 bottom-0 w-8 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-grab hover:bg-surface-container-low border-r border-transparent hover:border-outline-variant rounded-l-DEFAULT">
+<span class="material-symbols-outlined text-outline-variant">drag_indicator</span>
+</div>
+<div class="p-4 pl-10 flex flex-col h-full gap-4">
+<div class="flex justify-between items-start">
+<div>
+<div class="text-label-caps font-label-caps text-on-surface-variant mb-1">AUTOMATION READINESS</div>
+<h4 class="text-body-lg font-body-lg font-semibold text-on-surface">Data Pipeline Mapping</h4>
+</div>
+<div class="bg-surface-container-high px-2 py-1 rounded-sm border border-outline-variant">
+<span class="text-data-sm font-data-sm text-on-surface">+4.2 Δ</span>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-surface-variant flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-tertiary">
+<span class="material-symbols-outlined text-[16px] fill-icon">check_circle</span>
+<span class="text-data-sm font-data-sm">Verified</span>
+</div>
+<label class="flex items-center cursor-pointer relative">
+<input checked="" class="sr-only custom-toggle" type="checkbox"/>
+<div class="w-10 h-5 bg-primary rounded-full transition-colors relative border border-primary">
+<div class="absolute left-[2px] top-[1px] bg-white w-4 h-4 rounded-full transition-transform transform translate-x-full border border-outline-variant"></div>
+</div>
+<span class="ml-2 text-data-sm font-data-sm text-on-surface">Visible</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Card 2: Confidential & Hidden -->
+<div class="bg-white border border-outline-variant rounded-DEFAULT flex flex-col relative group opacity-70 hover:opacity-100 transition-opacity">
+<div class="absolute left-0 top-0 bottom-0 w-8 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-grab hover:bg-surface-container-low border-r border-transparent hover:border-outline-variant rounded-l-DEFAULT">
+<span class="material-symbols-outlined text-outline-variant">drag_indicator</span>
+</div>
+<div class="p-4 pl-10 flex flex-col h-full gap-4">
+<div class="flex justify-between items-start">
+<div>
+<div class="text-label-caps font-label-caps text-on-surface-variant mb-1">SECURITY &amp; COMPLIANCE</div>
+<h4 class="text-body-lg font-body-lg font-semibold text-on-surface">SOC2 Readiness Audit</h4>
+</div>
+<div class="bg-surface-container-high px-2 py-1 rounded-sm border border-outline-variant">
+<span class="text-data-sm font-data-sm text-on-surface">+8.0 Δ</span>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-surface-variant flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-error">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span class="text-data-sm font-data-sm">Confidential</span>
+</div>
+<label class="flex items-center cursor-not-allowed relative opacity-50">
+<input class="sr-only custom-toggle" disabled="" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest rounded-full transition-colors relative border border-outline-variant">
+<div class="absolute left-[2px] top-[1px] bg-white w-4 h-4 rounded-full transition-transform border border-outline-variant"></div>
+</div>
+<span class="ml-2 text-data-sm font-data-sm text-on-surface-variant">Hidden</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Card 3: Verified but Hidden -->
+<div class="bg-white border border-outline-variant rounded-DEFAULT flex flex-col relative group">
+<div class="absolute left-0 top-0 bottom-0 w-8 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-grab hover:bg-surface-container-low border-r border-transparent hover:border-outline-variant rounded-l-DEFAULT">
+<span class="material-symbols-outlined text-outline-variant">drag_indicator</span>
+</div>
+<div class="p-4 pl-10 flex flex-col h-full gap-4">
+<div class="flex justify-between items-start">
+<div>
+<div class="text-label-caps font-label-caps text-on-surface-variant mb-1">MODEL EVALUATION</div>
+<h4 class="text-body-lg font-body-lg font-semibold text-on-surface">LLM Bias Benchmarking</h4>
+</div>
+<div class="bg-surface-container-high px-2 py-1 rounded-sm border border-outline-variant">
+<span class="text-data-sm font-data-sm text-on-surface">+2.1 Δ</span>
+</div>
+</div>
+<div class="mt-auto pt-4 border-t border-surface-variant flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-tertiary">
+<span class="material-symbols-outlined text-[16px] fill-icon">check_circle</span>
+<span class="text-data-sm font-data-sm">Verified</span>
+</div>
+<label class="flex items-center cursor-pointer relative">
+<input class="sr-only custom-toggle" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest rounded-full transition-colors relative border border-outline-variant">
+<div class="absolute left-[2px] top-[1px] bg-white w-4 h-4 rounded-full transition-transform border border-outline-variant shadow-sm"></div>
+</div>
+<span class="ml-2 text-data-sm font-data-sm text-on-surface-variant">Hidden</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Bottom Navigation (Mobile Shell) -->
+<nav class="md:hidden h-16 w-full border-t border-outline-variant bg-white flex items-center justify-around shrink-0 pb-safe">
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[24px]">today</span>
+<span class="text-[10px] font-label-caps mt-1">Today</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[24px]">assessment</span>
+<span class="text-[10px] font-label-caps mt-1">Readiness</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-primary font-bold" href="#">
+<span class="material-symbols-outlined text-[24px] fill-icon">import_contacts</span>
+<span class="text-[10px] font-label-caps mt-1">Portfolio</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+<span class="text-[10px] font-label-caps mt-1">More</span>
+</a>
+</nav>
+<script>
+        // Simple script to handle custom toggle visual state since pure CSS approach might need JS for strict visual sync in this setup without frameworks
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const textSpan = this.parentElement.querySelector('span:last-child');
+                const dot = this.parentElement.querySelector('div > div');
+                const track = this.parentElement.querySelector('div');
+
+                if(!this.disabled) {
+                    if (this.checked) {
+                        textSpan.textContent = 'Visible';
+                        textSpan.classList.replace('text-on-surface-variant', 'text-on-surface');
+                        track.classList.replace('bg-surface-container-highest', 'bg-primary');
+                        track.classList.replace('border-outline-variant', 'border-primary');
+                        dot.classList.add('translate-x-full');
+                    } else {
+                        textSpan.textContent = 'Hidden';
+                        textSpan.classList.replace('text-on-surface', 'text-on-surface-variant');
+                        track.classList.replace('bg-primary', 'bg-surface-container-highest');
+                        track.classList.replace('border-primary', 'border-outline-variant');
+                        dot.classList.remove('translate-x-full');
+                    }
+                }
+            });
+        });
+    </script>
+</body></html>

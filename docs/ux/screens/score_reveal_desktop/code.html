@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Readiness Score</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#005045",
+                        "surface-container-highest": "#e2e2e8",
+                        "surface-dim": "#d9d9df",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#ffdbd1",
+                        "on-primary-fixed": "#001452",
+                        "on-secondary-container": "#5f1600",
+                        "on-tertiary-container": "#cafff1",
+                        "secondary": "#ae3204",
+                        "on-surface": "#1a1c20",
+                        "surface-container": "#ededf3",
+                        "surface-container-high": "#e8e8ed",
+                        "on-primary-container": "#f3f2ff",
+                        "primary-container": "#2b5fff",
+                        "surface-tint": "#024bee",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "on-secondary-fixed": "#3a0a00",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "tertiary-container": "#007e6c",
+                        "on-primary": "#ffffff",
+                        "outline": "#747687",
+                        "background": "#f9f9ff",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "surface-container-low": "#f3f3f9",
+                        "on-secondary-fixed-variant": "#862300",
+                        "on-background": "#1a1c20",
+                        "secondary-container": "#fd6a3d",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#006355",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2f3035",
+                        "inverse-primary": "#b7c4ff",
+                        "surface": "#f9f9ff",
+                        "primary-fixed": "#dde1ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#00201b",
+                        "surface-variant": "#e2e2e8",
+                        "primary": "#0045dd",
+                        "on-surface-variant": "#434656",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#65fade",
+                        "inverse-on-surface": "#f0f0f6",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "outline-variant": "#c3c5d9",
+                        "vapor": "#F5F7FA",
+                        "ember": "#E1562A"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist Sans"],
+                        "body-lg": ["Geist Sans"],
+                        "headline-lg": ["Geist Sans"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display": ["Geist Sans"],
+                        "body-md": ["Geist Sans"],
+                        "data-sm": ["JetBrains Mono"],
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Geist Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-vapor text-on-background min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation from Shared Components -->
+<nav class="bg-surface-container-lowest dark:bg-surface-container-lowest border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-margin-desktop h-16 docked full-width top-0 z-50">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-black tracking-tighter text-on-background dark:text-on-background uppercase">AI FOUNDRY</span>
+</div>
+<!-- Navigation Tabs (Hidden on mobile, mapped to SideNavBar for context if needed, but this is a specific score reveal screen so we suppress complex nav to focus on the canvas per instructions) -->
+<div class="hidden md:flex items-center gap-6">
+<span class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors px-3 py-1 rounded cursor-pointer text-label-caps font-label-caps">Readiness</span>
+<!-- Focus is on the score, other tabs inactive -->
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low p-2 rounded transition-colors" data-icon="notifications" style="font-variation-settings: 'FILL' 0;">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low p-2 rounded transition-colors" data-icon="settings" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low p-2 rounded transition-colors" data-icon="account_circle" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center p-margin-mobile md:p-margin-desktop relative overflow-hidden">
+<!-- Subtle grid background effect -->
+<div class="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#1a1c20 1px, transparent 1px); background-size: 16px 16px;"></div>
+<!-- Center Stage Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg w-full max-w-[800px] z-10 flex flex-col md:flex-row shadow-sm">
+<!-- Left Side: Dial and Score -->
+<div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-outline-variant flex-1 flex flex-col items-center justify-center">
+<!-- Readiness Dial -->
+<div class="relative w-64 h-64 flex items-center justify-center mb-8">
+<!-- Outer Ring (Subtle) -->
+<svg class="absolute inset-0 w-full h-full -rotate-90" viewbox="0 0 100 100">
+<circle class="stroke-surface-variant" cx="50" cy="50" fill="none" r="45" stroke-width="2"></circle>
+<!-- Spark/Ember Ring for Score 58 -->
+<circle class="stroke-ember" cx="50" cy="50" fill="none" r="45" stroke-dasharray="282.7" stroke-dashoffset="118.7" stroke-linecap="round" stroke-width="2"></circle>
+</svg>
+<!-- Inner Content -->
+<div class="flex flex-col items-center text-center">
+<span class="text-data-sm font-data-sm text-on-surface-variant mb-2">READINESS SCORE</span>
+<span class="text-display font-display text-on-background tracking-tighter tabular-nums leading-none mb-1">58</span>
+<span class="text-data-sm font-data-sm bg-surface-container text-on-background px-2 py-1 rounded mt-2">Level 2 · Developing</span>
+<span class="text-label-caps font-label-caps text-outline mt-4">RANGE 52–64</span>
+</div>
+</div>
+<div class="text-center max-w-[280px]">
+<p class="text-body-md font-body-md text-on-surface-variant mb-6">This is your starting line — here's the clearest path forward.</p>
+<button class="bg-primary-container text-on-primary-container hover:bg-surface-tint hover:text-on-primary border border-primary-container px-6 py-3 rounded text-label-caps font-label-caps transition-colors w-full tracking-widest flex items-center justify-center gap-2">
+                        SEE MY ROADMAP
+                        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Right Side: Dimensions Grid -->
+<div class="p-8 md:p-12 flex-1 bg-surface-bright flex flex-col justify-center">
+<h3 class="text-label-caps font-label-caps text-on-surface-variant mb-6 border-b border-outline-variant pb-2">DIMENSION BREAKDOWN</h3>
+<div class="grid grid-cols-1 gap-y-4 gap-x-6">
+<!-- Dimension: Strategy -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-end">
+<span class="text-data-sm font-data-sm text-on-background uppercase">Strategy</span>
+<span class="text-label-caps font-label-caps text-outline">65</span>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-container" style="width: 65%;"></div>
+</div>
+</div>
+<!-- Dimension: Technical -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-end">
+<span class="text-data-sm font-data-sm text-on-background uppercase">Technical</span>
+<span class="text-label-caps font-label-caps text-outline">42</span>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-container" style="width: 42%;"></div>
+</div>
+</div>
+<!-- Dimension: Data -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-end">
+<span class="text-data-sm font-data-sm text-on-background uppercase">Data</span>
+<span class="text-label-caps font-label-caps text-outline">70</span>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-container" style="width: 70%;"></div>
+</div>
+</div>
+<!-- Dimension: Ethics -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-end">
+<span class="text-data-sm font-data-sm text-on-background uppercase">Ethics</span>
+<span class="text-label-caps font-label-caps text-outline">55</span>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-container" style="width: 55%;"></div>
+</div>
+</div>
+<!-- Dimension: Operations -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-end">
+<span class="text-data-sm font-data-sm text-on-background uppercase">Operations</span>
+<span class="text-label-caps font-label-caps text-outline">48</span>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-container" style="width: 48%;"></div>
+</div>
+</div>
+<!-- Dimension: Culture -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-end">
+<span class="text-data-sm font-data-sm text-on-background uppercase">Culture</span>
+<span class="text-label-caps font-label-caps text-outline">60</span>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-container" style="width: 60%;"></div>
+</div>
+</div>
+<!-- Dimension: Security -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-end">
+<span class="text-data-sm font-data-sm text-on-background uppercase">Security</span>
+<span class="text-label-caps font-label-caps text-outline">75</span>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-container" style="width: 75%;"></div>
+</div>
+</div>
+<!-- Dimension: Innovation -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-end">
+<span class="text-data-sm font-data-sm text-on-background uppercase">Innovation</span>
+<span class="text-label-caps font-label-caps text-outline">50</span>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary-container" style="width: 50%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer from Shared Components -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline flex justify-between items-center w-full px-margin-desktop py-2 docked full-width bottom-0 z-40">
+<span class="text-label-caps font-label-caps text-on-surface-variant">© 2024 AI FOUNDRY. INTERNAL USE ONLY.</span>
+<div class="flex gap-4">
+<span class="text-data-sm font-data-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer">v4.2.0</span>
+<span class="text-data-sm font-data-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer">API Status: Operational</span>
+<span class="text-data-sm font-data-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Docs</span>
+</div>
+</footer>
+</body></html>

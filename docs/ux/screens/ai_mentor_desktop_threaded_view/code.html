@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Mentor Surface</title>
+<!-- Google Fonts: Geist Sans & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from Style Guidance -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#006355",
+                      "surface-container": "#ededf3",
+                      "outline-variant": "#c3c5d9",
+                      "tertiary-container": "#007e6c",
+                      "on-secondary-fixed-variant": "#862300",
+                      "surface-variant": "#e2e2e8",
+                      "on-primary-container": "#f3f2ff",
+                      "on-primary-fixed": "#001452",
+                      "on-tertiary-fixed-variant": "#005045",
+                      "surface-container-low": "#f3f3f9",
+                      "tertiary-fixed-dim": "#41ddc2",
+                      "on-secondary-fixed": "#3a0a00",
+                      "primary-container": "#2b5fff",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#fd6a3d",
+                      "secondary": "#ae3204",
+                      "outline": "#747687",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed": "#65fade",
+                      "on-tertiary-fixed": "#00201b",
+                      "on-primary": "#ffffff",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "on-surface-variant": "#434656",
+                      "on-error": "#ffffff",
+                      "surface-tint": "#024bee",
+                      "on-secondary-container": "#5f1600",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#e8e8ed",
+                      "on-surface": "#1a1c20",
+                      "error": "#ba1a1a",
+                      "surface-dim": "#d9d9df",
+                      "primary-fixed": "#dde1ff",
+                      "on-tertiary-container": "#cafff1",
+                      "on-background": "#1a1c20",
+                      "on-primary-fixed-variant": "#0038b7",
+                      "inverse-primary": "#b7c4ff",
+                      "secondary-fixed": "#ffdbd1",
+                      "surface": "#f9f9ff",
+                      "inverse-surface": "#2f3035",
+                      "surface-bright": "#f9f9ff",
+                      "primary": "#0045dd",
+                      "on-error-container": "#93000a",
+                      "inverse-on-surface": "#f0f0f6",
+                      "surface-container-highest": "#e2e2e8",
+                      "secondary-fixed-dim": "#ffb59f",
+                      "background": "#f9f9ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "margin-mobile": "16px",
+                      "unit": "4px",
+                      "margin-desktop": "32px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "data-sm": ["JetBrains Mono"],
+                      "body-md": ["Geist Sans"],
+                      "body-lg": ["Geist Sans"],
+                      "headline-lg": ["Geist Sans"],
+                      "headline-lg-mobile": ["Geist Sans"],
+                      "label-caps": ["JetBrains Mono"],
+                      "display": ["Geist Sans"],
+                      "headline-md": ["Geist Sans"],
+                      "data-lg": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "data-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "label-caps": ["11px", {"lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                      "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                      "headline-md": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "data-lg": ["16px", {"lineHeight": "1.4", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-hidden selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex h-screen w-full">
+<!-- JSON Component: SideNavBar -->
+<!-- Execution of style_component_shape, style_bg_color, style_separation_logic, style_shell_layout -->
+<nav class="w-[280px] h-screen border-r border-outline-variant bg-white flex flex-col py-gutter overflow-y-auto shrink-0 transition-transform duration-150">
+<!-- Brand Header -->
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 bg-surface-variant flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 1;">widgets</span>
+</div>
+<div>
+<!-- Execution of style_brand_logo -->
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface">AI Foundry</h1>
+<!-- Subtext from JSON -->
+<p class="text-label-caps font-label-caps text-on-surface-variant">Instrument Panel</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<!-- Execution of style_typography for general nav -->
+<ul class="flex flex-col flex-1 px-3 space-y-1">
+<!-- Tab: Today (Inactive) -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined text-on-surface-variant">today</span>
+<span class="text-body-md font-body-md">Today</span>
+</a>
+</li>
+<!-- Tab: Readiness (Inactive) -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined text-on-surface-variant">assessment</span>
+<span class="text-body-md font-body-md">Readiness</span>
+</a>
+</li>
+<!-- Tab: Roadmap (Inactive) -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined text-on-surface-variant">map</span>
+<span class="text-body-md font-body-md">Roadmap</span>
+</a>
+</li>
+<!-- Tab: Workflows (Inactive) -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined text-on-surface-variant">account_tree</span>
+<span class="text-body-md font-body-md">Workflows</span>
+</a>
+</li>
+<!-- Tab: Projects (Inactive) -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined text-on-surface-variant">folder</span>
+<span class="text-body-md font-body-md">Projects</span>
+</a>
+</li>
+<!-- Tab: Mentor (ACTIVE) -->
+<!-- Execution of style_active_navigation: text-primary font-bold border-r-2 border-primary -->
+<!-- Note: Adjusted border-r to standard layout practice while maintaining the token request, applying background to indicate current pane -->
+<li class="relative bg-surface-container-low">
+<div class="absolute right-[-12px] top-0 bottom-0 w-[2px] bg-primary"></div>
+<a class="flex items-center gap-3 px-3 py-2 text-primary font-bold transition-transform duration-150 scale-[0.99]" href="#">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="text-body-md font-body-md">Mentor</span>
+</a>
+</li>
+<!-- Tab: Portfolio (Inactive) -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined text-on-surface-variant">import_contacts</span>
+<span class="text-body-md font-body-md">Portfolio</span>
+</a>
+</li>
+</ul>
+<!-- CTA from JSON -->
+<div class="px-6 mt-auto pt-6">
+<button class="w-full flex items-center justify-center gap-2 py-2 px-4 border border-primary text-primary hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="text-label-caps font-label-caps">New Workflow</span>
+</button>
+</div>
+</nav>
+<!-- Left Rail: Thread History -->
+<aside class="w-[340px] h-full border-r border-outline-variant bg-surface-container-lowest flex flex-col shrink-0">
+<!-- Header -->
+<div class="h-16 flex items-center justify-between px-6 border-b border-outline-variant shrink-0">
+<h2 class="text-headline-md font-headline-md text-on-surface">Thread History</h2>
+<button class="p-1 hover:bg-surface-container-low text-on-surface transition-colors" title="New Discussion">
+<span class="material-symbols-outlined">edit_square</span>
+</button>
+</div>
+<!-- Thread List -->
+<div class="flex-1 overflow-y-auto">
+<!-- Thread Item: Active -->
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low cursor-default relative">
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary"></div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">attachment</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Artifact: parser.py</span>
+</div>
+<h3 class="text-body-md font-body-md font-bold text-on-surface mb-1">Optimizing extraction loops</h3>
+<p class="text-data-sm font-data-sm text-on-surface-variant truncate">How can we reduce the overhead in the main loop?</p>
+</div>
+<!-- Thread Item: Inactive -->
+<div class="px-6 py-4 border-b border-outline-variant hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">description</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Artifact: Data Ingestion Spec</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface mb-1">Clarifying schema validation</h3>
+<p class="text-data-sm font-data-sm text-on-surface-variant truncate">I need suggestions on strict vs permissive typing.</p>
+</div>
+<!-- Thread Item: Inactive -->
+<div class="px-6 py-4 border-b border-outline-variant hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">dataset</span>
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Artifact: user_metrics_v2.csv</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface mb-1">Anomaly detection approach</h3>
+<p class="text-data-sm font-data-sm text-on-surface-variant truncate">Review these statistical outlines for the dataset.</p>
+</div>
+</div>
+</aside>
+<!-- Main Pane: Conversation Area -->
+<!-- Background: Vapor-like #F5F7FA mapping to config bg-background/surface -->
+<main class="flex-1 h-full flex flex-col bg-background relative min-w-0">
+<!-- Main Header -->
+<header class="h-16 px-8 flex items-center justify-between border-b border-outline-variant bg-surface-container-lowest shrink-0">
+<div class="flex items-center gap-4">
+<h2 class="text-headline-md font-headline-md text-on-surface">Optimizing extraction loops</h2>
+<!-- Context: Linked Artifact Badge -->
+<div class="flex items-center gap-2 px-2 py-1 bg-surface border border-outline-variant rounded-sm">
+<span class="material-symbols-outlined text-[14px] text-on-surface-variant">code</span>
+<span class="text-label-caps font-label-caps text-on-surface">parser.py</span>
+<button class="ml-2 text-on-surface-variant hover:text-primary transition-colors flex items-center">
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Plan Cap: Soft notice -->
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span class="text-data-sm font-data-sm">Plan Limit: 142 / 500 responses</span>
+</div>
+</header>
+<!-- Scrollable Messages Area -->
+<div class="flex-1 overflow-y-auto p-8 flex flex-col gap-8">
+<!-- Date Separator -->
+<div class="flex justify-center">
+<span class="text-label-caps font-label-caps text-outline bg-surface-container px-2 py-1 border border-outline-variant">TODAY</span>
+</div>
+<!-- User Message Card -->
+<!-- High-end UI: White card, flat 1px border, no shadow, readable Geist -->
+<div class="self-end max-w-3xl w-full bg-surface-container-lowest border border-outline-variant p-6 relative">
+<div class="flex items-center gap-2 mb-3">
+<div class="w-6 h-6 bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-on-surface">person</span>
+</div>
+<span class="text-label-caps font-label-caps text-on-surface">You</span>
+</div>
+<div class="text-body-lg font-body-lg text-on-surface leading-relaxed">
+                        The current implementation of the <code>extract_metadata()</code> function in <code>parser.py</code> is causing a bottleneck during batch processing. It seems to be re-evaluating regex patterns inside the loop. How can we reduce this overhead without breaking the existing test suite?
+                    </div>
+</div>
+<!-- AI MENTOR Message Card -->
+<div class="self-start max-w-3xl w-full bg-surface-container-lowest border border-outline-variant p-6 relative">
+<div class="flex items-center gap-2 mb-4 pb-3 border-b border-outline-variant">
+<div class="w-6 h-6 bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<span class="text-label-caps font-label-caps text-on-surface">AI MENTOR</span>
+<!-- The Spark: One Ember accent for critical status/focus -->
+<span class="ml-auto text-label-caps font-label-caps text-on-error bg-secondary px-2 py-0.5 uppercase tracking-widest">Actionable</span>
+</div>
+<div class="text-body-lg font-body-lg text-on-surface leading-relaxed space-y-4">
+<p>The overhead is indeed stemming from runtime compilation. Moving the compilation step outside the execution scope will yield immediate performance gains.</p>
+<p class="font-bold">Here's why:</p>
+<p>When <code>re.search()</code> is called with a string pattern inside a loop, Python has to parse and compile that pattern into a regex object on every single iteration. For batch sizes &gt; 10,000, this creates significant latency.</p>
+<!-- Grounded/Cited Context (Technical Pointers) -->
+<div class="bg-surface border border-outline-variant p-4 my-4">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-caps font-label-caps text-outline">Current Artifact: parser.py : Line 84</span>
+<span class="material-symbols-outlined text-[14px] text-outline">integration_instructions</span>
+</div>
+<pre class="text-data-sm font-data-sm text-on-surface overflow-x-auto"><code>def extract_metadata(payload):
+    # This compiles on every call
+    match = re.search(r'(?i)metadata:\s*(\{.*?\})', payload)
+    return match.group(1) if match else None</code></pre>
+</div>
+<p class="font-bold text-primary">Try this refactor strategy:</p>
+<ol class="list-decimal list-inside space-y-2 text-body-md font-body-md pl-2">
+<li>Pre-compile the regex pattern at the module level using <code>re.compile()</code>.</li>
+<li>Update the function to utilize the compiled object's <code>.search()</code> method.</li>
+<li>Run <code>pytest tests/test_parser.py</code> to ensure extraction integrity remains intact.</li>
+</ol>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<!-- Fixed to bottom, minimal footprint -->
+<div class="p-8 pt-4 bg-background shrink-0">
+<div class="max-w-3xl mx-auto">
+<div class="bg-surface-container-lowest border border-outline-variant p-2 flex items-end gap-2 focus-within:border-primary transition-colors relative">
+<!-- Inner contextual hint if needed, keeping it clean for now -->
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-body-lg font-body-lg text-on-surface resize-none p-3 max-h-32 min-h-[48px]" oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px'" placeholder="Ask for guidance on parser.py..." rows="1"></textarea>
+<!-- Signal Blue send button -->
+<button class="h-12 w-12 shrink-0 bg-primary text-on-primary flex items-center justify-center hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+<div class="mt-2 text-center">
+<span class="text-data-sm font-data-sm text-on-surface-variant">AI Mentor responses are generated for coaching purposes. Always verify critical code paths.</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Challenge Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#fd6a3d",
+                      "on-secondary-container": "#5f1600",
+                      "on-primary-container": "#f3f2ff",
+                      "primary-container": "#2b5fff",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#ffb59f",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#d9d9df",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#0038b7",
+                      "tertiary": "#006355",
+                      "primary": "#0045dd",
+                      "on-surface": "#1a1c20",
+                      "on-secondary-fixed-variant": "#862300",
+                      "on-tertiary-container": "#cafff1",
+                      "on-secondary-fixed": "#3a0a00",
+                      "background": "#f9f9ff",
+                      "surface-variant": "#e2e2e8",
+                      "inverse-primary": "#b7c4ff",
+                      "surface-tint": "#024bee",
+                      "secondary": "#ae3204",
+                      "on-error-container": "#93000a",
+                      "on-background": "#1a1c20",
+                      "on-primary-fixed": "#001452",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#e8e8ed",
+                      "outline": "#747687",
+                      "tertiary-fixed-dim": "#41ddc2",
+                      "surface-container-highest": "#e2e2e8",
+                      "secondary-fixed": "#ffdbd1",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "outline-variant": "#c3c5d9",
+                      "on-surface-variant": "#434656",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "surface-container": "#ededf3",
+                      "inverse-on-surface": "#f0f0f6",
+                      "on-tertiary-fixed": "#00201b",
+                      "surface-container-low": "#f3f3f9",
+                      "primary-fixed": "#dde1ff",
+                      "on-tertiary-fixed-variant": "#005045",
+                      "tertiary-container": "#007e6c",
+                      "tertiary-fixed": "#65fade",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#2f3035",
+                      "surface": "#f9f9ff",
+                      "surface-bright": "#f9f9ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "unit": "4px",
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg": [
+                              "Geist Sans"
+                      ],
+                      "data-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-md": [
+                              "Geist Sans"
+                      ],
+                      "data-lg": [
+                              "JetBrains Mono"
+                      ],
+                      "body-lg": [
+                              "Geist Sans"
+                      ],
+                      "display": [
+                              "Geist Sans"
+                      ],
+                      "body-md": [
+                              "Geist Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist Sans"
+                      ]
+              },
+              "fontSize": {
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+          .scrollbar-hide::-webkit-scrollbar {
+              display: none;
+          }
+          .scrollbar-hide {
+              -ms-overflow-style: none;
+              scrollbar-width: none;
+          }
+          .flat-border {
+              border-width: 1px;
+              border-color: #c3c5d9; /* outline-variant */
+          }
+      </style>
+</head>
+<body class="bg-surface-container h-full w-full text-on-surface font-body-md text-body-md overflow-hidden flex">
+<!-- SIDE NAV (Shared Component implementation) -->
+<nav class="w-[280px] h-full fixed left-0 top-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col py-margin-desktop px-4 z-40 hidden md:flex">
+<div class="mb-8 px-4">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">AI Foundry</h1>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-1">Instrument Panel</p>
+</div>
+<button class="w-full bg-primary text-on-primary font-data-sm text-data-sm py-2 px-4 rounded mb-6 flex items-center justify-center gap-2 hover:bg-surface-tint transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+            New Analysis
+        </button>
+<ul class="flex-1 space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-data-sm text-data-sm text-on-surface-variant hover:bg-surface-container transition-colors duration-150 rounded scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined">today</span>
+                    Today
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-data-sm text-data-sm text-on-surface-variant hover:bg-surface-container transition-colors duration-150 rounded scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                    Readiness
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-data-sm text-data-sm text-on-surface-variant hover:bg-surface-container transition-colors duration-150 rounded scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined">map</span>
+                    Roadmap
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-data-sm text-data-sm text-primary font-bold border-r-2 border-primary bg-surface-container-high rounded-l scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined text-primary">account_tree</span>
+                    Workflows
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-data-sm text-data-sm text-on-surface-variant hover:bg-surface-container transition-colors duration-150 rounded scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined">psychology</span>
+                    Mentor
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-data-sm text-data-sm text-on-surface-variant hover:bg-surface-container transition-colors duration-150 rounded scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined">groups</span>
+                    Community
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-data-sm text-data-sm text-on-surface-variant hover:bg-surface-container transition-colors duration-150 rounded scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined">folder_shared</span>
+                    Portfolio
+                </a>
+</li>
+</ul>
+<ul class="mt-auto pt-4 border-t border-outline-variant space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-data-sm text-data-sm text-on-surface-variant hover:bg-surface-container transition-colors duration-150 rounded scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 font-data-sm text-data-sm text-on-surface-variant hover:bg-surface-container transition-colors duration-150 rounded scale-98 active:opacity-80" href="#">
+<span class="material-symbols-outlined">help</span>
+                    Support
+                </a>
+</li>
+</ul>
+</nav>
+<!-- MAIN WORKSPACE CONTAINER -->
+<div class="ml-0 md:ml-[280px] flex-1 flex flex-col h-full bg-surface relative">
+<!-- TOP NAV (Mobile Only) -->
+<nav class="fixed top-0 w-full z-50 md:hidden bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center h-16 px-margin-mobile">
+<h1 class="font-headline-md text-headline-md font-black text-on-surface">AI Foundry</h1>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</div>
+</nav>
+<!-- WORKBENCH LAYOUT (MAIN CANVAS + MENTOR PANEL) -->
+<div class="flex-1 flex flex-col lg:flex-row mt-16 md:mt-0 overflow-hidden">
+<!-- CENTER: WORK CANVAS -->
+<main class="flex-1 flex flex-col bg-surface overflow-hidden relative">
+<!-- Canvas Header -->
+<header class="flex justify-between items-center px-gutter py-4 border-b border-outline-variant bg-surface-container-lowest shrink-0">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Agentic Data Pipeline Spec</h2>
+<div class="flex items-center gap-4 mt-1">
+<span class="font-data-sm text-data-sm text-outline">Autosaved at 14:22</span>
+<span class="inline-flex items-center gap-1 font-label-caps text-label-caps text-secondary bg-secondary/10 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                                +2.4 Δ Readiness
+                            </span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded hover:bg-surface-container text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</button>
+<button class="p-2 border border-outline-variant rounded hover:bg-surface-container text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">format_align_left</span>
+</button>
+</div>
+</header>
+<!-- Canvas Editor Area -->
+<div class="flex-1 overflow-y-auto scrollbar-hide p-gutter bg-surface-bright flex justify-center">
+<div class="w-full max-w-[800px] bg-surface-container-lowest border border-outline-variant min-h-full p-8 font-body-lg text-body-lg text-on-surface flex gap-6">
+<!-- Line Numbers (Mono) -->
+<div class="w-8 shrink-0 flex flex-col items-end font-data-sm text-data-sm text-outline-variant pt-1 select-none border-r border-outline-variant/30 pr-4">
+<span>1</span>
+<span>2</span>
+<span>3</span>
+<span>4</span>
+<span>5</span>
+<span>6</span>
+<span>7</span>
+<span>8</span>
+<span>9</span>
+<span>10</span>
+<span>11</span>
+<span>12</span>
+<span>13</span>
+<span>14</span>
+<span>15</span>
+</div>
+<!-- Content Editable Area -->
+<div class="flex-1 outline-none min-h-full" contenteditable="true" spellcheck="false">
+<h3 class="font-headline-md text-headline-md mb-4">1. Overview</h3>
+<p class="mb-4">This document specifies the architecture for the self-healing data pipeline, focusing on automated schema drift resolution and anomaly detection prior to model training.</p>
+<h3 class="font-headline-md text-headline-md mb-4">2. Drift Detection Logic</h3>
+<p class="mb-4">The agent continuously monitors incoming telemetry streams against the baseline schema definitions stored in the registry. Upon detecting a variance (e.g., unexpected data type or missing required field), the pipeline enters a 'triage' state.</p>
+<pre class="bg-surface-container-low p-4 rounded border border-outline-variant font-data-sm text-data-sm overflow-x-auto mb-4"><code>def check_schema_compliance(batch_df, expected_schema):
+    drift_report = []
+    for col in expected_schema.fields:
+        if col.name not in batch_df.columns:
+            drift_report.append({"type": "missing_column", "col": col.name})
+        elif batch_df.schema[col.name].dataType != col.dataType:
+            drift_report.append({"type": "type_mismatch", "col": col.name, "expected": col.dataType})
+    
+    if drift_report:
+        trigger_healing_agent(drift_report)
+    return drift_report</code></pre>
+<p>The healing agent attempts to cast types or impute missing values based on historical distributions. If successful, it logs the action. If it fails, it halts the stream and escalates.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- RIGHT: AI MENTOR PANEL -->
+<aside class="w-full lg:w-[320px] bg-surface-container-lowest border-l border-outline-variant flex flex-col shrink-0">
+<header class="px-4 py-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-lowest">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">psychology</span>
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface">AI MENTOR</h3>
+<span class="font-data-sm text-data-sm text-outline">Coaching Session Active</span>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
+<!-- Mentor Message -->
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant shadow-sm relative">
+<div class="absolute -left-2 top-4 w-4 h-4 bg-surface-container-lowest border border-outline-variant rotate-45 border-r-0 border-t-0 hidden lg:block"></div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+                            Your schema drift detection logic is sound, but consider how it handles recursive healing loops. Try adding a <span class="font-data-sm text-data-sm bg-surface-variant px-1 rounded text-primary">depth-limit</span> variable here to prevent infinite recursion if imputation continuously fails validation.
+                        </p>
+<div class="mt-3 flex gap-2">
+<button class="text-label-caps font-label-caps text-primary border border-primary/30 px-2 py-1 rounded hover:bg-primary/5 transition-colors">APPLY SUGGESTION</button>
+<button class="text-label-caps font-label-caps text-on-surface-variant border border-outline-variant px-2 py-1 rounded hover:bg-surface transition-colors">DISMISS</button>
+</div>
+</div>
+<!-- User input area for mentor -->
+<div class="mt-auto pt-4 relative">
+<textarea class="w-full bg-surface border border-outline-variant rounded p-3 font-body-md text-body-md text-on-surface resize-none focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Ask for feedback..." rows="3"></textarea>
+<button class="absolute bottom-3 right-3 text-primary hover:text-surface-tint p-1">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+<!-- BOTTOM ACTION BAR -->
+<footer class="border-t border-outline-variant bg-surface-container-lowest p-4 flex justify-between items-center shrink-0 z-10">
+<div class="font-data-sm text-data-sm text-outline">
+                Workspace Active
+            </div>
+<div class="flex gap-4">
+<button class="font-data-sm text-data-sm text-primary px-4 py-2 border border-transparent hover:bg-surface-container rounded transition-colors">
+                    Save Draft
+                </button>
+<button class="font-data-sm text-data-sm text-on-primary bg-primary px-6 py-2 rounded hover:bg-surface-tint transition-colors shadow-sm flex items-center gap-2">
+                    Submit for Review
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</footer>
+</div>
+</body></html>

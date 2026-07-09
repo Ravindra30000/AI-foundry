@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AI Foundry - Roadmap</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-container": "#fd6a3d",
+                        "on-secondary-container": "#5f1600",
+                        "on-primary-container": "#f3f2ff",
+                        "primary-container": "#2b5fff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d9d9df",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "tertiary": "#006355",
+                        "primary": "#0045dd",
+                        "on-surface": "#1a1c20",
+                        "on-secondary-fixed-variant": "#862300",
+                        "on-tertiary-container": "#cafff1",
+                        "on-secondary-fixed": "#3a0a00",
+                        "background": "#f9f9ff",
+                        "surface-variant": "#e2e2e8",
+                        "inverse-primary": "#b7c4ff",
+                        "surface-tint": "#024bee",
+                        "secondary": "#ae3204",
+                        "on-error-container": "#93000a",
+                        "on-background": "#1a1c20",
+                        "on-primary-fixed": "#001452",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e8e8ed",
+                        "outline": "#747687",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "surface-container-highest": "#e2e2e8",
+                        "secondary-fixed": "#ffdbd1",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "outline-variant": "#c3c5d9",
+                        "on-surface-variant": "#434656",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container": "#ededf3",
+                        "inverse-on-surface": "#f0f0f6",
+                        "on-tertiary-fixed": "#00201b",
+                        "surface-container-low": "#f3f3f9",
+                        "primary-fixed": "#dde1ff",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "tertiary-container": "#007e6c",
+                        "tertiary-fixed": "#65fade",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2f3035",
+                        "surface": "#f9f9ff",
+                        "surface-bright": "#f9f9ff",
+                        "brand-vapor": "#F5F7FA",
+                        "brand-ember": "#E1562A",
+                        "brand-mint": "#41ddc2",
+                        "brand-signal": "#0045dd"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    },
+                    spacing: {
+                        gutter: "16px",
+                        unit: "4px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px"
+                    },
+                    fontFamily: {
+                        "data-sm": ["JetBrains Mono"],
+                        "headline-md": ["Geist Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "body-lg": ["Geist Sans"],
+                        "display": ["Geist Sans"],
+                        "body-md": ["Geist Sans"],
+                        "headline-lg-mobile": ["Geist Sans"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg": ["Geist Sans"]
+                    },
+                    fontSize: {
+                        "data-sm": ["12px", { lineHeight: "1.2", fontWeight: "500" }],
+                        "headline-md": ["20px", { lineHeight: "1.4", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "data-lg": ["16px", { lineHeight: "1.4", fontWeight: "500" }],
+                        "body-lg": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "display": ["48px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "600" }],
+                        "body-md": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "label-caps": ["11px", { lineHeight: "1.1", letterSpacing: "0.08em", fontWeight: "700" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* The Loop Timeline Line */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 23px; /* Center of the 48px area minus 1px line */
+            top: 24px;
+            bottom: -24px;
+            width: 1px;
+            background-color: #c3c5d9; /* outline-variant */
+            z-index: 0;
+        }
+        .timeline-item:last-child .timeline-line::before {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-brand-vapor text-on-surface font-body-md min-h-screen flex flex-col pb-safe pt-16 md:pt-0">
+<!-- Top App Bar (Mobile) -->
+<header class="fixed top-0 left-0 right-0 h-16 bg-brand-vapor/90 backdrop-blur-md z-40 border-b border-outline-variant flex justify-between items-center px-4 md:hidden">
+<h1 class="font-headline-md text-headline-md font-semibold tracking-tight text-on-surface">Roadmap</h1>
+<button aria-label="Profile" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-on-surface">account_circle</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-container-max mx-auto px-margin-mobile py-6 flex flex-col gap-6 md:pl-[312px] md:pr-margin-desktop md:pt-10">
+<!-- Header Text (Desktop Only, handled by TopAppBar on Mobile) -->
+<div class="hidden md:block mb-8">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Roadmap</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Your learning trajectory optimized for high-density knowledge acquisition.</p>
+</div>
+<!-- The Loop (Timeline) -->
+<div class="flex flex-col relative pb-20">
+<!-- Completed Item -->
+<div class="timeline-item relative flex gap-4 w-full group opacity-70">
+<div class="timeline-line relative w-12 flex-shrink-0 flex justify-center z-10 pt-1">
+<div class="w-6 h-6 rounded-full bg-surface border border-brand-mint flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-brand-mint text-[14px] font-bold">check</span>
+</div>
+</div>
+<div class="flex-1 pb-10">
+<div class="bg-surface border border-outline-variant rounded p-4 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="font-data-sm text-data-sm text-on-surface-variant uppercase tracking-wider">Module 3C</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant bg-surface-variant px-2 py-0.5 rounded">DONE</span>
+</div>
+<h3 class="font-headline-md text-[18px] text-on-surface line-through">System Architecture</h3>
+</div>
+</div>
+</div>
+<!-- Active Item (The Spark) -->
+<div class="timeline-item relative flex gap-4 w-full group">
+<div class="timeline-line relative w-12 flex-shrink-0 flex justify-center z-10 pt-1">
+<div class="w-8 h-8 rounded-full bg-surface border-2 border-brand-signal flex items-center justify-center shadow-sm ring-4 ring-brand-signal/10">
+<div class="w-3 h-3 rounded-full bg-brand-signal"></div>
+</div>
+</div>
+<div class="flex-1 pb-10">
+<!-- High-density Active Card -->
+<div class="bg-surface border border-brand-signal rounded-lg p-5 shadow-sm flex flex-col gap-4 relative overflow-hidden">
+<!-- Top Accent Line -->
+<div class="absolute top-0 left-0 w-full h-1 bg-brand-signal"></div>
+<div class="flex justify-between items-start gap-4">
+<div class="flex flex-col gap-1">
+<span class="font-data-sm text-data-sm text-brand-signal font-bold uppercase tracking-wider">Module 4A</span>
+<h2 class="font-headline-md text-headline-md text-on-surface leading-tight">Heuristic Evaluation</h2>
+</div>
+<div class="flex flex-col items-end gap-1 flex-shrink-0">
+<span class="font-data-sm text-data-sm text-on-surface bg-surface-variant px-2 py-1 rounded">~12 MIN</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Challenge</span>
+</div>
+</div>
+<!-- Transparent 'Why-this' justification -->
+<div class="bg-brand-vapor/50 border border-outline-variant/50 rounded p-3 flex gap-3 items-start mt-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] mt-0.5">psychology</span>
+<p class="font-body-md text-[13px] text-on-surface-variant leading-relaxed">
+                                Builds on your recent progress in System Architecture. This module introduces constraint-based analysis essential for the upcoming integration phase.
+                            </p>
+</div>
+<div class="mt-2 flex">
+<!-- Ember CTA -->
+<button class="bg-brand-ember hover:bg-[#c94b22] text-white font-data-sm text-data-sm uppercase px-6 py-3 rounded transition-colors w-full flex justify-center items-center gap-2">
+                                Start Module <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Future Item 1 -->
+<div class="timeline-item relative flex gap-4 w-full group opacity-60 hover:opacity-100 transition-opacity">
+<div class="timeline-line relative w-12 flex-shrink-0 flex justify-center z-10 pt-1">
+<div class="w-6 h-6 rounded-full bg-surface border border-outline flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant"></div>
+</div>
+</div>
+<div class="flex-1 pb-10">
+<div class="bg-surface border border-outline-variant border-dashed rounded p-4 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="font-data-sm text-data-sm text-on-surface-variant uppercase tracking-wider">Module 4B</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant bg-surface-variant px-2 py-0.5 rounded">~20 MIN</span>
+</div>
+<h3 class="font-headline-md text-[18px] text-on-surface-variant">Constraint Mapping</h3>
+</div>
+</div>
+</div>
+<!-- Future Item 2 -->
+<div class="timeline-item relative flex gap-4 w-full group opacity-40">
+<div class="timeline-line relative w-12 flex-shrink-0 flex justify-center z-10 pt-1">
+<div class="w-6 h-6 rounded-full bg-surface border border-outline-variant flex items-center justify-center">
+</div>
+</div>
+<div class="flex-1 pb-4">
+<div class="bg-transparent border border-outline-variant/30 rounded p-4 flex flex-col gap-2">
+<span class="font-data-sm text-data-sm text-on-surface-variant/50 uppercase tracking-wider">Module 5A</span>
+<h3 class="font-body-lg text-body-lg text-on-surface-variant/70">Integration Protocols</h3>
+</div>
+</div>
+</div>
+</div>
+<!-- Regenerate Link -->
+<div class="flex justify-center mt-4 mb-24 md:mb-10">
+<button class="font-data-sm text-data-sm text-brand-signal uppercase hover:underline flex items-center gap-2 bg-transparent">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+                Regenerate plan
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden flex justify-around items-center h-16 px-4 pb-safe bg-surface border-t border-outline-variant fixed bottom-0 w-full z-50">
+<!-- Inactive -->
+<button aria-label="Today" class="flex flex-col items-center justify-center text-on-surface-variant w-16 h-full active:bg-surface-container-low transition-transform duration-100 scale-95">
+<span class="material-symbols-outlined mb-1 text-[24px]">today</span>
+<span class="font-label-caps text-label-caps">Today</span>
+</button>
+<!-- Inactive -->
+<button aria-label="Readiness" class="flex flex-col items-center justify-center text-on-surface-variant w-16 h-full active:bg-surface-container-low transition-transform duration-100 scale-95">
+<span class="material-symbols-outlined mb-1 text-[24px]">monitoring</span>
+<span class="font-label-caps text-label-caps">Readiness</span>
+</button>
+<!-- Active -->
+<button aria-label="Roadmap" class="flex flex-col items-center justify-center text-primary w-16 h-full active:bg-surface-container-low transition-transform duration-100 scale-95">
+<span class="material-symbols-outlined mb-1 text-[24px] fill">route</span>
+<span class="font-label-caps text-label-caps">Roadmap</span>
+</button>
+<!-- Inactive -->
+<button aria-label="Workflows" class="flex flex-col items-center justify-center text-on-surface-variant w-16 h-full active:bg-surface-container-low transition-transform duration-100 scale-95">
+<span class="material-symbols-outlined mb-1 text-[24px]">account_tree</span>
+<span class="font-label-caps text-label-caps">Workflows</span>
+</button>
+<!-- Inactive -->
+<button aria-label="Menu" class="flex flex-col items-center justify-center text-on-surface-variant w-16 h-full active:bg-surface-container-low transition-transform duration-100 scale-95">
+<span class="material-symbols-outlined mb-1 text-[24px]">menu</span>
+<span class="font-label-caps text-label-caps">Menu</span>
+</button>
+</nav>
+</body></html>

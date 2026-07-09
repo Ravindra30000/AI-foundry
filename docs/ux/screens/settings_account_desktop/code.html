@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Account Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-variant": "#e2e2e8",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "primary-fixed": "#dde1ff",
+                        "inverse-surface": "#2f3035",
+                        "surface-container-highest": "#e2e2e8",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-fixed": "#00201b",
+                        "on-secondary-fixed": "#3a0a00",
+                        "outline-variant": "#c3c5d9",
+                        "primary-container": "#2b5fff",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "outline": "#747687",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d9d9df",
+                        "on-surface": "#1a1c20",
+                        "error": "#ba1a1a",
+                        "secondary": "#ae3204",
+                        "surface-container-low": "#f3f3f9",
+                        "on-surface-variant": "#434656",
+                        "on-primary-fixed": "#001452",
+                        "surface-container-high": "#e8e8ed",
+                        "secondary-fixed": "#ffdbd1",
+                        "background": "#f9f9ff",
+                        "inverse-primary": "#b7c4ff",
+                        "surface-container": "#ededf3",
+                        "secondary-container": "#fd6a3d",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-secondary-fixed-variant": "#862300",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "tertiary-container": "#007e6c",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#f3f2ff",
+                        "on-background": "#1a1c20",
+                        "tertiary-fixed": "#65fade",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#5f1600",
+                        "primary": "#0045dd",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f0f0f6",
+                        "surface-tint": "#024bee",
+                        "tertiary": "#006355",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#cafff1"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    },
+                    spacing: {
+                        gutter: "16px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        unit: "4px"
+                    },
+                    fontFamily: {
+                        display: ["Geist Sans"],
+                        "body-lg": ["Geist Sans"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg": ["Geist Sans"],
+                        "headline-md": ["Geist Sans"],
+                        "data-sm": ["JetBrains Mono"],
+                        "data-lg": ["JetBrains Mono"],
+                        "body-md": ["Geist Sans"],
+                        "headline-lg-mobile": ["Geist Sans"]
+                    },
+                    fontSize: {
+                        display: ["48px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "600" }],
+                        "body-lg": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "label-caps": ["11px", { lineHeight: "1.1", letterSpacing: "0.08em", fontWeight: "700" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "headline-md": ["20px", { lineHeight: "1.4", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "data-sm": ["12px", { lineHeight: "1.2", fontWeight: "500" }],
+                        "data-lg": ["16px", { lineHeight: "1.4", fontWeight: "500" }],
+                        "body-md": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F5F7FA] text-on-surface font-body-md min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen py-margin-desktop overflow-y-auto w-[280px] fixed left-0 top-0 border-r border-outline-variant bg-background z-20">
+<div class="px-6 mb-12">
+<h1 class="font-headline-md text-headline-md font-bold text-primary mb-1 tracking-tight">AI Foundry</h1>
+<p class="font-data-sm text-data-sm text-on-surface-variant uppercase tracking-wider">System Operator</p>
+</div>
+<ul class="flex flex-col gap-1 px-4 mb-auto w-full">
+<li>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-primary font-bold border-r-2 border-primary bg-primary/5 opacity-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="manage_accounts" data-weight="fill" style="font-variation-settings: 'FILL' 1;">manage_accounts</span>
+<span>Account</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="security">security</span>
+<span>Security</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span>Notifications</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="payments">payments</span>
+<span>Billing</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="privacy_tip">privacy_tip</span>
+<span>Privacy</span>
+</a>
+</li>
+</ul>
+<div class="px-6 mt-8">
+<button class="w-full py-2.5 px-4 flex items-center justify-center gap-2 border border-outline-variant rounded bg-surface hover:bg-surface-container-low text-on-surface text-data-sm font-data-sm transition-colors">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+                System Status
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-[280px] flex flex-col min-h-screen relative">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 bg-surface/80 backdrop-blur-md border-b border-outline-variant/50 z-10">
+<h2 class="font-headline-md text-headline-md font-extrabold text-on-surface tracking-tight">System Settings</h2>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex relative group">
+<input class="w-64 bg-surface-container border border-outline-variant rounded-md py-1.5 pl-9 pr-3 text-data-sm font-data-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search parameters..." type="text"/>
+<span class="material-symbols-outlined absolute left-2.5 top-1.5 text-on-surface-variant text-[18px]">search</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors hover:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors hover:scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+</button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-margin-mobile md:p-margin-desktop max-w-4xl w-full mx-auto pb-24">
+<div class="mb-10">
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2 tracking-tight">Account Configuration</h3>
+<p class="text-on-surface-variant font-body-lg text-body-lg">Manage your fundamental identity parameters and access credentials.</p>
+</div>
+<!-- Profile Info Panel -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-8 mb-8 shadow-sm">
+<h4 class="font-data-sm text-data-sm text-on-surface-variant uppercase tracking-widest mb-6 pb-2 border-b border-outline-variant/50">Identity</h4>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+<!-- Avatar Area -->
+<div class="col-span-1 flex flex-col items-center md:items-start gap-4">
+<div class="w-32 h-32 rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low flex items-center justify-center relative group cursor-pointer">
+<img class="w-full h-full object-cover grayscale opacity-90 group-hover:opacity-100 transition-opacity" data-alt="A highly detailed, professional headshot avatar of a user in a clean, modern style. The lighting is crisp and studio-quality, emphasizing clarity. The background is a stark, minimal light gray, aligning perfectly with the clinical, precision aesthetic of a high-end software tool interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6DDK0t85qnNTJVoM4FxtQlgm5oTXcsxhXd9oeePEZ_ePJ6fAXthUM8oOA79tUQKCXnXUFaJYonlrR5lffr8IjudVZioGkKr2mMu1idnM5w09cdSziNyawB6Cgg9FyY9QUOq1RNpDZFcq2pvNe5nk_Zv3APzoCtysyer1z4WVCBz-UdPOdLNR2Xx2nv3vuR6j2fc11VMhrP15JfouXGey1v9Um4ki7q364GRW5rcGHrz8Z_Fa9N9lHFg"/>
+<div class="absolute inset-0 bg-inverse-surface/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-surface-container-lowest">edit</span>
+</div>
+</div>
+<p class="font-data-sm text-data-sm text-outline text-center md:text-left">JPEG, GIF or PNG. Max size of 800K</p>
+</div>
+<!-- Fields Area -->
+<div class="col-span-1 md:col-span-2 space-y-6">
+<div>
+<label class="block font-data-sm text-data-sm text-on-surface-variant mb-1.5">Full Name</label>
+<input class="w-full bg-surface border border-outline-variant rounded p-2.5 text-body-md font-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" type="text" value="System Administrator"/>
+</div>
+<div>
+<label class="block font-data-sm text-data-sm text-on-surface-variant mb-1.5">System Handle</label>
+<div class="flex">
+<span class="inline-flex items-center px-3 rounded-l border border-r-0 border-outline-variant bg-surface-container text-on-surface-variant font-data-lg text-data-lg">@</span>
+<input class="flex-1 w-full bg-surface border border-outline-variant rounded-r p-2.5 text-data-lg font-data-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all font-mono" type="text" value="foundry_user"/>
+</div>
+<p class="mt-1.5 font-data-sm text-data-sm text-outline">Your unique identifier within the AI Foundry ecosystem.</p>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="bg-surface border border-primary text-primary px-5 py-2 rounded text-data-sm font-data-sm hover:bg-primary/5 transition-colors">Save Parameters</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Panel -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-8 mb-12 shadow-sm">
+<h4 class="font-data-sm text-data-sm text-on-surface-variant uppercase tracking-widest mb-6 pb-2 border-b border-outline-variant/50">Contact Protocols</h4>
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center p-4 border border-outline-variant/50 rounded bg-surface">
+<div class="mb-4 md:mb-0">
+<p class="font-data-sm text-data-sm text-on-surface-variant mb-1">Primary Email Address</p>
+<p class="font-data-lg text-data-lg text-on-surface">admin@aifoundry.network</p>
+</div>
+<button class="text-primary hover:text-primary-container font-data-sm text-data-sm px-4 py-2 border border-transparent hover:border-primary/20 rounded transition-all flex items-center gap-2">
+                        Change Address <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Danger Zone -->
+<section class="border border-error/30 rounded-lg p-8 bg-error-container/10">
+<h4 class="font-data-sm text-data-sm text-error uppercase tracking-widest mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">warning</span> Danger Zone
+                </h4>
+<p class="text-on-surface-variant font-body-md text-body-md mb-6 max-w-2xl">Irreversible actions concerning your account lifecycle. Please proceed with caution.</p>
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center p-5 border border-error/40 rounded bg-surface-container-lowest">
+<div class="mb-4 sm:mb-0 pr-4">
+<p class="font-body-lg text-body-lg font-bold text-on-surface mb-1">Delete Account</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Initiate sequence to permanently erase all configurations and data. Includes a 14-day reversible grace period.</p>
+</div>
+<button class="shrink-0 bg-surface-container-lowest border border-error text-error px-5 py-2.5 rounded text-data-sm font-data-sm hover:bg-error hover:text-on-error transition-colors font-bold whitespace-nowrap">
+                        Initiate Deletion
+                    </button>
+</div>
+</section>
+</div>
+</main>
+</body></html>

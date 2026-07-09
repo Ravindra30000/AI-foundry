@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Onboarding Step 2: Profile Setup</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b7c4ff",
+                        "surface-variant": "#e2e2e8",
+                        "primary-container": "#2b5fff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "on-primary-fixed": "#001452",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "outline": "#747687",
+                        "surface": "#f9f9ff",
+                        "background": "#f9f9ff",
+                        "on-primary-container": "#f3f2ff",
+                        "tertiary-container": "#007e6c",
+                        "surface-container": "#ededf3",
+                        "tertiary": "#006355",
+                        "surface-tint": "#024bee",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f0f0f6",
+                        "secondary-fixed": "#ffdbd1",
+                        "inverse-surface": "#2f3035",
+                        "primary": "#0045dd",
+                        "secondary-container": "#fd6a3d",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#1a1c20",
+                        "outline-variant": "#c3c5d9",
+                        "tertiary-fixed": "#65fade",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#b7c4ff",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-container": "#cafff1",
+                        "on-secondary-container": "#5f1600",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e2e2e8",
+                        "on-tertiary-fixed": "#00201b",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#dde1ff",
+                        "on-secondary-fixed": "#3a0a00",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#862300",
+                        "surface-container-low": "#f3f3f9",
+                        "on-background": "#1a1c20",
+                        "surface-container-high": "#e8e8ed",
+                        "surface-dim": "#d9d9df",
+                        "on-surface-variant": "#434656",
+                        "secondary": "#ae3204"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "container-max": "1280px",
+                        "unit": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"],
+                        "headline-lg-mobile": ["Geist", "sans-serif"],
+                        "data-lg": ["JetBrains Mono", "monospace"],
+                        "display": ["Geist", "sans-serif"],
+                        "data-sm": ["JetBrains Mono", "monospace"],
+                        "headline-lg": ["Geist", "sans-serif"],
+                        "label-caps": ["JetBrains Mono", "monospace"],
+                        "body-md": ["Geist", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; }
+        .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr; -webkit-font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; }
+        
+        /* Custom UI Focus Rings (Signal Blue equivalent for this system is primary) */
+        input:focus, select:focus {
+            outline: none;
+            border-color: #0045dd !important; /* text-primary */
+            box-shadow: 0 0 0 2px rgba(0, 69, 221, 0.2) !important;
+        }
+
+        /* Hide scrollbar for a cleaner look if content overflows slightly */
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+
+        /* The Spark (Ember) button override since Ember isn't explicitly in the color palette provided, 
+           we use secondary-container (#fd6a3d) as the closest visual match to the prompt's #E1562A */
+        .btn-spark {
+            background-color: #fd6a3d;
+            color: #ffffff;
+        }
+        .btn-spark:hover {
+            background-color: #ae3204;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center justify-center font-body-md md:bg-surface-container-low antialiased p-0 md:p-margin-desktop">
+<!-- Mobile Container (Max width for desktop viewing context, full width on mobile) -->
+<main class="w-full h-full min-h-screen md:min-h-[800px] md:max-w-[400px] bg-surface md:rounded-xl md:border md:border-outline-variant md:shadow-sm relative flex flex-col overflow-hidden">
+<!-- TopAppBar (Transactional - Nav suppressed, only back action + title if needed. 
+             Prompt specifies "Full-width white card" for the step, implying a focused flow.) -->
+<header class="w-full flex items-center justify-between px-margin-mobile h-16 bg-surface border-b border-outline-variant sticky top-0 z-10">
+<button aria-label="Go back" class="w-10 h-10 flex items-center justify-center rounded-DEFAULT text-on-surface hover:bg-surface-variant transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
+<span class="material-symbols-outlined text-outline">arrow_back</span>
+</button>
+<div class="flex-1 text-center font-data-sm text-data-sm text-on-surface-variant tracking-wider uppercase">
+<span class="inline-block px-2 py-1 bg-surface-container rounded-sm">Step 2 of 5</span>
+</div>
+<div class="w-10 h-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto px-margin-mobile py-8 pb-32">
+<div class="mb-10">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-2">Profile Setup</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Configure your identity for the foundry environment.</p>
+</div>
+<!-- Form -->
+<form class="space-y-6" id="profile-form">
+<!-- Avatar Upload (Implied in profile setup, keeping it minimal) -->
+<div class="flex items-center space-x-4">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-outline-variant overflow-hidden relative group cursor-pointer">
+<span class="material-symbols-outlined text-3xl">person</span>
+<div class="absolute inset-0 bg-inverse-surface/50 hidden group-hover:flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-on-tertiary text-sm">add_a_photo</span>
+</div>
+</div>
+<div>
+<button class="font-data-sm text-data-sm text-primary hover:text-primary-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-sm px-1 -mx-1" type="button">
+                            Upload Avatar
+                        </button>
+<p class="font-data-sm text-[10px] text-outline mt-1">JPEG or PNG, max 2MB</p>
+</div>
+</div>
+<!-- Full Name Field -->
+<div class="space-y-2">
+<label class="block font-data-sm text-data-sm text-on-surface" for="fullName">Full Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-DEFAULT px-4 py-3 font-body-lg text-body-lg text-on-background placeholder-outline transition-all" id="fullName" name="fullName" placeholder="Jane Doe" required="" type="text"/>
+</div>
+<!-- Handle Field -->
+<div class="space-y-2 relative">
+<label class="flex justify-between items-center font-data-sm text-data-sm text-on-surface" for="handle">
+<span>Handle</span>
+<!-- Live Availability Indicator (Static for design purposes) -->
+<span class="flex items-center text-tertiary-container text-[10px]" id="handle-status">
+<span class="material-symbols-outlined text-[14px] mr-1">check_circle</span> Available
+                        </span>
+</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 font-data-lg text-data-lg text-outline">@</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-DEFAULT pl-8 pr-4 py-3 font-data-lg text-data-lg text-on-background placeholder-outline transition-all" id="handle" name="handle" placeholder="janedoe" required="" type="text" value="janedoe"/>
+</div>
+<!-- Handle Preview -->
+<div class="bg-surface-container-low border border-outline-variant rounded-sm p-2 mt-1">
+<p class="font-data-sm text-data-sm text-on-surface-variant flex items-center whitespace-nowrap overflow-hidden text-ellipsis">
+<span class="material-symbols-outlined text-[14px] mr-2 text-outline">link</span>
+<span class="text-outline">aifoundry.io/p/</span><span class="text-on-surface font-bold" id="handle-preview">janedoe</span>
+</p>
+</div>
+</div>
+<!-- Role / Seniority Selection (Bento-style grid for selection) -->
+<div class="space-y-3 pt-2">
+<label class="block font-data-sm text-data-sm text-on-surface">Primary Domain</label>
+<div class="grid grid-cols-2 gap-3">
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="domain" type="radio" value="engineering"/>
+<div class="p-3 border border-outline-variant rounded-DEFAULT bg-surface-container-lowest peer-checked:border-primary peer-checked:bg-primary-fixed-dim/20 transition-all flex flex-col items-start h-full">
+<span class="material-symbols-outlined text-outline peer-checked:text-primary mb-2">code</span>
+<span class="font-body-md text-body-md text-on-surface peer-checked:text-on-primary-container font-medium">Engineering</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="domain" type="radio" value="design"/>
+<div class="p-3 border border-outline-variant rounded-DEFAULT bg-surface-container-lowest peer-checked:border-primary peer-checked:bg-primary-fixed-dim/20 transition-all flex flex-col items-start h-full">
+<span class="material-symbols-outlined text-outline peer-checked:text-primary mb-2">brush</span>
+<span class="font-body-md text-body-md text-on-surface peer-checked:text-on-primary-container font-medium">Design</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="domain" type="radio" value="product"/>
+<div class="p-3 border border-outline-variant rounded-DEFAULT bg-surface-container-lowest peer-checked:border-primary peer-checked:bg-primary-fixed-dim/20 transition-all flex flex-col items-start h-full">
+<span class="material-symbols-outlined text-outline peer-checked:text-primary mb-2">category</span>
+<span class="font-body-md text-body-md text-on-surface peer-checked:text-on-primary-container font-medium">Product</span>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="domain" type="radio" value="research"/>
+<div class="p-3 border border-outline-variant rounded-DEFAULT bg-surface-container-lowest peer-checked:border-primary peer-checked:bg-primary-fixed-dim/20 transition-all flex flex-col items-start h-full">
+<span class="material-symbols-outlined text-outline peer-checked:text-primary mb-2">science</span>
+<span class="font-body-md text-body-md text-on-surface peer-checked:text-on-primary-container font-medium">Research</span>
+</div>
+</label>
+</div>
+</div>
+</form>
+</div>
+<!-- Fixed Footer Actions -->
+<div class="absolute bottom-0 left-0 w-full bg-surface border-t border-outline-variant px-margin-mobile py-4 flex flex-col items-center space-y-3 pb-8 md:pb-4 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<button class="w-full btn-spark rounded-DEFAULT py-3 font-data-lg text-data-lg text-center transition-transform active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondary-container" type="button">
+                Continue
+            </button>
+<button class="font-data-sm text-data-sm text-outline hover:text-on-surface transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-sm px-2 py-1" type="button">
+                Skip for now
+            </button>
+</div>
+</main>
+<script>
+        // Simple JS for Handle Preview mirroring
+        const handleInput = document.getElementById('handle');
+        const handlePreview = document.getElementById('handle-preview');
+        
+        if(handleInput && handlePreview) {
+            handleInput.addEventListener('input', (e) => {
+                const val = e.target.value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+                e.target.value = val; // Force alphanumeric
+                handlePreview.textContent = val || 'handle';
+            });
+        }
+    </script>
+</body></html>

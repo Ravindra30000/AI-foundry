@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Private Portfolio Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#e8e8ed",
+                      "surface-container": "#ededf3",
+                      "secondary": "#ae3204",
+                      "on-surface": "#1a1c20",
+                      "on-tertiary-container": "#cafff1",
+                      "on-secondary-container": "#5f1600",
+                      "secondary-fixed": "#ffdbd1",
+                      "on-primary-fixed": "#001452",
+                      "surface-dim": "#d9d9df",
+                      "on-error-container": "#93000a",
+                      "surface-container-highest": "#e2e2e8",
+                      "on-tertiary-fixed-variant": "#005045",
+                      "on-secondary-fixed-variant": "#862300",
+                      "surface-container-low": "#f3f3f9",
+                      "surface-bright": "#f9f9ff",
+                      "on-secondary": "#ffffff",
+                      "outline": "#747687",
+                      "background": "#f9f9ff",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#41ddc2",
+                      "tertiary-container": "#007e6c",
+                      "on-secondary-fixed": "#3a0a00",
+                      "error": "#ba1a1a",
+                      "surface-tint": "#024bee",
+                      "on-primary-fixed-variant": "#0038b7",
+                      "primary-container": "#2b5fff",
+                      "on-primary-container": "#f3f2ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed": "#00201b",
+                      "surface": "#f9f9ff",
+                      "primary-fixed": "#dde1ff",
+                      "inverse-surface": "#2f3035",
+                      "inverse-primary": "#b7c4ff",
+                      "secondary-fixed-dim": "#ffb59f",
+                      "on-error": "#ffffff",
+                      "tertiary": "#006355",
+                      "secondary-container": "#fd6a3d",
+                      "on-tertiary": "#ffffff",
+                      "on-background": "#1a1c20",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "outline-variant": "#c3c5d9",
+                      "tertiary-fixed": "#65fade",
+                      "inverse-on-surface": "#f0f0f6",
+                      "primary": "#0045dd",
+                      "on-surface-variant": "#434656",
+                      "error-container": "#ffdad6",
+                      "surface-variant": "#e2e2e8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px",
+                      "gutter": "16px",
+                      "unit": "4px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Geist Sans"],
+                      "data-sm": ["JetBrains Mono"],
+                      "data-lg": ["JetBrains Mono"],
+                      "display": ["Geist Sans"],
+                      "body-md": ["Geist Sans"],
+                      "label-caps": ["JetBrains Mono"],
+                      "body-lg": ["Geist Sans"],
+                      "headline-lg": ["Geist Sans"],
+                      "headline-lg-mobile": ["Geist Sans"]
+              },
+              "fontSize": {
+                      "headline-md": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "data-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "data-lg": ["16px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                      "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-caps": ["11px", {"lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        /* Custom toggle switch styling to fit the instrument aesthetic */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #0045dd; /* primary */
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #0045dd; /* primary */
+        }
+        .toggle-checkbox:checked + .toggle-label:before {
+            transform: translateX(100%);
+        }
+        .toggle-label {
+            transition: background-color 0.2s ease-in-out;
+        }
+        .toggle-label:before {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 16px;
+            height: 16px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.2s ease-in-out;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased font-body-md text-body-md h-screen flex flex-col overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 z-40 bg-surface-container-lowest shadow-sm flex-shrink-0">
+<div class="font-display text-display font-black text-on-surface tracking-tight" style="font-size: 24px;">AI Foundry</div>
+<div class="flex items-center gap-4">
+<span class="font-body-md text-body-md text-secondary cursor-pointer hover:bg-surface-container px-2 py-1 rounded transition-colors">Execute</span>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] cursor-pointer">history</span>
+<img alt="User avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A highly detailed professional avatar of a tech user, clinical studio lighting, deep shadows, crisp features, minimalist white background, subtle cool tone, sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmLHviGTdZQ5hJ8bXF8tqSlaNuEUsLyArVCRCqLy-5Ijtg-s4FHIx_JJMENafxjPymtf54DJ5Rcow3twOjBOfm9HtfV82Xlij2qjam5kyAgvTctxK77mMF8P7fzrmrDeenpsa8SBEt6_57yMVT6BXmlrHUO7_2BhzECtPhEqe5XxnKYyIU1SlxRWqswfC2kv40BGPEt1Bs6EqDARFURe8PbTySE_Qb-JgmMrWtHIaY34tyzyis77jzuQ"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto pb-[140px] px-margin-mobile pt-6 flex flex-col gap-6">
+<!-- Header Section -->
+<section class="flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Private Portfolio</h1>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">lock</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">PRIVATE-BY-DEFAULT</span>
+</div>
+</div>
+<a class="font-data-sm text-data-sm text-primary hover:underline flex items-center gap-1" href="#">
+                    Preview
+                    <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<div class="mt-2 p-2 bg-surface-container-low border border-outline-variant rounded flex items-center justify-between">
+<span class="font-data-sm text-data-sm text-on-surface-variant">HANDLE</span>
+<span class="font-data-lg text-data-lg text-on-surface">@foundry_user</span>
+</div>
+</section>
+<!-- Artifact List -->
+<section class="flex flex-col gap-4">
+<div class="flex justify-between items-end border-b border-outline-variant pb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">CURATED ARTIFACTS</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant">4 ITEMS</span>
+</div>
+<!-- Card 1 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">Neural Architecture Map</h3>
+<span class="font-body-md text-body-md text-on-surface-variant">System Topology</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="toggle1" name="toggle1" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-primary cursor-pointer relative" for="toggle1"></label>
+</div>
+</div>
+<div class="flex justify-between items-center mt-2 pt-3 border-t border-surface-container">
+<div class="flex items-center gap-2">
+<span class="bg-inverse-surface text-inverse-on-surface font-data-sm text-data-sm px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> +14.2
+                        </span>
+<span class="font-data-sm text-data-sm text-on-surface-variant">DELTA</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[18px]">public</span>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">Calibration Matrix Q3</h3>
+<span class="font-body-md text-body-md text-on-surface-variant">Performance Metrics</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="toggle2" name="toggle2" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-highest cursor-pointer relative" for="toggle2"></label>
+</div>
+</div>
+<div class="flex justify-between items-center mt-2 pt-3 border-t border-surface-container">
+<div class="flex items-center gap-2">
+<span class="bg-inverse-surface text-inverse-on-surface font-data-sm text-data-sm px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">trending_flat</span> 0.0
+                        </span>
+<span class="font-data-sm text-data-sm text-on-surface-variant">DELTA</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">Ethics Validation Report</h3>
+<span class="font-body-md text-body-md text-on-surface-variant">Compliance</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="toggle3" name="toggle3" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-highest cursor-pointer relative" for="toggle3"></label>
+</div>
+</div>
+<div class="flex justify-between items-center mt-2 pt-3 border-t border-surface-container">
+<div class="flex items-center gap-2">
+<span class="bg-inverse-surface text-inverse-on-surface font-data-sm text-data-sm px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> +8.7
+                        </span>
+<span class="font-data-sm text-data-sm text-on-surface-variant">DELTA</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+</article>
+</section>
+</main>
+<!-- Pinned CTA Area -->
+<div class="fixed bottom-[72px] left-0 w-full px-margin-mobile py-4 bg-gradient-to-t from-background via-background to-transparent z-40">
+<button class="w-full bg-secondary text-on-secondary font-headline-md text-headline-md py-3 rounded flex justify-center items-center gap-2 shadow-sm transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[20px]">publish</span>
+            Update Public Page
+        </button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex lg:hidden justify-around items-center px-margin-mobile py-2 bg-surface-container-lowest shadow-[0_-1px_4px_rgba(0,0,0,0.05)]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:bg-surface-container-high rounded-xl transition-colors">
+<span class="material-symbols-outlined text-[24px]">today</span>
+<span class="font-label-caps text-label-caps mt-1">Today</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:bg-surface-container-high rounded-xl transition-colors">
+<span class="material-symbols-outlined text-[24px]">speed</span>
+<span class="font-label-caps text-label-caps mt-1">Readiness</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:bg-surface-container-high rounded-xl transition-colors">
+<span class="material-symbols-outlined text-[24px]">account_tree</span>
+<span class="font-label-caps text-label-caps mt-1">Workflows</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 hover:bg-surface-container-high rounded-xl transition-colors">
+<span class="material-symbols-outlined text-[24px]">psychology</span>
+<span class="font-label-caps text-label-caps mt-1">Mentor</span>
+</button>
+<!-- Profile acts as semantic match for Portfolio in this nav configuration -->
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-3 py-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</button>
+</nav>
+</body></html>

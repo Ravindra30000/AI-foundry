@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Notifications</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e2e2e8",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "primary-fixed": "#dde1ff",
+                        "inverse-surface": "#2f3035",
+                        "surface-container-highest": "#e2e2e8",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-fixed": "#00201b",
+                        "on-secondary-fixed": "#3a0a00",
+                        "outline-variant": "#c3c5d9",
+                        "primary-container": "#2b5fff",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "outline": "#747687",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d9d9df",
+                        "on-surface": "#1a1c20",
+                        "error": "#ba1a1a",
+                        "secondary": "#ae3204",
+                        "surface-container-low": "#f3f3f9",
+                        "on-surface-variant": "#434656",
+                        "on-primary-fixed": "#001452",
+                        "surface-container-high": "#e8e8ed",
+                        "secondary-fixed": "#ffdbd1",
+                        "background": "#F5F7FA", // Cool Vapor override per prompt
+                        "inverse-primary": "#b7c4ff",
+                        "surface-container": "#ededf3",
+                        "secondary-container": "#fd6a3d",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-secondary-fixed-variant": "#862300",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "tertiary-container": "#007e6c",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#f3f2ff",
+                        "on-background": "#1a1c20",
+                        "tertiary-fixed": "#65fade",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#5f1600",
+                        "primary": "#0045dd", // Signal Blue
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f0f0f6",
+                        "surface-tint": "#024bee",
+                        "tertiary": "#006355",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#cafff1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "display": ["Geist Sans", "sans-serif"],
+                        "body-lg": ["Geist Sans", "sans-serif"],
+                        "label-caps": ["JetBrains Mono", "monospace"],
+                        "headline-lg": ["Geist Sans", "sans-serif"],
+                        "headline-md": ["Geist Sans", "sans-serif"],
+                        "data-sm": ["JetBrains Mono", "monospace"],
+                        "data-lg": ["JetBrains Mono", "monospace"],
+                        "body-md": ["Geist Sans", "sans-serif"],
+                        "headline-lg-mobile": ["Geist Sans", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Minimalist Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #0045dd;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #0045dd;
+        }
+        .toggle-checkbox:checked + .toggle-label:before {
+            transform: translateX(16px);
+        }
+        .toggle-label {
+            width: 32px;
+            height: 16px;
+            background-color: #c3c5d9;
+            border-radius: 9999px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .toggle-label:before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 12px;
+            height: 12px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- SideNavBar -->
+<nav class="w-[280px] h-screen fixed left-0 top-0 border-r border-outline-variant dark:border-outline bg-background dark:bg-inverse-surface flex flex-col py-margin-desktop overflow-y-auto hidden md:flex z-40">
+<div class="px-gutter mb-8">
+<div class="flex items-center gap-3">
+<img alt="AI Foundry Logo" class="w-8 h-8 object-cover rounded" data-alt="A minimalist logo for AI Foundry, featuring a sharp geometric shape in high contrast black and white, reflecting a clinical, high-end developer tool aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzerZC4lZV6izq1B9zpZmvLtn6ZBgnV41F6CZa88bfrxJdFmQP0Sj35i80tgri2mvK4CSnDLwqkEFlVPyTyOT85uIYLfYJgZGuB9638z39ieShWiC9_PTJMXRUuYvx7XAMnOHYUs5gWt3wARXwCxzsLUCgBZGCbntq-hohwtvu_KjzlSPR8h-0dNUOY9SjYl9nZNeg7ssYQFG-vHUjmNNUosLbx3JjZh1WfvWkgzrB6dCQ9_a3Ah9ivQ"/>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">AI Foundry</h1>
+<p class="font-data-sm text-data-sm text-on-surface-variant">System Operator</p>
+</div>
+</div>
+</div>
+<ul class="flex-1 space-y-1 px-4">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+                    Profile
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">manage_accounts</span>
+                    Account
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">security</span>
+                    Security
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-primary font-bold border-r-2 border-primary bg-primary-container/10 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+                    Notifications
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">payments</span>
+                    Billing
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant font-medium hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">privacy_tip</span>
+                    Privacy
+                </a>
+</li>
+</ul>
+<div class="px-gutter mt-auto pt-4 border-t border-outline-variant">
+<button class="w-full py-2 px-4 bg-surface text-primary border border-primary rounded font-data-sm text-data-sm hover:bg-primary-container hover:text-on-primary-container transition-colors">
+                System Status
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-[280px] flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim docked full-width top-0 sticky border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 z-30">
+<div class="flex items-center">
+<h2 class="font-headline-md text-headline-md font-extrabold text-on-surface dark:text-inverse-on-surface">System Settings</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors scale-95 duration-100 p-1">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors scale-95 duration-100 p-1">
+<span class="material-symbols-outlined">settings_suggest</span>
+</button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-margin-mobile md:p-margin-desktop max-w-container-max mx-auto w-full flex-1">
+<div class="mb-8">
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Notification Routing</h3>
+<p class="text-on-surface-variant font-body-lg">Configure how and where you receive system alerts and community updates.</p>
+</div>
+<!-- Bento Grid Layout for Settings -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+<!-- Main Toggles Column -->
+<div class="xl:col-span-2 space-y-6">
+<!-- Category: Readiness Alerts -->
+<div class="bg-surface border border-outline-variant rounded p-6">
+<div class="flex items-center justify-between mb-6 pb-4 border-b border-outline-variant/50">
+<div>
+<h4 class="font-headline-md text-headline-md">Readiness Alerts</h4>
+<p class="text-on-surface-variant text-body-md mt-1">Updates on model calibration and deployment readiness.</p>
+</div>
+<span class="material-symbols-outlined text-outline">tune</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between py-2">
+<span class="font-data-lg text-data-lg">Email Digest</span>
+<div class="relative inline-block w-8 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-4 h-4 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="email-ready" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-4 rounded-full bg-gray-300 cursor-pointer" for="email-ready"></label>
+</div>
+</div>
+<div class="flex items-center justify-between py-2">
+<span class="font-data-lg text-data-lg">Push Notifications</span>
+<div class="relative inline-block w-8 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-4 h-4 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="push-ready" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-4 rounded-full bg-gray-300 cursor-pointer" for="push-ready"></label>
+</div>
+</div>
+<div class="flex items-center justify-between py-2">
+<span class="font-data-lg text-data-lg">In-App Banner</span>
+<div class="relative inline-block w-8 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-4 h-4 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="inapp-ready" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-4 rounded-full bg-gray-300 cursor-pointer" for="inapp-ready"></label>
+</div>
+</div>
+</div>
+</div>
+<!-- Category: Community Feedback -->
+<div class="bg-surface border border-outline-variant rounded p-6">
+<div class="flex items-center justify-between mb-6 pb-4 border-b border-outline-variant/50">
+<div>
+<h4 class="font-headline-md text-headline-md">Community Feedback</h4>
+<p class="text-on-surface-variant text-body-md mt-1">Mentions, thread replies, and workspace activity.</p>
+</div>
+<span class="material-symbols-outlined text-outline">forum</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between py-2">
+<span class="font-data-lg text-data-lg">Email Digest</span>
+<div class="relative inline-block w-8 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-4 h-4 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="email-comm" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-4 rounded-full bg-gray-300 cursor-pointer" for="email-comm"></label>
+</div>
+</div>
+<div class="flex items-center justify-between py-2">
+<span class="font-data-lg text-data-lg">Push Notifications</span>
+<div class="relative inline-block w-8 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-4 h-4 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="push-comm" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-4 rounded-full bg-gray-300 cursor-pointer" for="push-comm"></label>
+</div>
+</div>
+<div class="flex items-center justify-between py-2">
+<span class="font-data-lg text-data-lg">In-App Banner</span>
+<div class="relative inline-block w-8 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-4 h-4 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="inapp-comm" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-4 rounded-full bg-gray-300 cursor-pointer" for="inapp-comm"></label>
+</div>
+</div>
+</div>
+</div>
+<!-- Category: Roadmap Updates -->
+<div class="bg-surface border border-outline-variant rounded p-6">
+<div class="flex items-center justify-between mb-6 pb-4 border-b border-outline-variant/50">
+<div>
+<h4 class="font-headline-md text-headline-md">Roadmap Updates</h4>
+<p class="text-on-surface-variant text-body-md mt-1">Feature releases, beta invitations, and changelogs.</p>
+</div>
+<span class="material-symbols-outlined text-outline">map</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between py-2">
+<span class="font-data-lg text-data-lg">Email Digest</span>
+<div class="relative inline-block w-8 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-4 h-4 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 opacity-0" id="email-road" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-4 rounded-full bg-gray-300 cursor-pointer" for="email-road"></label>
+</div>
+</div>
+<div class="flex items-center justify-between py-2">
+<span class="font-data-lg text-data-lg text-outline">Push Notifications</span>
+<span class="font-label-caps text-label-caps text-outline bg-surface-container px-2 py-1 rounded">UNAVAILABLE</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Info Column (Transactional & Limits) -->
+<div class="space-y-6">
+<!-- Transactional (System) -->
+<div class="bg-surface-container-low border border-outline-variant rounded p-6">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-xl">admin_panel_settings</span>
+<h4 class="font-headline-md text-headline-md">Transactional</h4>
+</div>
+<p class="text-on-surface-variant text-body-md mb-6">Critical system alerts cannot be disabled to ensure operational security.</p>
+<div class="space-y-4">
+<div class="flex items-center justify-between border-b border-outline-variant/30 pb-3">
+<div>
+<span class="block font-data-sm text-data-sm text-on-surface">Account Security</span>
+<span class="block text-xs text-on-surface-variant mt-1">Logins, Password resets</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary bg-primary-container/10 px-2 py-1 rounded border border-primary/20">SYSTEM</span>
+</div>
+<div class="flex items-center justify-between pb-1">
+<div>
+<span class="block font-data-sm text-data-sm text-on-surface">Billing &amp; Invoices</span>
+<span class="block text-xs text-on-surface-variant mt-1">Failed payments, Receipts</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary bg-primary-container/10 px-2 py-1 rounded border border-primary/20">SYSTEM</span>
+</div>
+</div>
+</div>
+<!-- Limits Note -->
+<div class="bg-surface border border-outline-variant rounded p-6 flex items-start gap-4">
+<span class="material-symbols-outlined text-outline mt-0.5">info</span>
+<div>
+<h5 class="font-data-lg text-data-lg mb-1">Daily Cap Enforced</h5>
+<p class="text-on-surface-variant text-body-md text-sm">To prevent alert fatigue, non-system push notifications are hard-capped at <strong>3 push notifications/day</strong> per device.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Save Action (The Spark) -->
+<div class="mt-8 flex justify-end">
+<button class="bg-[#fd6a3d] text-white px-6 py-2 rounded font-data-sm text-data-sm font-bold hover:bg-[#e65a2d] transition-colors shadow-sm">
+                    Save Configuration
+                </button>
+</div>
+</div>
+</main>
+</body></html>

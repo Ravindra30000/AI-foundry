@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN SYSTEM — AI Foundry Brand Tokens
+   Brand: deepInk #14161A · oneEmber #E1562A · signalBlue #2B5FFF
+          warmPaper #F7F5F0 · vaporBackground #0F0F11
+   Grid: 8px base
+   ============================================================ */
+
+/* Dark mode (default — Vapor/Ink) */
+:root {
+  color-scheme: dark;
+  --bg-base:         #0B0C0E;
+  --bg-surface:      #14161A;
+  --bg-panel:        #0E0F12;
+  --bg-input:        #121318;
+  --bg-card:         #111318;
+
+  --text-primary:    #E4E6EB;
+  --text-secondary:  #8A8A9A;
+  --text-muted:      #555566;
+
+  --border-primary:  rgba(255,255,255,0.09);
+  --border-secondary:rgba(255,255,255,0.04);
+  --border-accent:   rgba(43,95,255,0.35);
+
+  --accent-ember:    #E1562A;
+  --accent-blue:     #2B5FFF;
+  --accent-blue-dim: rgba(43,95,255,0.15);
+
+  --glass-bg:        rgba(12,13,16,0.75);
+  --shadow-sm:       0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:       0 4px 16px rgba(0,0,0,0.5);
+
+  --background: var(--bg-base);
+  --foreground: var(--text-primary);
+}
+
+/* Light mode — matches login page exactly
+   warmPaper base · white surface · deepInk text · warm borders */
+.light {
+  color-scheme: light;
+  --bg-base:         #F2EFE8;
+  --bg-surface:      #FFFFFF;
+  --bg-panel:        #EAE5D9;
+  --bg-input:        #FFFFFF;
+  --bg-card:         #FFFFFF;
+
+  --text-primary:    #14161A;
+  --text-secondary:  #525262;
+  --text-muted:      #8A8A98;
+
+  --border-primary:  #DBD5C7;
+  --border-secondary:#EDE8DF;
+  --border-accent:   rgba(43,95,255,0.4);
+
+  --accent-ember:    #E1562A;
+  --accent-blue:     #2B5FFF;
+  --accent-blue-dim: rgba(43,95,255,0.08);
+
+  --glass-bg:        rgba(242,239,232,0.85);
+  --shadow-sm:       0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:       0 4px 16px rgba(0,0,0,0.1);
+
+  --background: var(--bg-base);
+  --foreground: var(--text-primary);
+}
+
+/* ============================================================
+   Tailwind v4 theme — wire CSS vars to utility class names
+   ============================================================ */
+@theme {
+  --color-bg-base:          var(--bg-base);
+  --color-bg-surface:       var(--bg-surface);
+  --color-bg-panel:         var(--bg-panel);
+  --color-bg-input:         var(--bg-input);
+  --color-bg-card:          var(--bg-card);
+
+  --color-text-primary:     var(--text-primary);
+  --color-text-secondary:   var(--text-secondary);
+  --color-text-muted:       var(--text-muted);
+
+  --color-border-primary:   var(--border-primary);
+  --color-border-secondary: var(--border-secondary);
+  --color-border-accent:    var(--border-accent);
+
+  --color-accent-ember:     var(--accent-ember);
+  --color-accent-blue:      var(--accent-blue);
+  --color-accent-blue-dim:  var(--accent-blue-dim);
+
+  --color-glass-bg:         var(--glass-bg);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ============================================================
+   Global base styles
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Smooth theme transitions on EVERY property that changes */
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Force ALL themed elements to transition */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.18s;
+  transition-timing-function: ease;
+}
+
+/* But never animate transforms/opacity etc unintentionally */
+img, video, canvas, svg {
+  transition: none;
+}

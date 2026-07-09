@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Readiness History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#65fade",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "on-background": "#1a1c20",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#5f1600",
+                    "secondary": "#ae3204",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#001452",
+                    "surface-bright": "#f9f9ff",
+                    "on-tertiary-container": "#cafff1",
+                    "surface-container": "#ededf3",
+                    "secondary-fixed": "#ffdbd1",
+                    "primary-fixed": "#dde1ff",
+                    "primary-container": "#2b5fff",
+                    "on-tertiary-fixed-variant": "#005045",
+                    "background": "#f9f9ff",
+                    "tertiary": "#006355",
+                    "surface-variant": "#e2e2e8",
+                    "surface": "#f9f9ff",
+                    "surface-container-high": "#e8e8ed",
+                    "on-secondary-fixed-variant": "#862300",
+                    "on-primary": "#ffffff",
+                    "primary": "#0045dd",
+                    "on-surface": "#1a1c20",
+                    "surface-container-highest": "#e2e2e8",
+                    "outline-variant": "#c3c5d9",
+                    "tertiary-container": "#007e6c",
+                    "surface-dim": "#d9d9df",
+                    "on-secondary-fixed": "#3a0a00",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#b7c4ff",
+                    "surface-tint": "#024bee",
+                    "outline": "#747687",
+                    "tertiary-fixed-dim": "#41ddc2",
+                    "secondary-fixed-dim": "#ffb59f",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f3f3f9",
+                    "inverse-surface": "#2f3035",
+                    "on-tertiary-fixed": "#00201b",
+                    "inverse-on-surface": "#f0f0f6",
+                    "secondary-container": "#fd6a3d",
+                    "on-surface-variant": "#434656",
+                    "on-primary-fixed-variant": "#0038b7",
+                    "on-primary-container": "#f3f2ff",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "unit": "4px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "32px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": [
+                            "Geist Sans"
+                    ],
+                    "body-lg": [
+                            "Geist Sans"
+                    ],
+                    "label-caps": [
+                            "JetBrains Mono"
+                    ],
+                    "data-sm": [
+                            "JetBrains Mono"
+                    ],
+                    "data-lg": [
+                            "JetBrains Mono"
+                    ],
+                    "display": [
+                            "Geist Sans"
+                    ],
+                    "headline-lg": [
+                            "Geist Sans"
+                    ],
+                    "headline-md": [
+                            "Geist Sans"
+                    ],
+                    "body-md": [
+                            "Geist Sans"
+                    ]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-caps": [
+                            "11px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "0.08em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "data-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "data-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "display": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.04em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+        },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Geist Sans', sans-serif; background-color: #F5F7FA; }
+        .font-jetbrains { font-family: 'JetBrains Mono', monospace; }
+        .hairline-border { border: 1px solid #c3c5d9; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-on-surface">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-on-background fixed h-screen w-[280px] left-0 top-0 hidden md:flex flex-col border-r border-outline-variant dark:border-outline z-50">
+<div class="flex flex-col h-full py-6 px-4">
+<!-- Brand -->
+<div class="mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="Minimalist abstract avatar icon representing a highly advanced artificial intelligence entity in a pristine corporate environment. Flat vector style, cool clinical blues and whites. No text or lettering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDScvYbg3Eab1wMCX7_2xfp4qGNlH04yO0IC2YJ4V7vRfoA_35r1C9JsENbUX6LcoX4GzCVg8uCb-sGNM0MEH-JoWjKPrxgM2aXtpQ7pwVy-yF5Y_6FN1gLWAkuagvZbWjrF0VSUv87spqTmfJuveuvTZ6wM4tO9gFmmfjfU-9s2Erxwn6Bje0VpZZLa5gyJvfYJZyEGtYpNzw7E6Gydk-ShNhM-kybo9wUnGi7q6R7OMAsIxl3iWU3qw"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-surface-bright">AI Foundry</h1>
+<p class="font-data-sm text-data-sm text-on-surface-variant font-jetbrains">L2 · 58~ Readiness</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full bg-secondary text-on-secondary font-label-caps text-label-caps py-2 px-4 rounded mb-6 hover:bg-opacity-90 transition-opacity">
+                Activate Loop
+            </button>
+<!-- Tabs -->
+<div class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Today</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-primary dark:text-primary-fixed font-bold border-r-2 border-primary dark:border-primary-fixed bg-surface-container-low font-body-md text-body-md opacity-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Readiness</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">map</span>
+<span>Roadmap</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span>Workflows</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span>Mentor</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Community</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">business_center</span>
+<span>Portfolio</span>
+</a>
+</div>
+<!-- Footer Tabs -->
+<div class="mt-auto space-y-1 pt-6 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Support</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="flex-1 md:ml-[280px] flex flex-col h-screen overflow-y-auto">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest dark:bg-on-background docked full-width top-0 z-40 border-b border-outline-variant dark:border-outline sticky">
+<div class="flex justify-between items-center w-full h-14 px-gutter">
+<div class="md:hidden">
+<span class="font-headline-md text-headline-md tracking-tight text-on-surface dark:text-surface-bright font-bold">AI Foundry</span>
+</div>
+<div class="hidden md:flex items-center gap-4">
+<!-- Contextual Title usually here, omitted for minimalism -->
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center border border-outline-variant rounded px-2 py-1 focus-within:ring-1 focus-within:ring-primary bg-surface w-64">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2">search</span>
+<input class="bg-transparent border-none outline-none text-body-md w-full placeholder:text-on-surface-variant focus:ring-0 p-0 text-sm" placeholder="Search..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="md:hidden text-on-surface-variant hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="hidden md:block bg-surface border border-primary text-primary px-3 py-1 rounded font-data-sm text-data-sm hover:bg-primary-container hover:text-on-primary-container transition-colors ml-2">
+                        New Loop
+                    </button>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-margin-desktop max-w-container-max mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-8">
+<h2 class="font-display text-display text-on-surface mb-2">Readiness History</h2>
+<p class="font-data-lg text-data-lg text-on-surface-variant font-jetbrains tracking-wide">Composite Trajectory</p>
+</div>
+<!-- Chart Card -->
+<div class="bg-surface-container-lowest hairline-border rounded-lg p-6 mb-8">
+<div class="flex justify-between items-center mb-6">
+<div class="flex gap-2">
+<button class="px-3 py-1 text-data-sm font-jetbrains border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container transition-colors">30d</button>
+<button class="px-3 py-1 text-data-sm font-jetbrains border border-primary bg-primary-container text-on-primary-container rounded">90d</button>
+<button class="px-3 py-1 text-data-sm font-jetbrains border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container transition-colors">all</button>
+</div>
+<div class="font-data-lg font-jetbrains text-primary font-bold">
+                        Current: 58.4
+                    </div>
+</div>
+<!-- Abstract Chart Visualization -->
+<div class="relative w-full h-64 bg-surface-container-low border border-outline-variant rounded overflow-hidden">
+<!-- Y Axis Labels -->
+<div class="absolute left-2 top-0 bottom-0 flex flex-col justify-between py-2 text-data-sm font-jetbrains text-outline">
+<span>100</span>
+<span>75</span>
+<span>50</span>
+<span>25</span>
+</div>
+<!-- X Axis Labels -->
+<div class="absolute bottom-2 left-12 right-2 flex justify-between text-data-sm font-jetbrains text-outline">
+<span>Jan</span>
+<span>Feb</span>
+<span>Mar</span>
+</div>
+<!-- SVG Chart Mockup -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 250">
+<defs>
+<lineargradient id="bandGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#b7c4ff" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#b7c4ff" stop-opacity="0.05"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#c3c5d9" stroke-dasharray="4" stroke-width="0.5" x1="40" x2="1000" y1="20" y2="20"></line>
+<line stroke="#c3c5d9" stroke-dasharray="4" stroke-width="0.5" x1="40" x2="1000" y1="75" y2="75"></line>
+<line stroke="#c3c5d9" stroke-dasharray="4" stroke-width="0.5" x1="40" x2="1000" y1="130" y2="130"></line>
+<line stroke="#c3c5d9" stroke-dasharray="4" stroke-width="0.5" x1="40" x2="1000" y1="185" y2="185"></line>
+<!-- Confidence Band -->
+<path d="M 40 180 L 200 160 L 400 140 L 600 110 L 800 100 L 980 60 L 980 100 L 800 140 L 600 150 L 400 180 L 200 200 L 40 220 Z" fill="url(#bandGradient)"></path>
+<!-- Score Line -->
+<path d="M 40 200 L 200 180 L 400 160 L 600 130 L 800 120 L 980 80" fill="none" stroke="#0045dd" stroke-width="2"></path>
+<!-- Data Points -->
+<circle cx="40" cy="200" fill="#0045dd" r="3"></circle>
+<circle cx="200" cy="180" fill="#0045dd" r="3"></circle>
+<circle cx="400" cy="160" fill="#0045dd" r="3"></circle>
+<circle cx="600" cy="130" fill="#0045dd" r="3"></circle>
+<circle cx="800" cy="120" fill="#0045dd" r="3"></circle>
+<circle cx="980" cy="80" fill="#0045dd" r="4" stroke="#ffffff" stroke-width="2"></circle>
+</svg>
+</div>
+</div>
+<!-- Milestones Section -->
+<div class="mb-12">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Historical Milestones</h3>
+<div class="flex flex-col gap-2">
+<!-- Row 1 -->
+<div class="bg-surface-container-lowest hairline-border rounded flex items-center p-4 hover:bg-surface-container transition-colors">
+<div class="w-32 font-data-sm font-jetbrains text-on-surface-variant">2023-10-24</div>
+<div class="flex-1 font-body-md text-on-surface">Data Pipeline Refactor Completed</div>
+<div class="font-data-lg font-jetbrains text-primary">+4.2</div>
+</div>
+<!-- Row 2 (Level Up Accent) -->
+<div class="bg-surface-container-lowest hairline-border rounded flex items-center p-4 hover:bg-surface-container transition-colors relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="w-32 font-data-sm font-jetbrains text-on-surface-variant pl-3">2023-10-12</div>
+<div class="flex-1 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-body-md text-on-surface font-semibold">Tier 2 Capability Unlocked</span>
+</div>
+<div class="font-data-lg font-jetbrains text-secondary font-bold">+12.0</div>
+</div>
+<!-- Row 3 -->
+<div class="bg-surface-container-lowest hairline-border rounded flex items-center p-4 hover:bg-surface-container transition-colors">
+<div class="w-32 font-data-sm font-jetbrains text-on-surface-variant">2023-09-28</div>
+<div class="flex-1 font-body-md text-on-surface">Initial Model Calibration</div>
+<div class="font-data-lg font-jetbrains text-primary">+2.1</div>
+</div>
+<!-- Row 4 -->
+<div class="bg-surface-container-lowest hairline-border rounded flex items-center p-4 hover:bg-surface-container transition-colors">
+<div class="w-32 font-data-sm font-jetbrains text-on-surface-variant">2023-09-15</div>
+<div class="flex-1 font-body-md text-on-surface">Foundry Instance Initialized</div>
+<div class="font-data-lg font-jetbrains text-outline">0.0</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

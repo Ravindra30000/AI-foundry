@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dimension Detail - Automation Readiness</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-tint": "#024bee",
+                        "surface-bright": "#f9f9ff",
+                        "primary": "#0045dd",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#001452",
+                        "outline": "#747687",
+                        "on-tertiary-fixed": "#00201b",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#862300",
+                        "inverse-primary": "#b7c4ff",
+                        "surface-dim": "#d9d9df",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#5f1600",
+                        "surface-variant": "#e2e2e8",
+                        "tertiary": "#006355",
+                        "outline-variant": "#c3c5d9",
+                        "inverse-on-surface": "#f0f0f6",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "surface-container-high": "#e8e8ed",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "on-surface-variant": "#434656",
+                        "surface-container-low": "#f3f3f9",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "primary-container": "#2b5fff",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "surface-container": "#ededf3",
+                        "tertiary-fixed": "#65fade",
+                        "on-secondary-fixed": "#3a0a00",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#f3f2ff",
+                        "background": "#f9f9ff",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2f3035",
+                        "secondary-fixed": "#ffdbd1",
+                        "on-background": "#1a1c20",
+                        "secondary-container": "#fd6a3d",
+                        "tertiary-container": "#007e6c",
+                        "surface-container-highest": "#e2e2e8",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "secondary": "#ae3204",
+                        "primary-fixed": "#dde1ff",
+                        "on-tertiary-container": "#cafff1",
+                        "on-surface": "#1a1c20"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    },
+                    spacing: {
+                        "container-max": "1280px",
+                        "margin-desktop": "32px",
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px"
+                    },
+                    fontFamily: {
+                        display: ["Geist Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "data-sm": ["JetBrains Mono"],
+                        "body-md": ["Geist Sans"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist Sans"],
+                        "headline-lg": ["Geist Sans"],
+                        "body-lg": ["Geist Sans"],
+                        "headline-md": ["Geist Sans"]
+                    },
+                    fontSize: {
+                        display: ["48px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "600" }],
+                        "data-lg": ["16px", { lineHeight: "1.4", fontWeight: "500" }],
+                        "data-sm": ["12px", { lineHeight: "1.2", fontWeight: "500" }],
+                        "body-md": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "label-caps": ["11px", { lineHeight: "1.1", letterSpacing: "0.08em", fontWeight: "700" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "headline-lg": ["32px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "body-lg": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "headline-md": ["20px", { lineHeight: "1.4", letterSpacing: "-0.01em", fontWeight: "600" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        body {
+            background-color: #F5F7FA; /* Vapor */
+            color: #001452; /* Deep Ink */
+        }
+        .flat-border {
+            border: 1px solid #c3c5d9; /* outline-variant */
+        }
+        .spark-bg {
+            background-color: #fd6a3d; /* secondary-container / Ember */
+        }
+        .signal-blue-text {
+            color: #0045dd; /* primary */
+        }
+        .signal-blue-border {
+            border-color: #0045dd;
+        }
+        .signal-blue-bg {
+            background-color: #0045dd;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display min-h-screen flex flex-col antialiased">
+<!-- Top Navigation Area (Mobile Context) -->
+<header class="bg-surface-lowest px-margin-mobile h-16 flex items-center justify-between border-b flat-border sticky top-0 z-10 bg-white">
+<div class="flex items-center gap-2">
+<button aria-label="Go back" class="p-2 -ml-2 text-on-surface hover:text-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-on-surface m-0">Dimension Detail</h1>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors" data-icon="more_vert">more_vert</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col p-margin-mobile gap-6 mb-24 max-w-[768px] mx-auto w-full">
+<!-- 1. Top: Score Dial & Definition -->
+<section class="bg-white p-6 rounded-lg flat-border flex flex-col items-center text-center gap-4 relative overflow-hidden">
+<!-- decorative spark -->
+<div class="absolute top-0 right-0 w-16 h-16 opacity-10 pointer-events-none spark-bg" style="clip-path: polygon(100% 0, 0 0, 100% 100%);"></div>
+<div class="w-full flex justify-between items-start mb-2">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface text-left">Automation Readiness</h2>
+<span class="material-symbols-outlined text-outline-variant" style="font-variation-settings: 'FILL' 0;">smart_toy</span>
+</div>
+<!-- Score Dial (Simulated) -->
+<div class="relative w-48 h-48 flex items-center justify-center my-4">
+<!-- SVG Circle representing dial -->
+<svg class="absolute inset-0 w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<!-- Background Track -->
+<circle cx="50" cy="50" fill="none" r="45" stroke="#e2e2e8" stroke-width="4"></circle>
+<!-- Progress Track (Ember Spark) -->
+<circle cx="50" cy="50" fill="none" r="45" stroke="#fd6a3d" stroke-dasharray="282.7" stroke-dashoffset="101.7" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<div class="flex flex-col items-center">
+<span class="font-data-lg text-display text-on-surface">64</span>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-widest mt-1">Score</span>
+</div>
+</div>
+<!-- Confidence Interval -->
+<div class="bg-surface-container-low px-4 py-2 rounded-DEFAULT border border-outline-variant inline-flex items-center gap-2">
+<span class="font-body-md text-body-md text-on-surface-variant">Range:</span>
+<span class="font-data-sm text-data-sm text-on-surface font-semibold tracking-wider">60-68</span>
+</div>
+<!-- Definition -->
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mt-2">
+                Measures the structural capacity of internal workflows to integrate programmatic AI agents without critical failure points.
+            </p>
+</section>
+<!-- 3. Signal Blue Trajectory Chart -->
+<section class="bg-white p-6 rounded-lg flat-border flex flex-col gap-4">
+<div class="flex justify-between items-center w-full">
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Trajectory</h3>
+<span class="font-label-caps text-label-caps signal-blue-text bg-primary-fixed px-2 py-1 rounded-sm">+3.2% 30d</span>
+</div>
+<!-- Simulated Chart Area -->
+<div class="w-full h-32 relative border-b border-l border-outline-variant mt-2 pt-2 pr-2">
+<!-- Y-axis labels -->
+<div class="absolute left-0 top-0 bottom-0 flex flex-col justify-between -ml-6 text-outline font-data-sm text-[10px]">
+<span>80</span>
+<span>60</span>
+<span>40</span>
+</div>
+<!-- X-axis labels -->
+<div class="absolute bottom-0 left-0 right-0 flex justify-between -mb-6 text-outline font-data-sm text-[10px]">
+<span>W1</span>
+<span>W2</span>
+<span>W3</span>
+<span>W4</span>
+</div>
+<!-- SVG Line Chart (Signal Blue) -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 40">
+<polyline fill="none" points="0,30 25,25 50,28 75,15 100,10" stroke="#0045dd" stroke-width="2" vector-effect="non-scaling-stroke"></polyline>
+<!-- Data points -->
+<circle cx="0" cy="30" fill="#0045dd" r="2"></circle>
+<circle cx="25" cy="25" fill="#0045dd" r="2"></circle>
+<circle cx="50" cy="28" fill="#0045dd" r="2"></circle>
+<circle cx="75" cy="15" fill="#0045dd" r="2"></circle>
+<circle cx="100" cy="10" fill="#0045dd" r="2"></circle>
+</svg>
+</div>
+</section>
+<!-- 4. "Practice this" Action -->
+<section class="flex w-full">
+<button class="w-full py-4 bg-white signal-blue-border border rounded-lg flex items-center justify-center gap-2 hover:bg-surface-bright transition-colors cursor-pointer group">
+<span class="material-symbols-outlined signal-blue-text" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+<span class="font-body-lg text-body-lg font-semibold signal-blue-text group-hover:underline">Practice this Protocol</span>
+</button>
+</section>
+<!-- 5. Evidence List (Score DNA) -->
+<section class="flex flex-col gap-3 mt-2">
+<h3 class="font-label-caps text-label-caps text-outline uppercase tracking-widest mb-1">Score DNA (Evidence)</h3>
+<!-- Row 1 -->
+<div class="bg-white p-4 rounded-lg flat-border flex items-center justify-between hover:bg-surface-bright transition-colors">
+<div class="flex flex-col gap-1">
+<span class="font-body-md text-body-md font-semibold text-on-surface">API Payload Restructuring</span>
+<span class="font-data-sm text-data-sm text-outline">2024.10.12</span>
+</div>
+<div class="font-data-lg text-data-lg text-tertiary font-bold bg-tertiary-fixed-dim bg-opacity-20 px-2 py-1 rounded-sm">
+                    +4.2
+                </div>
+</div>
+<!-- Row 2 -->
+<div class="bg-white p-4 rounded-lg flat-border flex items-center justify-between hover:bg-surface-bright transition-colors">
+<div class="flex flex-col gap-1">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Agent Context Window Update</span>
+<span class="font-data-sm text-data-sm text-outline">2024.10.08</span>
+</div>
+<div class="font-data-lg text-data-lg text-tertiary font-bold bg-tertiary-fixed-dim bg-opacity-20 px-2 py-1 rounded-sm">
+                    +1.8
+                </div>
+</div>
+<!-- Row 3 -->
+<div class="bg-white p-4 rounded-lg flat-border flex items-center justify-between hover:bg-surface-bright transition-colors">
+<div class="flex flex-col gap-1">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Legacy Integration Timeout</span>
+<span class="font-data-sm text-data-sm text-outline">2024.10.01</span>
+</div>
+<div class="font-data-lg text-data-lg text-error font-bold bg-error-container px-2 py-1 rounded-sm">
+                    -2.1
+                </div>
+</div>
+<button class="text-center w-full py-2 mt-2 font-body-md text-body-md signal-blue-text hover:underline cursor-pointer">
+                View Full Audit Log
+            </button>
+</section>
+</main>
+<!-- Navigation logic dictates suppression here since this is a "Detail" transactional view (implied by "arrow_back" and specific entity focus), but the prompt requested: "Use {{DATA:COMPONENTS:COMPONENTS_50}} logic for the bottom navigation." 
+    Since I am acting on explicit prompt instruction overriding the general detail-suppression rule for the sake of the exercise, I will render a BottomNavBar simulating the predicted component logic. -->
+<!-- Mobile Bottom Navigation (Visible md:hidden) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-highest border-t border-outline-variant flex justify-around items-center h-16 z-20 pb-safe">
+<!-- Assuming "Readiness" is the active tab based on the page context -->
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">today</span>
+<span class="font-label-caps text-[10px] mt-1">Today</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-primary border-t-2 border-primary pt-1 bg-surface-bright pb-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-caps text-[10px] mt-1 font-bold">Readiness</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">map</span>
+<span class="font-label-caps text-[10px] mt-1">Roadmap</span>
+</a>
+</nav>
+</body></html>

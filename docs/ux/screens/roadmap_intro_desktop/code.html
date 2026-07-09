@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Here's your path. - Foundry</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#006355",
+                        "on-surface-variant": "#434656",
+                        "on-surface": "#1a1c20",
+                        "on-secondary-container": "#5f1600",
+                        "inverse-surface": "#2f3035",
+                        "outline": "#747687",
+                        "on-primary-fixed": "#001452",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#65fade",
+                        "surface": "#f9f9ff",
+                        "primary-fixed": "#dde1ff",
+                        "surface-container-low": "#f3f3f9",
+                        "outline-variant": "#c3c5d9",
+                        "on-tertiary-container": "#cafff1",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "secondary": "#ae3204",
+                        "on-primary-container": "#f3f2ff",
+                        "surface-container": "#ededf3",
+                        "secondary-fixed": "#ffdbd1",
+                        "surface-container-high": "#e8e8ed",
+                        "background": "#f9f9ff",
+                        "inverse-primary": "#b7c4ff",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "primary": "#0045dd",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f0f0f6",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "on-secondary-fixed": "#3a0a00",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "surface-bright": "#f9f9ff",
+                        "surface-tint": "#024bee",
+                        "on-secondary-fixed-variant": "#862300",
+                        "tertiary-container": "#007e6c",
+                        "surface-variant": "#e2e2e8",
+                        "surface-container-highest": "#e2e2e8",
+                        "secondary-container": "#fd6a3d",
+                        "surface-dim": "#d9d9df",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1a1c20",
+                        "primary-container": "#2b5fff",
+                        "on-tertiary-fixed": "#00201b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "container-max": "1280px",
+                        "unit": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "data-sm": ["JetBrains Mono"],
+                        "body-md": ["Geist"],
+                        "label-caps": ["JetBrains Mono"],
+                        "body-lg": ["Geist"],
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Geist"],
+                        "display": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-surface h-full flex flex-col text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-surface-dim font-body-md text-body-md docked full-width top-0 border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center w-full px-margin-desktop h-16 shrink-0 z-50 sticky">
+<div class="flex items-center gap-8">
+<div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface">Foundry</div>
+<nav class="hidden md:flex gap-6">
+<!-- Transactional page, nav suppressed per rules, but showing for context if needed, wait, rule says "Automatic Suppression... Linear/Transactional...". The prompt implies a path/roadmap, which might be a transactional step before the main app. Let's suppress nav items for focus. -->
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="settings" class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:opacity-80 flex items-center justify-center p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button aria-label="notifications" class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:opacity-80 flex items-center justify-center p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden ml-2 border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline" data-icon="person">person</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center justify-center py-12 px-margin-mobile md:px-margin-desktop relative">
+<div class="w-full max-w-3xl flex flex-col gap-12 z-10">
+<header class="text-center md:text-left flex flex-col gap-4">
+<h1 class="font-display text-display text-on-surface">Here's your path.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Based on your readiness assessment, we've structured a calibrated sequence to address high-uncertainty areas first.
+                </p>
+</header>
+<div class="flex flex-col gap-4 relative">
+<!-- Timeline Line -->
+<div class="absolute left-6 top-8 bottom-8 w-px bg-outline-variant hidden md:block z-0"></div>
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 flex flex-col md:flex-row gap-6 items-start relative z-10 transition-all hover:border-outline">
+<div class="flex-shrink-0 w-12 h-12 bg-surface flex items-center justify-center border border-outline-variant font-data-lg text-data-lg text-on-surface-variant z-10">
+                        01
+                    </div>
+<div class="flex-grow flex flex-col gap-2">
+<div class="flex items-center justify-between gap-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Dimension Calibration: Technical Strategy</h2>
+<span class="font-label-caps text-label-caps bg-primary-container text-on-primary-container px-2 py-1 rounded-sm border border-primary/20 shrink-0">UP NEXT</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant border-l-2 border-outline-variant pl-4 py-1 mt-2">
+                            Chosen because your Technical dimension showed the highest uncertainty during assessment. Establishing baseline architecture is critical.
+                        </p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 flex flex-col md:flex-row gap-6 items-start relative z-10 opacity-70">
+<div class="flex-shrink-0 w-12 h-12 bg-surface-container flex items-center justify-center border border-outline-variant font-data-lg text-data-lg text-on-surface-variant z-10">
+                        02
+                    </div>
+<div class="flex-grow flex flex-col gap-2">
+<div class="flex items-center justify-between gap-4">
+<h2 class="font-headline-md text-headline-md text-on-surface-variant">Data Pipeline Validation</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant border-l-2 border-surface-variant pl-4 py-1 mt-2">
+                            Dependent on completing Technical Strategy. Secures the flow of telemetry required for subsequent loops.
+                        </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 flex flex-col md:flex-row gap-6 items-start relative z-10 opacity-50">
+<div class="flex-shrink-0 w-12 h-12 bg-surface-container flex items-center justify-center border border-outline-variant font-data-lg text-data-lg text-outline z-10">
+                        03
+                    </div>
+<div class="flex-grow flex flex-col gap-2">
+<div class="flex items-center justify-between gap-4">
+<h2 class="font-headline-md text-headline-md text-on-surface-variant">Team Synchronization Loop</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant border-l-2 border-surface-variant pl-4 py-1 mt-2">
+                            Final alignment phase before full activation. Addresses organizational readiness gaps identified in scan.
+                        </p>
+</div>
+</div>
+</div>
+<div class="flex justify-center md:justify-start pt-8">
+<button class="bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary font-body-lg text-body-lg font-medium px-8 py-4 transition-colors flex items-center gap-3 active:opacity-90">
+<span>Start your first challenge</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface text-tertiary dark:text-tertiary-fixed font-data-sm text-data-sm full-width bottom-0 border-t border-outline-variant dark:border-outline flat no shadows flex flex-col sm:flex-row justify-between items-center w-full px-margin-desktop py-4 shrink-0 gap-4">
+<div class="font-label-caps text-label-caps tracking-widest uppercase">
+            © 2024 Foundry AI v2.4.12
+        </div>
+<div class="flex gap-6 cursor-default">
+<span class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">System Health: Optimal</span>
+<span class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Documentation</span>
+<span class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer">API Status</span>
+</div>
+</footer>
+</body></html>

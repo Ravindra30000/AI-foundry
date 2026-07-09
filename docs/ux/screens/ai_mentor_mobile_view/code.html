@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AI Mentor - AI Foundry</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Font Preloads (Geist - Fallback to Inter for CDN if actual Geist isn't available, but using system-ui for now as proxy if actual fonts fail) -->
+<!-- Assuming Geist Sans is available via some CDN or local in real env, using Inter as a close proxy for generic loading if needed, but styling with Geist Sans -->
+<style>
+        @font-face {
+            font-family: 'Geist Sans';
+            src: local('System-UI'); /* Placeholder for actual Geist font loading */
+        }
+    </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#006355",
+                      "surface-container": "#ededf3",
+                      "outline-variant": "#c3c5d9",
+                      "tertiary-container": "#007e6c",
+                      "on-secondary-fixed-variant": "#862300",
+                      "surface-variant": "#e2e2e8",
+                      "on-primary-container": "#f3f2ff",
+                      "on-primary-fixed": "#001452",
+                      "on-tertiary-fixed-variant": "#005045",
+                      "surface-container-low": "#f3f3f9",
+                      "tertiary-fixed-dim": "#41ddc2",
+                      "on-secondary-fixed": "#3a0a00",
+                      "primary-container": "#2b5fff",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#fd6a3d",
+                      "secondary": "#ae3204",
+                      "outline": "#747687",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed": "#65fade",
+                      "on-tertiary-fixed": "#00201b",
+                      "on-primary": "#ffffff",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "on-surface-variant": "#434656",
+                      "on-error": "#ffffff",
+                      "surface-tint": "#024bee",
+                      "on-secondary-container": "#5f1600",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#e8e8ed",
+                      "on-surface": "#1a1c20",
+                      "error": "#ba1a1a",
+                      "surface-dim": "#d9d9df",
+                      "primary-fixed": "#dde1ff",
+                      "on-tertiary-container": "#cafff1",
+                      "on-background": "#1a1c20",
+                      "on-primary-fixed-variant": "#0038b7",
+                      "inverse-primary": "#b7c4ff",
+                      "secondary-fixed": "#ffdbd1",
+                      "surface": "#f9f9ff",
+                      "inverse-surface": "#2f3035",
+                      "surface-bright": "#f9f9ff",
+                      "primary": "#0045dd",
+                      "on-error-container": "#93000a",
+                      "inverse-on-surface": "#f0f0f6",
+                      "surface-container-highest": "#e2e2e8",
+                      "secondary-fixed-dim": "#ffb59f",
+                      "background": "#f9f9ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "margin-mobile": "16px",
+                      "unit": "4px",
+                      "margin-desktop": "32px",
+                      "gutter": "16px",
+                      "safe": "env(safe-area-inset-bottom, 16px)"
+              },
+              "fontFamily": {
+                      "data-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Geist Sans"
+                      ],
+                      "body-lg": [
+                              "Geist Sans"
+                      ],
+                      "headline-lg": [
+                              "Geist Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist Sans"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "display": [
+                              "Geist Sans"
+                      ],
+                      "headline-md": [
+                              "Geist Sans"
+                      ],
+                      "data-lg": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "data-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            /* Fallback font family if specific config fails slightly in raw HTML test */
+            font-family: 'Geist Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Ensure inputs don't zoom on focus in iOS */
+        input[type="text"], textarea {
+            font-size: 16px;
+        }
+
+        /* Custom scrollbar for thread list */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Minimalist cursor for terminal feel */
+        .blinking-cursor {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface h-[884px] flex flex-col overflow-hidden w-full m-0 p-0 overscroll-none">
+<!-- TopAppBar from JSON -->
+<header class="flex justify-between items-center h-16 px-gutter bg-surface/80 dark:bg-on-background/80 backdrop-blur-md fixed top-0 right-0 left-0 md:left-[280px] z-40 border-b border-outline-variant dark:border-outline flat no shadows">
+<div class="flex items-center gap-2">
+<!-- Mobile Menu Trigger -->
+<button class="md:hidden p-2 -ml-2 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center" id="menu-trigger">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<div class="font-headline-md text-headline-md font-semibold tracking-tight text-on-surface dark:text-surface-bright">AI Foundry</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Drawer Overlay (Hidden by default) -->
+<div class="fixed inset-0 bg-on-background/20 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300" id="drawer-overlay"></div>
+<!-- Side Drawer for Thread List (Mobile Only) -->
+<nav class="fixed left-0 top-0 h-full w-[280px] bg-surface border-r border-outline-variant z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col pt-4 pb-safe shadow-lg" id="side-drawer">
+<div class="px-gutter mb-6 flex justify-between items-center">
+<div>
+<div class="font-headline-md text-headline-md font-bold text-on-surface">AI Foundry</div>
+<div class="font-data-sm text-data-sm text-on-surface-variant mt-1">User profile photo · L2 · 58%</div>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-DEFAULT" id="close-drawer">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="px-gutter mb-4">
+<button class="w-full flex items-center justify-center gap-2 bg-surface text-primary border border-primary h-10 px-4 rounded-DEFAULT font-body-md text-body-md font-medium">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Mission
+            </button>
+</div>
+<div class="flex-1 overflow-y-auto no-scrollbar px-2">
+<!-- Navigation Links mapping from JSON SideNavBar -->
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">today</span>
+<span class="font-body-md text-body-md">Today</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">monitoring</span>
+<span class="font-body-md text-body-md">Readiness</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">route</span>
+<span class="font-body-md text-body-md">Roadmap</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+<span class="font-body-md text-body-md">Workflows</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-primary font-bold bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-body-md text-body-md">Mentor</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span class="font-body-md text-body-md">Community</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">business_center</span>
+<span class="font-body-md text-body-md">Portfolio</span>
+</a>
+</li>
+</ul>
+<div class="mt-8 mb-2 px-3 font-label-caps text-label-caps text-outline uppercase">Thread History</div>
+<ul class="space-y-1">
+<li>
+<a class="block px-3 py-2 rounded-DEFAULT hover:bg-surface-container transition-colors" href="#">
+<div class="font-body-md text-body-md text-on-surface truncate">Optimizing parser logic</div>
+<div class="font-data-sm text-data-sm text-outline-variant mt-0.5">2 hrs ago</div>
+</a>
+</li>
+<li>
+<a class="block px-3 py-2 rounded-DEFAULT hover:bg-surface-container transition-colors" href="#">
+<div class="font-body-md text-body-md text-on-surface truncate">Database schema review</div>
+<div class="font-data-sm text-data-sm text-outline-variant mt-0.5">Yesterday</div>
+</a>
+</li>
+</ul>
+</div>
+<div class="mt-auto px-2 pt-4 border-t border-outline-variant">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col mt-16 mb-16 relative bg-surface-container-lowest">
+<!-- Context Bar / Subtle Artifact Reference -->
+<div class="flex items-center justify-between px-gutter py-2 bg-surface border-b border-outline-variant h-10 shrink-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[16px]">code_blocks</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant">Mentoring on: <span class="text-on-surface">parser.py</span></span>
+</div>
+<div class="flex items-center gap-1.5">
+<!-- Ember Accent for Technical Signal/Progress -->
+<div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+<span class="font-data-sm text-data-sm text-secondary">SYNCED</span>
+</div>
+</div>
+<!-- Conversation Scroll Area -->
+<div class="flex-1 overflow-y-auto p-margin-mobile flex flex-col gap-6" id="chat-container">
+<!-- User Message -->
+<div class="flex flex-col items-end w-full">
+<div class="bg-surface-container px-4 py-3 rounded-lg rounded-tr-sm max-w-[85%] border border-outline-variant/50">
+<p class="font-body-md text-body-md text-on-surface">I'm getting an unexpected EOF error when parsing large JSON files with the current implementation in parser.py. Can you spot what's wrong?</p>
+</div>
+</div>
+<!-- Assistant Message (Streaming state visualization) -->
+<div class="flex flex-col items-start w-full relative pl-8">
+<!-- AI Avatar / Pointer -->
+<div class="absolute left-0 top-0 w-6 h-6 rounded-DEFAULT bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">psychology</span>
+</div>
+<div class="flex flex-col gap-3 max-w-[95%]">
+<!-- Grounded Pointer / Reference -->
+<div class="inline-flex items-center gap-1.5 px-2 py-1 bg-surface border border-outline-variant rounded-DEFAULT w-fit">
+<span class="material-symbols-outlined text-outline text-[14px]">attachment</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant">Referencing line 42-55</span>
+</div>
+<!-- Message Content -->
+<div class="font-body-md text-body-md text-on-surface leading-relaxed">
+                        The issue likely stems from how the buffer chunks are being handled during read operations on large files. In <code class="font-data-sm text-data-sm bg-surface-container px-1 py-0.5 rounded border border-outline-variant">parser.py</code>, you are loading the chunk but not checking if the stream has naturally terminated before attempting to parse.
+                        <br/><br/>
+                        Consider wrapping the JSON decoder in a streaming context or increasing the chunk size, while handling the `StopIteration` or incomplete buffer exception explicitly.
+                    </div>
+<!-- Code Snippet Artifact -->
+<div class="mt-1 border border-outline-variant rounded-DEFAULT bg-surface overflow-hidden w-full">
+<div class="px-3 py-1.5 bg-surface-container border-b border-outline-variant flex justify-between items-center">
+<span class="font-data-sm text-data-sm text-on-surface-variant">Suggestion</span>
+<button class="text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+<div class="p-3 bg-[#1e1e1e] text-[#d4d4d4] font-data-sm text-data-sm overflow-x-auto">
+<pre class="m-0 leading-relaxed"><span class="text-[#569cd6]">def</span> <span class="text-[#dcdcaa]">parse_stream</span>(file_obj):
+    decoder = json.JSONDecoder()
+    buffer = <span class="text-[#ce9178]">""</span>
+    <span class="text-[#569cd6]">for</span> chunk <span class="text-[#569cd6]">in</span> iter(<span class="text-[#569cd6]">lambda</span>: file_obj.read(<span class="text-[#b5cea8]">4096</span>), <span class="text-[#ce9178]">b""</span>):
+        buffer += chunk.decode(<span class="text-[#ce9178]">'utf-8'</span>)
+        <span class="text-[#569cd6]">while</span> buffer:
+            <span class="text-[#569cd6]">try</span>:
+                result, index = decoder.raw_decode(buffer)
+                <span class="text-[#569cd6]">yield</span> result
+                buffer = buffer[index:].lstrip()
+            <span class="text-[#569cd6]">except</span> json.JSONDecodeError:
+                <span class="text-[#6a9955]"># Need more data</span>
+                <span class="text-[#569cd6]">break</span><span class="blinking-cursor">|</span></pre>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State / Starting State Example (Commented out logically, but showing structure if needed) -->
+<!--
+            <div class="flex-1 flex flex-col items-center justify-center text-center px-4 pt-10">
+                <div class="w-12 h-12 bg-surface-container rounded-DEFAULT flex items-center justify-center mb-4 border border-outline-variant">
+                    <span class="material-symbols-outlined text-outline text-[24px]">psychology</span>
+                </div>
+                <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Ready for analysis</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant max-w-[280px]">Paste a code snippet, describe a challenge, or reference a project file to begin.</p>
+                <div class="flex flex-wrap justify-center gap-2 mt-6 w-full max-w-[300px]">
+                    <button class="px-3 py-1.5 border border-outline-variant bg-surface text-on-surface-variant font-data-sm text-data-sm rounded-DEFAULT hover:border-primary hover:text-primary transition-colors">Review architecture</button>
+                    <button class="px-3 py-1.5 border border-outline-variant bg-surface text-on-surface-variant font-data-sm text-data-sm rounded-DEFAULT hover:border-primary hover:text-primary transition-colors">Debug error log</button>
+                </div>
+            </div>
+            -->
+</div>
+<!-- Input Area (Fixed above BottomNav) -->
+<div class="border-t border-outline-variant bg-surface p-3 shrink-0 relative z-20">
+<div class="relative flex items-end gap-2 bg-surface-container-lowest border border-outline-variant focus-within:border-primary focus-within:ring-1 focus-within:ring-primary rounded-DEFAULT p-1 transition-all">
+<button aria-label="Add attachment" class="p-2 text-outline hover:text-on-surface transition-colors shrink-0 flex items-center justify-center mb-0.5">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+</button>
+<textarea class="w-full bg-transparent border-none focus:ring-0 resize-none font-body-md text-body-md text-on-surface py-2.5 px-1 max-h-[120px] no-scrollbar" placeholder="Ask about this context..." rows="1" style="min-height: 44px; outline: none; box-shadow: none;"></textarea>
+<!-- Signal Blue CTA -->
+<button class="w-9 h-9 bg-primary text-on-primary rounded-DEFAULT flex items-center justify-center shrink-0 mb-1 mr-1 transition-transform active:scale-95 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+</div>
+<div class="flex justify-between items-center mt-2 px-1">
+<div class="font-data-sm text-data-sm text-outline-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Standard model
+                </div>
+<div class="font-data-sm text-data-sm text-outline-variant">
+                    0/2000
+                </div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar from JSON (Rendered only on Mobile as per schema logic) -->
+<nav class="md:hidden flex justify-around items-center h-16 px-4 pb-safe fixed bottom-0 w-full z-50 border-t border-outline-variant dark:border-outline bg-surface dark:bg-on-background flat no shadows">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant w-16 h-full active:bg-surface-container-low transition-colors touch:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined text-[24px]">today</span>
+<span class="font-label-caps text-label-caps mt-1">Today</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant w-16 h-full active:bg-surface-container-low transition-colors touch:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined text-[24px]">monitoring</span>
+<span class="font-label-caps text-label-caps mt-1">Ready</span>
+</a>
+<!-- Empty placeholder for central emphasis or layout balance if needed, but strict mapping follows -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant w-16 h-full active:bg-surface-container-low transition-colors touch:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined text-[24px]">route</span>
+<span class="font-label-caps text-label-caps mt-1">Roadmap</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant w-16 h-full active:bg-surface-container-low transition-colors touch:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined text-[24px]">account_tree</span>
+<span class="font-label-caps text-label-caps mt-1">Workflows</span>
+</a>
+<!-- Mapping Mentor to Menu slot contextually for bottom nav constraints, but highlighting intent -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim w-16 h-full active:bg-surface-container-low transition-colors touch:scale-95 duration-100" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-label-caps text-label-caps mt-1">Mentor</span>
+</a>
+</nav>
+<script>
+        // Drawer Logic
+        const menuTrigger = document.getElementById('menu-trigger');
+        const sideDrawer = document.getElementById('side-drawer');
+        const drawerOverlay = document.getElementById('drawer-overlay');
+        const closeDrawer = document.getElementById('close-drawer');
+
+        function openDrawer() {
+            sideDrawer.classList.remove('-translate-x-full');
+            drawerOverlay.classList.remove('hidden');
+            // Small delay to allow display:block to apply before animating opacity
+            setTimeout(() => {
+                drawerOverlay.classList.remove('opacity-0');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideDrawer() {
+            sideDrawer.classList.add('-translate-x-full');
+            drawerOverlay.classList.add('opacity-0');
+            setTimeout(() => {
+                drawerOverlay.classList.add('hidden');
+            }, 300);
+            document.body.style.overflow = '';
+        }
+
+        menuTrigger.addEventListener('click', openDrawer);
+        closeDrawer.addEventListener('click', hideDrawer);
+        drawerOverlay.addEventListener('click', hideDrawer);
+
+        // Auto-resize textarea
+        const textarea = document.querySelector('textarea');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+            // Scroll chat to bottom when typing expands input
+            const chatContainer = document.getElementById('chat-container');
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        });
+        
+        // Scroll to bottom on load
+        window.addEventListener('load', () => {
+            const chatContainer = document.getElementById('chat-container');
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        });
+    </script>
+</body></html>

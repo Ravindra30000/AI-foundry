@@ -1,0 +1,11 @@
+{
+  "name": "@foundry/auth-lib",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.48.2"
+  }
+}

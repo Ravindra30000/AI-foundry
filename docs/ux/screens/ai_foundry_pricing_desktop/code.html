@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Premium Pricing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-container": "#5f1600",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#65fade",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "on-background": "#1a1c20",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed": "#001452",
+                      "secondary": "#ae3204",
+                      "on-secondary": "#ffffff",
+                      "surface-container": "#ededf3",
+                      "surface-bright": "#f9f9ff",
+                      "on-tertiary-container": "#cafff1",
+                      "secondary-fixed": "#ffdbd1",
+                      "primary-fixed": "#dde1ff",
+                      "primary-container": "#2b5fff",
+                      "on-tertiary-fixed-variant": "#005045",
+                      "background": "#f9f9ff",
+                      "surface": "#f9f9ff",
+                      "surface-container-high": "#e8e8ed",
+                      "tertiary": "#006355",
+                      "surface-variant": "#e2e2e8",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed-variant": "#862300",
+                      "surface-container-highest": "#e2e2e8",
+                      "primary": "#0045dd",
+                      "on-surface": "#1a1c20",
+                      "outline-variant": "#c3c5d9",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "inverse-primary": "#b7c4ff",
+                      "tertiary-container": "#007e6c",
+                      "surface-dim": "#d9d9df",
+                      "on-secondary-fixed": "#3a0a00",
+                      "surface-tint": "#024bee",
+                      "outline": "#747687",
+                      "secondary-fixed-dim": "#ffb59f",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed-dim": "#41ddc2",
+                      "on-tertiary-fixed": "#00201b",
+                      "inverse-on-surface": "#f0f0f6",
+                      "surface-container-low": "#f3f3f9",
+                      "inverse-surface": "#2f3035",
+                      "secondary-container": "#fd6a3d",
+                      "on-surface-variant": "#434656",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#0038b7",
+                      "on-primary-container": "#f3f2ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "32px",
+                      "container-max": "1280px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "data-sm": ["JetBrains Mono"],
+                      "headline-lg-mobile": ["Geist Sans"],
+                      "body-lg": ["Geist Sans"],
+                      "label-caps": ["JetBrains Mono"],
+                      "display": ["Geist Sans"],
+                      "headline-lg": ["Geist Sans"],
+                      "headline-md": ["Geist Sans"],
+                      "body-md": ["Geist Sans"],
+                      "data-lg": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "data-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-caps": ["11px", {"lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                      "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "headline-md": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "data-lg": ["16px", {"lineHeight": "1.4", "fontWeight": "500"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-background border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-16 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<a class="font-headline-md text-headline-md font-bold text-on-background dark:text-surface-bright tracking-tight" href="/">AI Foundry</a>
+<div class="hidden md:flex gap-6 items-center pt-1">
+<a class="text-on-surface-variant dark:text-outline font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 font-label-caps text-label-caps" href="#">Solutions</a>
+<a class="text-on-surface-variant dark:text-outline font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 font-label-caps text-label-caps" href="#">Workbench</a>
+<a class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary dark:border-primary-fixed-dim pb-1 font-label-caps text-label-caps scale-95 transition-all duration-150" href="#">Pricing</a>
+<a class="text-on-surface-variant dark:text-outline font-medium hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 font-label-caps text-label-caps" href="#">Docs</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<a class="hidden md:block font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Login</a>
+<a class="bg-surface-container-lowest border border-primary text-primary px-4 py-2 font-label-caps text-label-caps rounded-DEFAULT hover:bg-surface-container-low transition-colors flex items-center gap-2" href="#">
+                Get Started
+            </a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full pt-16 pb-24">
+<!-- Header -->
+<header class="mb-16 md:mb-24">
+<h1 class="font-display text-display text-on-background max-w-3xl tracking-tight leading-tight">
+                Simple, honest pricing for high-precision work.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-6 max-w-2xl">
+                Deploy critical AI instruments without the ambiguity. Structural, grid-based capabilities designed for readiness and absolute control.
+            </p>
+</header>
+<!-- Pricing Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Free Tier -->
+<div class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col h-full rounded-DEFAULT">
+<div class="mb-8">
+<h2 class="font-headline-md text-headline-md text-on-background">Free</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 min-h-[42px]">Run the full first Loop, free.</p>
+</div>
+<div class="mb-8">
+<span class="font-data-lg text-data-lg text-on-background block mb-1">$0/mo</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant">Standard capacity</span>
+</div>
+<a class="w-full bg-surface-container-lowest border border-primary text-primary py-3 font-label-caps text-label-caps text-center rounded-DEFAULT hover:bg-surface-container-low transition-colors mb-10 inline-block" href="#">
+                    Start Free
+                </a>
+<div class="mt-auto">
+<ul class="flex flex-col gap-4">
+<li class="flex items-start gap-3">
+<div class="w-4 h-4 rounded-DEFAULT bg-primary flex-shrink-0 flex items-center justify-center mt-0.5">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 12px;">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Access to core Loop terminal</span>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-4 h-4 rounded-DEFAULT bg-primary flex-shrink-0 flex items-center justify-center mt-0.5">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 12px;">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Standard artifact generation</span>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-4 h-4 rounded-DEFAULT bg-primary flex-shrink-0 flex items-center justify-center mt-0.5">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 12px;">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Community readiness scores</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Pro Tier (Recommended) -->
+<div class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col h-full rounded-DEFAULT relative">
+<div class="absolute -top-3 left-8 bg-surface-container-highest px-2 py-1 border border-outline-variant rounded-DEFAULT">
+<span class="font-label-caps text-label-caps text-on-background">Recommended</span>
+</div>
+<div class="mb-8 mt-2">
+<h2 class="font-headline-md text-headline-md text-on-background">Pro</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 min-h-[42px]">Everyday readiness practice.</p>
+</div>
+<div class="mb-8">
+<span class="font-data-lg text-data-lg text-on-background block mb-1">$49/mo</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant">Billed annually</span>
+</div>
+<a class="w-full bg-secondary text-on-secondary py-3 font-label-caps text-label-caps text-center rounded-DEFAULT hover:opacity-90 transition-opacity mb-10 inline-block shadow-none" href="#">
+                    Upgrade to Pro
+                </a>
+<div class="mt-auto">
+<ul class="flex flex-col gap-4">
+<li class="flex items-start gap-3">
+<div class="w-4 h-4 rounded-DEFAULT bg-primary flex-shrink-0 flex items-center justify-center mt-0.5">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 12px;">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Gated depth exploration</span>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-4 h-4 rounded-DEFAULT bg-primary flex-shrink-0 flex items-center justify-center mt-0.5">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 12px;">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Full artifact history</span>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-4 h-4 rounded-DEFAULT bg-primary flex-shrink-0 flex items-center justify-center mt-0.5">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 12px;">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Advanced instrument panels</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Pro+ Tier -->
+<div class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col h-full rounded-DEFAULT">
+<div class="mb-8">
+<h2 class="font-headline-md text-headline-md text-on-background">Pro+</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 min-h-[42px]">Scale your AI impact.</p>
+</div>
+<div class="mb-8">
+<span class="font-data-lg text-data-lg text-on-background block mb-1">$199/mo</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant">Billed annually</span>
+</div>
+<a class="w-full bg-primary text-on-primary py-3 font-label-caps text-label-caps text-center rounded-DEFAULT hover:opacity-90 transition-opacity mb-10 inline-block" href="#">
+                    Contact Sales
+                </a>
+<div class="mt-auto">
+<ul class="flex flex-col gap-4">
+<li class="flex items-start gap-3">
+<div class="w-4 h-4 rounded-DEFAULT bg-primary flex-shrink-0 flex items-center justify-center mt-0.5">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 12px;">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Unlimited projects</span>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-4 h-4 rounded-DEFAULT bg-primary flex-shrink-0 flex items-center justify-center mt-0.5">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 12px;">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Faster roadmap regeneration</span>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-4 h-4 rounded-DEFAULT bg-primary flex-shrink-0 flex items-center justify-center mt-0.5">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 12px;">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">Priority model access</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="mt-32 max-w-3xl border-t border-outline-variant pt-16">
+<h3 class="font-headline-lg text-headline-lg text-on-background mb-10">Honest FAQ</h3>
+<div class="flex flex-col gap-8">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-background mb-2">What defines a "Loop"?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">A Loop is a single end-to-end execution of your configured AI instruments, resulting in a finalized structural artifact. Read more in our <a class="text-primary hover:underline" href="#">documentation</a>.</p>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-background mb-2">Can I switch plans mid-cycle?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Yes, structural precision requires flexibility. You can adjust your tier at any time via the billing panel. Prorated credits will automatically apply.</p>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-background mb-2">How is artifact history handled on the Free tier?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Free tier retains only the artifacts from your most recent 5 Loops. Upgrading unlocks continuous historical logging and regression analysis.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-surface-container-high border-t border-outline-variant dark:border-outline w-full py-12 px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4 mt-auto">
+<div class="font-label-caps text-label-caps font-bold text-on-surface-variant">
+            © 2024 AI Foundry. Precision AI Operating Systems.
+        </div>
+<div class="flex flex-wrap gap-6 items-center">
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-surface-bright transition-colors duration-200 opacity-80 hover:opacity-100 font-data-sm text-data-sm" href="#">Terms</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-surface-bright transition-colors duration-200 opacity-80 hover:opacity-100 font-data-sm text-data-sm" href="#">Privacy</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-surface-bright transition-colors duration-200 opacity-80 hover:opacity-100 font-data-sm text-data-sm" href="#">Security</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-on-surface dark:hover:text-surface-bright transition-colors duration-200 opacity-80 hover:opacity-100 font-data-sm text-data-sm" href="#">Status</a>
+</div>
+</footer>
+</body></html>

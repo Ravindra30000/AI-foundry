@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Onboarding Step 1</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#024bee",
+                        "on-primary-container": "#f3f2ff",
+                        "outline-variant": "#c3c5d9",
+                        "surface-container": "#ededf3",
+                        "surface-container-highest": "#e2e2e8",
+                        "surface-bright": "#f9f9ff",
+                        "on-secondary-fixed": "#3a0a00",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1a1c20",
+                        "tertiary-container": "#007e6c",
+                        "inverse-primary": "#b7c4ff",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "on-primary-fixed": "#001452",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "on-tertiary-fixed": "#00201b",
+                        "inverse-on-surface": "#f0f0f6",
+                        "secondary": "#ae3204",
+                        "on-secondary-container": "#5f1600",
+                        "secondary-fixed": "#ffdbd1",
+                        "primary-fixed": "#dde1ff",
+                        "primary-container": "#2b5fff",
+                        "surface-variant": "#e2e2e8",
+                        "surface-container-high": "#e8e8ed",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-error-container": "#93000a",
+                        "background": "#f9f9ff",
+                        "outline": "#747687",
+                        "tertiary": "#006355",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#cafff1",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2f3035",
+                        "surface-dim": "#d9d9df",
+                        "surface": "#f9f9ff",
+                        "surface-container-low": "#f3f3f9",
+                        "on-surface-variant": "#434656",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "secondary-container": "#fd6a3d",
+                        "on-secondary-fixed-variant": "#862300",
+                        "error": "#ba1a1a",
+                        "primary": "#0045dd",
+                        "on-background": "#1a1c20",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#65fade"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "gutter": "16px",
+                        "margin-desktop": "32px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "unit": "4px"
+                    },
+                    fontFamily: {
+                        "data-lg": ["JetBrains Mono", "monospace"],
+                        "headline-lg-mobile": ["Geist Sans", "sans-serif"],
+                        "body-md": ["Geist Sans", "sans-serif"],
+                        "headline-md": ["Geist Sans", "sans-serif"],
+                        "label-caps": ["JetBrains Mono", "monospace"],
+                        "data-sm": ["JetBrains Mono", "monospace"],
+                        "body-lg": ["Geist Sans", "sans-serif"],
+                        "headline-lg": ["Geist Sans", "sans-serif"],
+                        "display": ["Geist Sans", "sans-serif"]
+                    },
+                    fontSize: {
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F5F7FA;
+        }
+        
+        .role-card {
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .role-card input[type="radio"]:checked + div {
+            border-color: #024bee;
+            background-color: rgba(2, 75, 238, 0.05);
+        }
+        
+        .role-card input[type="radio"]:checked + div .icon-container {
+            color: #024bee;
+        }
+        
+        .role-card input[type="radio"]:focus-visible + div {
+            outline: 2px solid #024bee;
+            outline-offset: 2px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col antialiased text-on-surface">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-background border-b border-outline-variant flex items-center px-margin-mobile h-16 z-10 shadow-sm">
+<div class="flex items-center w-full">
+<button aria-label="Go back" class="p-2 -ml-2 text-primary hover:bg-surface-variant transition-colors active:scale-95 duration-100 rounded-full">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex-1 flex justify-center items-center">
+<span class="font-data-sm text-data-sm text-on-surface-variant bg-surface-container-high px-3 py-1 rounded-full">
+                    1 / 5
+                </span>
+</div>
+<div class="w-10"></div> <!-- Spacer for balance -->
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col px-margin-mobile py-8 max-w-[600px] mx-auto w-full">
+<!-- Header Section -->
+<div class="mb-10 text-center">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-3">Which best describes your work?</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">We'll tailor your AI Foundry experience based on your role.</p>
+</div>
+<!-- Role Selection -->
+<div class="flex flex-col gap-4 flex-1">
+<!-- Card 1: Product Manager -->
+<label class="role-card relative cursor-pointer group block w-full">
+<input checked="" class="sr-only peer" name="user_role" type="radio" value="product_manager"/>
+<div class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex items-start gap-4 hover:border-primary-fixed-dim transition-colors group-hover:shadow-sm">
+<div class="icon-container text-on-surface-variant mt-1 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-background">Product Manager</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Focus on strategy, roadmaps, and user needs.</p>
+</div>
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant flex items-center justify-center peer-checked:border-primary peer-checked:bg-primary transition-all self-center">
+<span class="material-symbols-outlined text-[14px] text-on-primary opacity-0 peer-checked:opacity-100 transition-opacity" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+</div>
+</label>
+<!-- Card 2: Developer -->
+<label class="role-card relative cursor-pointer group block w-full">
+<input class="sr-only peer" name="user_role" type="radio" value="developer"/>
+<div class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex items-start gap-4 hover:border-primary-fixed-dim transition-colors group-hover:shadow-sm">
+<div class="icon-container text-on-surface-variant mt-1 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">code</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-background">Developer</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Focus on building, APIs, and implementation.</p>
+</div>
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant flex items-center justify-center peer-checked:border-primary peer-checked:bg-primary transition-all self-center">
+<span class="material-symbols-outlined text-[14px] text-on-primary opacity-0 peer-checked:opacity-100 transition-opacity" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+</div>
+</label>
+<!-- Card 3: Marketer -->
+<label class="role-card relative cursor-pointer group block w-full">
+<input class="sr-only peer" name="user_role" type="radio" value="marketer"/>
+<div class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex items-start gap-4 hover:border-primary-fixed-dim transition-colors group-hover:shadow-sm">
+<div class="icon-container text-on-surface-variant mt-1 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">campaign</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-background">Marketer</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Focus on growth, content, and analytics.</p>
+</div>
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant flex items-center justify-center peer-checked:border-primary peer-checked:bg-primary transition-all self-center">
+<span class="material-symbols-outlined text-[14px] text-on-primary opacity-0 peer-checked:opacity-100 transition-opacity" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+</div>
+</label>
+</div>
+<!-- Spacer to ensure content doesn't hide behind fixed button -->
+<div class="h-24 shrink-0"></div>
+</main>
+<!-- Bottom Fixed Action -->
+<div class="fixed bottom-0 left-0 w-full bg-background border-t border-outline-variant p-margin-mobile shadow-lg pb-6">
+<div class="max-w-[600px] mx-auto">
+<button class="w-full bg-[#E1562A] text-white font-data-lg text-data-lg py-4 rounded-lg flex items-center justify-center gap-2 hover:bg-[#c94a22] transition-colors active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-tint focus-visible:ring-offset-2">
+                Continue
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<script>
+        // Simple logic to handle custom radio button state updates if needed
+        // The CSS handles the visual state purely based on radio button :checked state.
+        const radioButtons = document.querySelectorAll('input[name="user_role"]');
+        
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                // Remove checkmark visibility from all
+                document.querySelectorAll('.role-card .material-symbols-outlined.text-\\[14px\\]').forEach(icon => {
+                    icon.classList.remove('opacity-100');
+                    icon.classList.add('opacity-0');
+                });
+                
+                // Add to checked
+                if(e.target.checked) {
+                    const checkIcon = e.target.parentElement.querySelector('.material-symbols-outlined.text-\\[14px\\]');
+                    if(checkIcon) {
+                        checkIcon.classList.remove('opacity-0');
+                        checkIcon.classList.add('opacity-100');
+                    }
+                }
+            });
+        });
+    </script>
+</body></html>

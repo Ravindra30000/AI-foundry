@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Reset Password</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @font-face {
+            font-family: 'Geist Sans';
+            src: url('https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@latest/latin-400-normal.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Geist Sans';
+            src: url('https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@latest/latin-500-normal.woff2') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Geist Sans';
+            src: url('https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@latest/latin-600-normal.woff2') format('woff2');
+            font-weight: 600;
+            font-style: normal;
+        }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#ffffff",
+                      "outline": "#747687",
+                      "on-error": "#ffffff",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "on-surface-variant": "#434656",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed": "#65fade",
+                      "on-tertiary-fixed": "#00201b",
+                      "on-primary-container": "#f3f2ff",
+                      "surface-variant": "#e2e2e8",
+                      "surface-container": "#ededf3",
+                      "outline-variant": "#c3c5d9",
+                      "tertiary-container": "#007e6c",
+                      "on-secondary-fixed-variant": "#862300",
+                      "tertiary": "#006355",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#fd6a3d",
+                      "secondary": "#ae3204",
+                      "primary-container": "#2b5fff",
+                      "surface-container-low": "#f3f3f9",
+                      "tertiary-fixed-dim": "#41ddc2",
+                      "on-secondary-fixed": "#3a0a00",
+                      "on-primary-fixed": "#001452",
+                      "on-tertiary-fixed-variant": "#005045",
+                      "secondary-fixed": "#ffdbd1",
+                      "inverse-primary": "#b7c4ff",
+                      "surface-container-highest": "#e2e2e8",
+                      "secondary-fixed-dim": "#ffb59f",
+                      "background": "#f9f9ff",
+                      "inverse-on-surface": "#f0f0f6",
+                      "surface-bright": "#f9f9ff",
+                      "primary": "#0045dd",
+                      "on-error-container": "#93000a",
+                      "surface": "#f9f9ff",
+                      "inverse-surface": "#2f3035",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "surface-tint": "#024bee",
+                      "on-secondary-container": "#5f1600",
+                      "on-primary-fixed-variant": "#0038b7",
+                      "surface-dim": "#d9d9df",
+                      "primary-fixed": "#dde1ff",
+                      "on-tertiary-container": "#cafff1",
+                      "on-background": "#1a1c20",
+                      "surface-container-high": "#e8e8ed",
+                      "on-surface": "#1a1c20",
+                      "error": "#ba1a1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "margin-mobile": "16px",
+                      "unit": "4px",
+                      "margin-desktop": "32px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "data-lg": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-md": [
+                              "Geist Sans"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "display": [
+                              "Geist Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist Sans"
+                      ],
+                      "headline-lg": [
+                              "Geist Sans"
+                      ],
+                      "body-lg": [
+                              "Geist Sans"
+                      ],
+                      "data-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Geist Sans"
+                      ]
+              },
+              "fontSize": {
+                      "data-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "data-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface-container-low min-h-screen w-full flex flex-col items-center justify-center p-margin-mobile md:p-margin-desktop text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<main class="w-full max-w-[420px]">
+<!-- Precision Card Container -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 md:p-8 flex flex-col gap-8 relative overflow-hidden">
+<!-- Subtle Top Accent (Clinical aesthetic) -->
+<div class="absolute top-0 left-0 w-full h-[2px] bg-outline-variant"></div>
+<!-- Header -->
+<header class="flex flex-col gap-2 pt-2">
+<span class="font-label-caps text-label-caps text-outline uppercase">AI Foundry Systems</span>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Set a new password</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Authenticate identity to re-establish secure access.</p>
+</header>
+<!-- Form -->
+<form class="flex flex-col gap-6" onsubmit="event.preventDefault();">
+<!-- Input Group: New Password -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase" for="new-password">New Password</label>
+<div class="relative group">
+<input class="w-full h-10 px-3 bg-transparent border border-outline-variant rounded font-data-sm text-data-sm text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-200" id="new-password" placeholder="••••••••••••" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 flex items-center pr-3 text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+<!-- Clinical Strength Meter -->
+<div class="flex flex-col gap-1.5 mt-1">
+<div class="flex gap-1 w-full h-[3px]">
+<div class="h-full flex-1 bg-tertiary-fixed-dim rounded-full"></div>
+<div class="h-full flex-1 bg-tertiary-fixed-dim rounded-full"></div>
+<div class="h-full flex-1 bg-surface-variant rounded-full"></div>
+<div class="h-full flex-1 bg-surface-variant rounded-full"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-data-sm text-data-sm text-outline">Strength</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant">Moderate</span>
+</div>
+</div>
+</div>
+<!-- Input Group: Confirm Password -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase" for="confirm-password">Confirm New Password</label>
+<div class="relative group">
+<input class="w-full h-10 px-3 bg-transparent border border-outline-variant rounded font-data-sm text-data-sm text-on-surface placeholder:text-outline-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-200" id="confirm-password" placeholder="••••••••••••" required="" type="password"/>
+</div>
+</div>
+<!-- Primary CTA (The Spark) -->
+<button class="mt-2 w-full h-11 bg-secondary text-on-secondary font-data-lg text-data-lg rounded flex items-center justify-center gap-2 hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-200 active:scale-[0.98]" type="submit">
+<span>Update password</span>
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+</button>
+</form>
+<!-- Success Note / Footer -->
+<footer class="pt-4 border-t border-surface-variant text-center">
+<p class="font-body-md text-body-md text-outline">
+                    You're all set — 
+                    <a class="text-primary hover:underline hover:text-primary-fixed-dim transition-colors font-medium" href="#">sign in</a>
+</p>
+</footer>
+</div>
+</main>
+</body></html>

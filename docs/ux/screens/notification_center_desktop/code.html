@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notification Center - AI Foundry</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#fd6a3d",
+                        "surface-container": "#ededf3",
+                        "outline": "#747687",
+                        "background": "#f9f9ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f3f3f9",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "on-surface-variant": "#434656",
+                        "surface-container-highest": "#e2e2e8",
+                        "surface-container-high": "#e8e8ed",
+                        "inverse-primary": "#b7c4ff",
+                        "on-tertiary-container": "#cafff1",
+                        "surface": "#f9f9ff",
+                        "on-background": "#1a1c20",
+                        "secondary-fixed": "#ffdbd1",
+                        "primary": "#0045dd",
+                        "on-secondary-container": "#5f1600",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#2b5fff",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "secondary": "#ae3204",
+                        "on-primary-container": "#f3f2ff",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#007e6c",
+                        "surface-bright": "#f9f9ff",
+                        "tertiary": "#006355",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-secondary-fixed-variant": "#862300",
+                        "surface-dim": "#d9d9df",
+                        "inverse-on-surface": "#f0f0f6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#3a0a00",
+                        "surface-variant": "#e2e2e8",
+                        "primary-fixed": "#dde1ff",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2f3035",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c3c5d9",
+                        "tertiary-fixed": "#65fade",
+                        "on-tertiary-fixed": "#00201b",
+                        "on-primary-fixed": "#001452",
+                        "on-surface": "#1a1c20",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "surface-tint": "#024bee",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "32px",
+                        "container-max": "1280px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "data-sm": ["JetBrains Mono"],
+                        "headline-md": ["Geist Sans"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-lg": ["Geist Sans"],
+                        "display": ["Geist Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "body-lg": ["Geist Sans"],
+                        "body-md": ["Geist Sans"],
+                        "headline-lg-mobile": ["Geist Sans"]
+                    },
+                    "fontSize": {
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F5F7FA; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="text-on-background font-body-md min-h-screen flex flex-col">
+<!-- Top Navigation from Shared Components -->
+<nav class="bg-background dark:bg-on-background font-body-md text-body-md docked full-width top-0 border-b border-outline-variant dark:border-outline flat no shadows fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<div class="font-headline-md text-headline-md font-bold text-on-background dark:text-background">AI Foundry</div>
+<div class="hidden md:flex gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Workflows</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Artifacts</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">The Loop</a>
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Resources</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-4 py-2 rounded font-data-sm text-data-sm hover:opacity-90 transition-opacity">Get Started</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-16 px-margin-mobile md:px-margin-desktop w-full max-w-[800px] mx-auto flex flex-col gap-6">
+<!-- Header -->
+<header class="flex justify-between items-end border-b border-outline-variant pb-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg md:font-headline-lg md:text-headline-lg text-on-background">Notifications</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">4 unread items require your attention.</p>
+</div>
+<button class="font-data-sm text-data-sm text-primary hover:opacity-80 transition-opacity flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">done_all</span>
+                Mark all read
+            </button>
+</header>
+<!-- Notification List -->
+<div class="flex flex-col gap-2">
+<!-- Notification Item 1: Level-up (The Spark) -->
+<div class="bg-white border border-outline-variant p-4 flex gap-4 items-start relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary-container"></div>
+<div class="mt-1 relative">
+<span class="material-symbols-outlined text-secondary-container">military_tech</span>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full"></div>
+</div>
+<div class="flex-grow flex flex-col md:flex-row md:items-center justify-between gap-2">
+<div>
+<p class="font-body-md text-body-md text-on-background font-medium">Readiness Level 4 reached</p>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-1">10m ago</p>
+</div>
+<a class="font-data-sm text-data-sm text-primary hover:underline flex items-center gap-1 shrink-0" href="#">
+                        Share <span class="material-symbols-outlined text-[16px]">ios_share</span>
+</a>
+</div>
+</div>
+<!-- Notification Item 2: Streak reminder -->
+<div class="bg-white border border-outline-variant p-4 flex gap-4 items-start relative group hover:border-primary transition-colors cursor-pointer">
+<div class="mt-1 relative">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">build</span>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full"></div>
+</div>
+<div class="flex-grow flex flex-col md:flex-row md:items-center justify-between gap-2">
+<div>
+<p class="font-body-md text-body-md text-on-background">Maintenance required: 12h until streak expiry</p>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-1">2h ago</p>
+</div>
+<a class="font-data-sm text-data-sm text-primary hover:underline flex items-center gap-1 shrink-0" href="#">
+                        Calibrate <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Notification Item 3: Review ready -->
+<div class="bg-white border border-outline-variant p-4 flex gap-4 items-start relative group hover:border-primary transition-colors cursor-pointer">
+<div class="mt-1 relative">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">fact_check</span>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full"></div>
+</div>
+<div class="flex-grow flex flex-col md:flex-row md:items-center justify-between gap-2">
+<div>
+<p class="font-body-md text-body-md text-on-background">Peer review received on 'Data Pipeline Mapping'</p>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-1">5h ago</p>
+</div>
+<a class="font-data-sm text-data-sm text-primary hover:underline flex items-center gap-1 shrink-0" href="#">
+                        View Feedback <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Notification Item 4: Pod feedback -->
+<div class="bg-white border border-outline-variant p-4 flex gap-4 items-start relative group hover:border-primary transition-colors cursor-pointer">
+<div class="mt-1 relative">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">forum</span>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full"></div>
+</div>
+<div class="flex-grow flex flex-col md:flex-row md:items-center justify-between gap-2">
+<div>
+<p class="font-body-md text-body-md text-on-background">New suggestion in 'Agentic Architectures' pod</p>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-1">1d ago</p>
+</div>
+<a class="font-data-sm text-data-sm text-primary hover:underline flex items-center gap-1 shrink-0" href="#">
+                        Read <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Notification Item 5: Read State -->
+<div class="bg-white border border-outline-variant opacity-70 p-4 flex gap-4 items-start relative">
+<div class="mt-1">
+<span class="material-symbols-outlined text-outline">done</span>
+</div>
+<div class="flex-grow flex flex-col md:flex-row md:items-center justify-between gap-2">
+<div>
+<p class="font-body-md text-body-md text-on-surface-variant">System update completed successfully</p>
+<p class="font-data-sm text-data-sm text-outline mt-1">2d ago</p>
+</div>
+<a class="font-data-sm text-data-sm text-outline hover:text-on-surface-variant transition-colors flex items-center gap-1 shrink-0" href="#">
+                        Details <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="flex justify-center mt-8">
+<a class="font-data-sm text-data-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+                Notification Preferences
+            </a>
+</div>
+</main>
+<!-- Footer from Shared Components -->
+<footer class="bg-background dark:bg-on-background font-data-sm text-data-sm full-width border-t border-outline-variant dark:border-outline flat no shadows w-full py-12 px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4 mt-auto">
+<div class="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant">
+            © 2024 AI Foundry. Built for precision.
+        </div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline" href="#">Documentation</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline" href="#">Security</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline" href="#">Status</a>
+</div>
+</footer>
+</body></html>

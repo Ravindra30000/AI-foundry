@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Verify Email</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration (Design System Tokens) -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#747687",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "on-surface-variant": "#434656",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#65fade",
+                    "on-tertiary-fixed": "#00201b",
+                    "on-primary-container": "#f3f2ff",
+                    "surface-variant": "#e2e2e8",
+                    "surface-container": "#ededf3",
+                    "outline-variant": "#c3c5d9",
+                    "tertiary-container": "#007e6c",
+                    "on-secondary-fixed-variant": "#862300",
+                    "tertiary": "#006355",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#fd6a3d",
+                    "secondary": "#ae3204",
+                    "primary-container": "#2b5fff",
+                    "surface-container-low": "#f3f3f9",
+                    "tertiary-fixed-dim": "#41ddc2",
+                    "on-secondary-fixed": "#3a0a00",
+                    "on-primary-fixed": "#001452",
+                    "on-tertiary-fixed-variant": "#005045",
+                    "secondary-fixed": "#ffdbd1",
+                    "inverse-primary": "#b7c4ff",
+                    "surface-container-highest": "#e2e2e8",
+                    "secondary-fixed-dim": "#ffb59f",
+                    "background": "#f9f9ff",
+                    "inverse-on-surface": "#f0f0f6",
+                    "surface-bright": "#f9f9ff",
+                    "primary": "#0045dd",
+                    "on-error-container": "#93000a",
+                    "surface": "#f9f9ff",
+                    "inverse-surface": "#2f3035",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#024bee",
+                    "on-secondary-container": "#ffffff", /* Adjusted to white for contrast on Ember */
+                    "on-primary-fixed-variant": "#0038b7",
+                    "surface-dim": "#d9d9df",
+                    "primary-fixed": "#dde1ff",
+                    "on-tertiary-container": "#cafff1",
+                    "on-background": "#1a1c20",
+                    "surface-container-high": "#e8e8ed",
+                    "on-surface": "#1a1c20",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "unit": "4px",
+                    "margin-desktop": "32px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "data-lg": [
+                            "JetBrains Mono", "monospace"
+                    ],
+                    "headline-md": [
+                            "Geist", "sans-serif"
+                    ],
+                    "label-caps": [
+                            "JetBrains Mono", "monospace"
+                    ],
+                    "display": [
+                            "Geist", "sans-serif"
+                    ],
+                    "headline-lg-mobile": [
+                            "Geist", "sans-serif"
+                    ],
+                    "headline-lg": [
+                            "Geist", "sans-serif"
+                    ],
+                    "body-lg": [
+                            "Geist", "sans-serif"
+                    ],
+                    "data-sm": [
+                            "JetBrains Mono", "monospace"
+                    ],
+                    "body-md": [
+                            "Geist", "sans-serif"
+                    ]
+            },
+            "fontSize": {
+                    "data-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-caps": [
+                            "11px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "0.08em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "display": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.04em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "data-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Minimalist-Precision Resets */
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* State transition logic */
+        .state-transition {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        
+        .fade-out {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.98);
+        }
+        
+        .fade-in {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+            transform: scale(1) !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex items-center justify-center p-gutter">
+<!-- Suppression of Navigation: This is a linear transactional flow. TopAppBar and Footer are intentionally excluded. -->
+<main class="w-full max-w-[440px] relative">
+<!-- Instrument Card (Level 1 Elevation - Flat with hairline border) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded relative overflow-hidden min-h-[380px]">
+<!-- Shared Header/Brand Anchor inside the card -->
+<div class="p-margin-desktop pb-0">
+<div class="font-headline-md text-headline-md text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">widgets</span>
+                    AI Foundry
+                </div>
+</div>
+<!-- View 1: Pending Verification -->
+<div class="p-margin-desktop flex flex-col h-full state-transition opacity-100 absolute inset-0 top-[60px]" id="view-pending">
+<div class="mt-8">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-4">Check your email</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        We sent a secure verification link to:
+                    </p>
+<!-- High-density data readout style for the email -->
+<div class="mt-4 bg-surface-container-low border border-outline-variant p-4 rounded flex items-center gap-3">
+<span class="material-symbols-outlined text-outline" style="font-variation-settings: 'FILL' 0;">mail</span>
+<span class="font-data-lg text-data-lg text-on-surface">analyst@aifoundry.com</span>
+</div>
+</div>
+<div class="mt-auto pt-8 border-t border-surface-variant">
+<button class="flex items-center gap-2 font-data-sm text-data-sm text-primary hover:text-primary-container transition-colors group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface-container-lowest rounded px-2 py-1 -ml-2" id="trigger-success">
+<span class="material-symbols-outlined text-[16px] group-hover:-rotate-90 transition-transform duration-300" style="font-variation-settings: 'FILL' 0;">refresh</span>
+                        Resend link
+                    </button>
+<p class="font-body-md text-body-md text-outline mt-2">
+                        Didn't receive it? Check your spam folder or contact <a class="text-primary hover:underline" href="#">support</a>.
+                    </p>
+</div>
+</div>
+<!-- View 2: Verification Success (Hidden initially) -->
+<div class="p-margin-desktop flex flex-col h-full state-transition opacity-0 pointer-events-none transform scale-105 absolute inset-0 top-[60px] bg-surface-container-lowest z-10" id="view-success">
+<div class="mt-8 flex flex-col items-start">
+<!-- Calibration Mint Icon representing success -->
+<div class="w-12 h-12 rounded-full border border-tertiary flex items-center justify-center mb-6 bg-tertiary/10">
+<span class="material-symbols-outlined text-tertiary text-[24px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-4">Email verified</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Your identity has been confirmed. You now have access to the AI Foundry workbench.
+                    </p>
+</div>
+<div class="mt-auto pt-8">
+<!-- The Spark: The ONLY use of Ember on this screen -->
+<button class="w-full bg-secondary-container text-on-secondary-container font-data-lg text-data-lg py-3 px-4 rounded hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:ring-offset-surface-container-lowest flex items-center justify-center gap-2">
+                        Continue to Workbench
+                        <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interaction script to demonstrate the state change
+        // In a real app, this would be triggered by a backend callback or polling
+        const btnResend = document.getElementById('trigger-success');
+        const viewPending = document.getElementById('view-pending');
+        const viewSuccess = document.getElementById('view-success');
+
+        btnResend.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Simulate network request/verification
+            btnResend.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin" style="font-variation-settings: \'FILL\' 0;">sync</span> Verifying...';
+            
+            setTimeout(() => {
+                // Transition states
+                viewPending.classList.add('fade-out');
+                viewSuccess.classList.add('fade-in');
+            }, 800);
+        });
+    </script>
+</body></html>

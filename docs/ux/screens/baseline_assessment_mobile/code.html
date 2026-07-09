@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Baseline Assessment</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Geist Sans & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#024bee",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#ededf3",
+                    "surface-container-highest": "#e2e2e8",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary-fixed": "#3a0a00",
+                    "on-primary-container": "#f3f2ff",
+                    "outline-variant": "#c3c5d9",
+                    "on-primary-fixed-variant": "#0038b7",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#1a1c20",
+                    "tertiary-container": "#007e6c",
+                    "inverse-primary": "#b7c4ff",
+                    "primary-fixed": "#dde1ff",
+                    "primary-container": "#2b5fff",
+                    "on-primary-fixed": "#001452",
+                    "secondary-fixed-dim": "#ffb59f",
+                    "on-tertiary-fixed": "#00201b",
+                    "inverse-on-surface": "#f0f0f6",
+                    "secondary": "#ae3204",
+                    "on-secondary-container": "#5f1600",
+                    "secondary-fixed": "#ffdbd1",
+                    "on-error-container": "#93000a",
+                    "background": "#f9f9ff",
+                    "outline": "#747687",
+                    "tertiary": "#006355",
+                    "surface-variant": "#e2e2e8",
+                    "surface-container-high": "#e8e8ed",
+                    "on-tertiary-fixed-variant": "#005045",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "surface-dim": "#d9d9df",
+                    "surface": "#f9f9ff",
+                    "surface-container-low": "#f3f3f9",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#cafff1",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#2f3035",
+                    "tertiary-fixed-dim": "#41ddc2",
+                    "secondary-container": "#fd6a3d",
+                    "on-surface-variant": "#434656",
+                    "on-background": "#1a1c20",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#65fade",
+                    "on-secondary-fixed-variant": "#862300",
+                    "error": "#ba1a1a",
+                    "primary": "#0045dd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "gutter": "16px",
+                    "margin-desktop": "32px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "label-caps": ["JetBrains Mono"],
+                    "data-sm": ["JetBrains Mono"],
+                    "body-lg": ["Geist Sans"],
+                    "headline-lg": ["Geist Sans"],
+                    "display": ["Geist Sans"],
+                    "data-lg": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Geist Sans"],
+                    "body-md": ["Geist Sans"],
+                    "headline-md": ["Geist Sans"]
+            },
+            "fontSize": {
+                    "label-caps": ["11px", {"lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                    "data-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "data-lg": ["16px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Base typography fallbacks and font family mapping for utility classes if needed */
+        body { font-family: 'Geist Sans', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen bg-background text-on-background flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed md:max-w-md md:mx-auto md:border-x md:border-outline-variant md:shadow-sm">
+<!-- Progress Instrumentation Header -->
+<header class="w-full pt-8 pb-6 px-margin-mobile flex flex-col gap-3 shrink-0">
+<div class="flex justify-between items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Calibrating...</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant">02 / 15</span>
+</div>
+<!-- Signal Blue Progress Bar -->
+<div class="h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[15%] transition-all duration-700 ease-out"></div>
+</div>
+</header>
+<!-- Main Diagnostic Canvas -->
+<main class="flex-1 px-margin-mobile pb-8 flex flex-col overflow-y-auto">
+<!-- Scenario Question -->
+<div class="mb-10">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-4">
+                When an anomaly is detected in the primary data stream, what is your initial reflex?
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                Select the action that aligns most closely with your operational protocol.
+            </p>
+</div>
+<!-- Selectable Rows (High-Density Instrument Style) -->
+<div class="flex flex-col gap-unit">
+<!-- Option 1: Unselected State -->
+<button class="w-full text-left p-4 border border-outline-variant bg-surface-container-lowest rounded-lg hover:border-outline hover:bg-surface-bright transition-all group flex items-start gap-4 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+<div class="mt-1 w-5 h-5 rounded-DEFAULT border border-outline flex-shrink-0 group-hover:border-primary transition-colors flex items-center justify-center"></div>
+<div class="flex flex-col gap-1">
+<span class="font-data-lg text-data-lg text-on-surface">Immediate Isolation</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Quarantine the affected sub-system before conducting detailed telemetry analysis.</span>
+</div>
+</button>
+<!-- Option 2: Selected State (Signal Blue Active) -->
+<button class="w-full text-left p-4 border border-primary bg-primary-fixed text-on-primary-fixed rounded-lg transition-all flex items-start gap-4 relative focus:outline-none shadow-[inset_0_0_0_1px_#0045dd]">
+<!-- Tonal layering background overlay for depth without shadows -->
+<div class="absolute inset-0 bg-primary opacity-5 rounded-lg pointer-events-none"></div>
+<div class="mt-1 w-5 h-5 rounded-DEFAULT border border-primary bg-primary flex-shrink-0 flex items-center justify-center relative z-10">
+<span class="material-symbols-outlined text-[14px] text-on-primary" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex flex-col gap-1 relative z-10">
+<span class="font-data-lg text-data-lg text-on-primary-fixed">Diagnostic Logging</span>
+<span class="font-body-md text-body-md text-on-primary-fixed-variant">Increase log verbosity and observe patterns before intervening in the stream.</span>
+</div>
+</button>
+<!-- Option 3: Unselected State -->
+<button class="w-full text-left p-4 border border-outline-variant bg-surface-container-lowest rounded-lg hover:border-outline hover:bg-surface-bright transition-all group flex items-start gap-4 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+<div class="mt-1 w-5 h-5 rounded-DEFAULT border border-outline flex-shrink-0 group-hover:border-primary transition-colors flex items-center justify-center"></div>
+<div class="flex flex-col gap-1">
+<span class="font-data-lg text-data-lg text-on-surface">Escalation Protocol</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Notify the senior reliability engineer and await authorization to proceed.</span>
+</div>
+</button>
+<!-- Option 4: Unselected State -->
+<button class="w-full text-left p-4 border border-outline-variant bg-surface-container-lowest rounded-lg hover:border-outline hover:bg-surface-bright transition-all group flex items-start gap-4 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+<div class="mt-1 w-5 h-5 rounded-DEFAULT border border-outline flex-shrink-0 group-hover:border-primary transition-colors flex items-center justify-center"></div>
+<div class="flex flex-col gap-1">
+<span class="font-data-lg text-data-lg text-on-surface">Automated Rollback</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Trigger the fail-safe to revert the system state to the last known stable snapshot.</span>
+</div>
+</button>
+</div>
+</main>
+<!-- Bottom Action Area (The Spark) -->
+<footer class="w-full p-margin-mobile pb-8 bg-background border-t border-surface-variant shrink-0 relative">
+<!-- Subtle gradient to fade out content under footer if scrolling -->
+<div class="absolute top-0 left-0 w-full h-8 -mt-8 bg-gradient-to-t from-background to-transparent pointer-events-none"></div>
+<button class="w-full h-14 bg-secondary-container text-on-secondary-container font-headline-md text-headline-md rounded-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-transform shadow-sm hover:brightness-105">
+            Next
+            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<div class="mt-6 flex justify-center">
+<button class="font-data-sm text-data-sm text-on-surface-variant hover:text-primary transition-colors hover:underline underline-offset-4 bg-transparent border-none p-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">pause_circle</span>
+                Pause — your progress is saved
+            </button>
+</div>
+</footer>
+</body></html>

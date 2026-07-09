@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry Public Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdbd1",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "outline-variant": "#c3c5d9",
+                        "secondary": "#ae3204",
+                        "on-tertiary-fixed": "#00201b",
+                        "surface-variant": "#e2e2e8",
+                        "surface-container-high": "#e8e8ed",
+                        "surface-bright": "#f9f9ff",
+                        "inverse-surface": "#2f3035",
+                        "tertiary-container": "#007e6c",
+                        "surface-container-highest": "#e2e2e8",
+                        "primary": "#0045dd",
+                        "on-background": "#1a1c20",
+                        "secondary-container": "#fd6a3d",
+                        "on-secondary-container": "#5f1600",
+                        "on-primary-fixed": "#001452",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#ededf3",
+                        "background": "#F2EFE8", /* Override to Paper as requested */
+                        "on-error": "#ffffff",
+                        "tertiary": "#006355",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#b7c4ff",
+                        "primary-container": "#2b5fff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#65fade",
+                        "surface": "#ffffff", /* Changed to white for cards */
+                        "surface-tint": "#024bee",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#dde1ff",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "on-surface": "#1a1c20",
+                        "on-tertiary-container": "#cafff1",
+                        "on-primary-container": "#f3f2ff",
+                        "surface-container-low": "#f3f3f9",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#862300",
+                        "on-secondary-fixed": "#3a0a00",
+                        "surface-dim": "#d9d9df",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "on-surface-variant": "#434656",
+                        "outline": "#747687",
+                        "inverse-on-surface": "#f0f0f6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "margin-desktop": "32px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "data-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist Sans"],
+                        "display": ["Geist Sans"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-md": ["Geist Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "body-lg": ["Geist Sans"],
+                        "headline-lg": ["Geist Sans"],
+                        "body-md": ["Geist Sans"]
+                    },
+                    "fontSize": {
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F2EFE8; } /* Enforce Paper background */
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#F2EFE8] text-on-background min-h-screen flex flex-col font-body-md antialiased md:hidden">
+<!-- TopAppBar from JSON -->
+<header class="bg-background dark:bg-background docked full-width top-0 border-b border-outline-variant dark:border-outline flat no shadows flex justify-between items-center w-full px-margin-mobile py-4 max-w-container-max mx-auto z-50 sticky">
+<div class="font-headline-md text-headline-md font-bold text-on-background dark:text-on-background">Professional Foundry</div>
+<nav class="hidden">
+<!-- Navigation links hidden on mobile per prompt/JSON shell layout, relying on BottomNavBar or keeping it minimal if not top-level -->
+</nav>
+<button class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded font-data-sm text-data-sm flex items-center gap-2">
+            Build Yours
+        </button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col px-margin-mobile py-8 gap-8">
+<!-- Header Profile Section -->
+<section class="flex flex-col items-center text-center gap-4 pt-4 pb-8 border-b border-outline-variant">
+<div class="w-24 h-24 rounded-full border border-outline overflow-hidden mb-2">
+<img alt="Professional User Portrait" class="w-full h-full object-cover" data-alt="A clinical, high-contrast black and white portrait of a professional looking directly at the camera, set against a stark white background. The lighting is sharp and flat, creating a clean, architectural feel. The overall aesthetic aligns with a premium, minimalist design system, emphasizing clarity and precision over soft aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4xayxlq_pQOX9QG4-aS3sfo3the0HSCry7tPaN2Uwn8lmEVIHJ0j-6PFB_8OzPjoPIA8oPc-nguaqtag-Olkl_cL-J2lRX99fPuCv0qAmtTgQwIj2ixd-2cgux56vlYBZh6FEg2vKkmpJa3lwgOGDi7wGgqTdZebeNjSCYW4N0ToC-gaY6cZjUnMU6NRfDduUVGJFaYwA6mZXWB9sliMM4J-fd0cPgytAgvpF2pVowRE9BO4gAHb4DA"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background">Dr. Elena Rostova</h1>
+<h2 class="font-body-lg text-body-lg text-on-surface-variant max-w-xs">Principal AI Architect, optimizing financial systems for latency and scale.</h2>
+<!-- READINESS BADGE (Ember squircle, L3 · 71~, JetBrains Mono) -->
+<div class="mt-4 bg-secondary-container text-on-secondary-container rounded-xl px-4 py-2 font-data-lg text-data-lg inline-flex items-center gap-2 shadow-sm border border-secondary">
+<span class="material-symbols-outlined" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                L3 · 71~
+            </div>
+</section>
+<!-- Artifact Cards -->
+<section class="flex flex-col gap-4">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-2">Featured Artifacts</h3>
+<!-- Artifact 1 -->
+<article class="bg-surface border border-outline-variant rounded p-4 flex flex-col gap-4">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-headline-md text-on-background">Latency Opt-Model</h4>
+<span class="bg-[#d9d9df] text-on-background font-data-sm text-data-sm px-2 py-1 rounded">Q3 2023</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Restructured high-frequency trading pipeline utilizing predictive pre-fetching models.</p>
+<div class="bg-surface-container-low rounded p-3 border border-outline-variant font-data-sm text-data-sm flex flex-col gap-2">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Before</span>
+<span class="text-on-background">42ms avg</span>
+</div>
+<div class="h-px bg-outline-variant w-full"></div>
+<div class="flex justify-between items-center text-primary">
+<span>After</span>
+<span class="font-bold">12ms avg</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2 pt-2 border-t border-outline-variant">
+<span class="font-data-sm text-data-sm text-secondary">+71% delta</span>
+<button class="text-primary font-data-sm text-data-sm flex items-center gap-1 hover:opacity-80 transition-opacity">
+                        View Details <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</article>
+<!-- Artifact 2 -->
+<article class="bg-surface border border-outline-variant rounded p-4 flex flex-col gap-4">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-headline-md text-on-background">Resource Allocator</h4>
+<span class="bg-[#d9d9df] text-on-background font-data-sm text-data-sm px-2 py-1 rounded">Q1 2024</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Dynamic cloud infrastructure scaling based on real-time LLM inference demand.</p>
+<div class="bg-surface-container-low rounded p-3 border border-outline-variant font-data-sm text-data-sm flex flex-col gap-2">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Before</span>
+<span class="text-on-background">$14k/mo</span>
+</div>
+<div class="h-px bg-outline-variant w-full"></div>
+<div class="flex justify-between items-center text-primary">
+<span>After</span>
+<span class="font-bold">$8.2k/mo</span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2 pt-2 border-t border-outline-variant">
+<span class="font-data-sm text-data-sm text-secondary">-41% delta</span>
+<button class="text-primary font-data-sm text-data-sm flex items-center gap-1 hover:opacity-80 transition-opacity">
+                        View Details <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</article>
+</section>
+</main>
+<!-- Footer from JSON -->
+<footer class="bg-surface-container-low dark:bg-surface-container-lowest full-width border-t border-outline-variant dark:border-outline flat no shadows w-full py-8 px-margin-mobile flex flex-col items-center gap-6 mt-auto text-center">
+<div class="font-label-caps text-label-caps font-bold text-on-surface-variant">Powered by AI Foundry</div>
+<nav class="flex flex-col gap-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed underline transition-all" href="#">Build your own readiness</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed underline transition-all" href="#">Terms</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed underline transition-all" href="#">Privacy</a>
+</nav>
+</footer>
+</body></html>

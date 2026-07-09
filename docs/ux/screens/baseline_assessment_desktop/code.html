@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Baseline Assessment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#024bee",
+                      "on-tertiary": "#ffffff",
+                      "surface-container": "#ededf3",
+                      "surface-container-highest": "#e2e2e8",
+                      "surface-bright": "#f9f9ff",
+                      "on-secondary-fixed": "#3a0a00",
+                      "on-primary-container": "#f3f2ff",
+                      "outline-variant": "#c3c5d9",
+                      "on-primary-fixed-variant": "#0038b7",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#1a1c20",
+                      "tertiary-container": "#007e6c",
+                      "inverse-primary": "#b7c4ff",
+                      "primary-fixed": "#dde1ff",
+                      "primary-container": "#2b5fff",
+                      "on-primary-fixed": "#001452",
+                      "secondary-fixed-dim": "#ffb59f",
+                      "on-tertiary-fixed": "#00201b",
+                      "inverse-on-surface": "#f0f0f6",
+                      "secondary": "#ae3204",
+                      "on-secondary-container": "#5f1600",
+                      "secondary-fixed": "#ffdbd1",
+                      "on-error-container": "#93000a",
+                      "background": "#f9f9ff",
+                      "outline": "#747687",
+                      "tertiary": "#006355",
+                      "surface-variant": "#e2e2e8",
+                      "surface-container-high": "#e8e8ed",
+                      "on-tertiary-fixed-variant": "#005045",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "surface-dim": "#d9d9df",
+                      "surface": "#f9f9ff",
+                      "surface-container-low": "#f3f3f9",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-container": "#cafff1",
+                      "on-secondary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "inverse-surface": "#2f3035",
+                      "tertiary-fixed-dim": "#41ddc2",
+                      "secondary-container": "#fd6a3d",
+                      "on-surface-variant": "#434656",
+                      "on-background": "#1a1c20",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#65fade",
+                      "on-secondary-fixed-variant": "#862300",
+                      "error": "#ba1a1a",
+                      "primary": "#0045dd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "margin-mobile": "16px",
+                      "gutter": "16px",
+                      "margin-desktop": "32px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "data-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "body-lg": [
+                              "Geist Sans"
+                      ],
+                      "headline-lg": [
+                              "Geist Sans"
+                      ],
+                      "display": [
+                              "Geist Sans"
+                      ],
+                      "data-lg": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist Sans"
+                      ],
+                      "body-md": [
+                              "Geist Sans"
+                      ],
+                      "headline-md": [
+                              "Geist Sans"
+                      ]
+              },
+              "fontSize": {
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "data-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            font-family: 'Geist Sans', sans-serif;
+        }
+        /* Custom radio button styles for clinical feel */
+        .option-radio:checked + label {
+            border-color: #0045dd; /* primary */
+            background-color: #f3f2ff; /* on-primary-container tint equivalent */
+        }
+        .option-radio:checked + label .radio-indicator {
+            border-color: #0045dd;
+            background-color: #0045dd;
+        }
+        .option-radio:checked + label .radio-indicator::after {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 4px;
+            background-color: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface min-h-screen flex flex-col">
+<!-- Top AppBar (from JSON context, modified for assessment flow) -->
+<header class="bg-background dark:bg-background border-b border-outline-variant dark:border-outline-variant docked full-width top-0 transition-all duration-200 w-full">
+<div class="flex justify-between items-center px-margin-desktop h-16 w-full max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface tracking-tight">
+                AI Foundry
+            </div>
+<div class="flex items-center space-x-4">
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-DEFAULT active:scale-95 flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help_outline</span>
+</button>
+</div>
+</div>
+<!-- Progress Bar (Injected into header area for assessment context) -->
+<div class="w-full h-1 bg-surface-container-highest">
+<div class="h-full bg-primary w-1/4 transition-all duration-500 ease-in-out"></div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow flex flex-col items-center justify-center p-margin-desktop">
+<!-- Assessment Container -->
+<div class="w-full max-w-3xl">
+<!-- Context / Progress Indicator -->
+<div class="flex justify-between items-center mb-6">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest">
+                    Calibrating your readiness...
+                </span>
+<span class="font-data-sm text-data-sm text-on-surface-variant">
+                    01 / 04
+                </span>
+</div>
+<!-- Question Card -->
+<div class="bg-surface-container-lowest border border-outline-variant p-8 md:p-12 mb-8">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-8 max-w-2xl">
+                    When integrating a new LLM into an existing data pipeline, which architectural pattern do you typically prioritize to ensure data provenance?
+                </h1>
+<!-- Options -->
+<form class="space-y-4" id="assessment-form">
+<!-- Option 1 -->
+<div class="relative">
+<input class="option-radio sr-only" id="opt1" name="q1" type="radio" value="a"/>
+<label class="flex items-start p-4 border border-outline-variant cursor-pointer hover:bg-surface-container transition-colors duration-150 group" for="opt1">
+<div class="radio-indicator w-4 h-4 rounded-full border border-outline mt-1 mr-4 flex-shrink-0 relative transition-colors duration-150 group-hover:border-primary"></div>
+<span class="font-body-md text-body-md text-on-surface">
+                                A centralized vector database acting as the single source of truth for all vectorized assets, regardless of origin.
+                            </span>
+</label>
+</div>
+<!-- Option 2 -->
+<div class="relative">
+<input class="option-radio sr-only" id="opt2" name="q1" type="radio" value="b"/>
+<label class="flex items-start p-4 border border-outline-variant cursor-pointer hover:bg-surface-container transition-colors duration-150 group" for="opt2">
+<div class="radio-indicator w-4 h-4 rounded-full border border-outline mt-1 mr-4 flex-shrink-0 relative transition-colors duration-150 group-hover:border-primary"></div>
+<span class="font-body-md text-body-md text-on-surface">
+                                A distributed embedding layer where each domain service maintains its own specialized indices, linked via metadata tags.
+                            </span>
+</label>
+</div>
+<!-- Option 3 -->
+<div class="relative">
+<input class="option-radio sr-only" id="opt3" name="q1" type="radio" value="c"/>
+<label class="flex items-start p-4 border border-outline-variant cursor-pointer hover:bg-surface-container transition-colors duration-150 group" for="opt3">
+<div class="radio-indicator w-4 h-4 rounded-full border border-outline mt-1 mr-4 flex-shrink-0 relative transition-colors duration-150 group-hover:border-primary"></div>
+<span class="font-body-md text-body-md text-on-surface">
+                                I rely primarily on zero-shot inference, minimizing persistent vector storage in favor of real-time context injection.
+                            </span>
+</label>
+</div>
+<!-- Option 4 -->
+<div class="relative">
+<input class="option-radio sr-only" id="opt4" name="q1" type="radio" value="d"/>
+<label class="flex items-start p-4 border border-outline-variant cursor-pointer hover:bg-surface-container transition-colors duration-150 group" for="opt4">
+<div class="radio-indicator w-4 h-4 rounded-full border border-outline mt-1 mr-4 flex-shrink-0 relative transition-colors duration-150 group-hover:border-primary"></div>
+<span class="font-body-md text-body-md text-on-surface">
+                                I'm exploring these patterns but haven't standardized on a specific provenance architecture yet.
+                            </span>
+</label>
+</div>
+</form>
+</div>
+<!-- Footer Actions -->
+<div class="flex items-center justify-between">
+<button class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors bg-transparent flex items-center group">
+<span class="material-symbols-outlined mr-2 text-[18px] group-hover:-translate-x-1 transition-transform" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+                    Previous
+                </button>
+<div class="flex items-center space-x-6">
+<button class="font-body-md text-body-md text-outline hover:text-on-surface transition-colors bg-transparent underline decoration-outline hover:decoration-on-surface underline-offset-4">
+                        Pause — your progress is saved
+                    </button>
+<button class="bg-secondary text-on-secondary font-body-md text-body-md px-6 py-2 rounded-DEFAULT hover:opacity-90 active:scale-95 transition-all duration-150 font-semibold flex items-center group">
+                        Next
+                        <span class="material-symbols-outlined ml-2 text-[18px] group-hover:translate-x-1 transition-transform" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple interaction to highlight 'Next' button readiness when an option is selected
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('assessment-form');
+            const nextBtn = document.querySelector('button.bg-secondary');
+            
+            // Initially dim the button slightly if nothing is selected (optional UX enhancement)
+            nextBtn.style.opacity = '0.7';
+            
+            form.addEventListener('change', (e) => {
+                if(e.target.type === 'radio') {
+                    nextBtn.style.opacity = '1';
+                    // Optional: add a subtle pulse effect to the button when an option is first selected
+                    nextBtn.classList.add('animate-pulse');
+                    setTimeout(() => nextBtn.classList.remove('animate-pulse'), 1000);
+                }
+            });
+        });
+    </script>
+</body></html>

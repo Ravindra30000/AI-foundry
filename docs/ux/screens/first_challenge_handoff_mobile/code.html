@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>First-Challenge Handoff</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#006355",
+                        "on-surface-variant": "#434656",
+                        "on-surface": "#1a1c20",
+                        "on-secondary-container": "#5f1600",
+                        "inverse-surface": "#2f3035",
+                        "outline": "#747687",
+                        "on-primary-fixed": "#001452",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#65fade",
+                        "surface": "#f9f9ff",
+                        "primary-fixed": "#dde1ff",
+                        "surface-container-low": "#f3f3f9",
+                        "outline-variant": "#c3c5d9",
+                        "on-tertiary-container": "#cafff1",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "secondary": "#ae3204",
+                        "on-primary-container": "#f3f2ff",
+                        "surface-container": "#ededf3",
+                        "secondary-fixed": "#ffdbd1",
+                        "surface-container-high": "#e8e8ed",
+                        "background": "#f9f9ff",
+                        "inverse-primary": "#b7c4ff",
+                        "secondary-fixed-dim": "#ffb59f",
+                        "primary": "#0045dd",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#005045",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f0f0f6",
+                        "tertiary-fixed-dim": "#41ddc2",
+                        "on-secondary-fixed": "#3a0a00",
+                        "on-primary-fixed-variant": "#0038b7",
+                        "surface-bright": "#f9f9ff",
+                        "surface-tint": "#024bee",
+                        "on-secondary-fixed-variant": "#862300",
+                        "tertiary-container": "#007e6c",
+                        "surface-variant": "#e2e2e8",
+                        "surface-container-highest": "#e2e2e8",
+                        "secondary-container": "#fd6a3d",
+                        "surface-dim": "#d9d9df",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1a1c20",
+                        "primary-container": "#2b5fff",
+                        "on-tertiary-fixed": "#00201b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "gutter": "16px",
+                        "container-max": "1280px",
+                        "unit": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "data-sm": ["JetBrains Mono"],
+                        "body-md": ["Geist Sans"],
+                        "label-caps": ["JetBrains Mono"],
+                        "body-lg": ["Geist Sans"],
+                        "data-lg": ["JetBrains Mono"],
+                        "headline-md": ["Geist Sans"],
+                        "display": ["Geist Sans"],
+                        "headline-lg-mobile": ["Geist Sans"],
+                        "headline-lg": ["Geist Sans"]
+                    },
+                    "fontSize": {
+                        "data-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "data-lg": ["16px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f9f9ff; } /* Vapor-like fallback using surface */
+        .spark-cta { background-color: #E1562A; color: white; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface flex flex-col min-h-screen antialiased">
+<!-- TopNavBar (Shared Component) - Rendered for structural context even if transactional intent might suppress it, based on prompt asking for "Technical nav" -->
+<header class="bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center w-full px-margin-mobile h-16 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Foundry</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">settings</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant border border-outline-variant">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A generic, minimalist user avatar illustration featuring simple geometric shapes in a cool, tech-focused color palette of blues and grays, suitable for a professional AI platform profile icon." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEEHoqlq5AjfxZWqmqxBM2AMKzxRO4nAX_JVmSkCHFaMCnWyhbr_S0VlqF15-hN0FkWh-cP4cRhmI6Folmimu6nISsWFP7jekMNovS_zGSf-dvNWDJ-BgTx9_tffxTYZTIohGuUMhNK4hfN97Id0lFHGlfuiHcsf26pDIcTVPudCrnj0bM7yryOU_UmvkcFICbtKkUuugHLqBUM43pOp_HlvBPHUu6aGyLOfN6IIEQUQ3RTKkVH8jd2g"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center p-margin-mobile md:hidden">
+<!-- Handoff Card -->
+<article class="bg-surface-container-lowest w-full border border-outline-variant p-6 flex flex-col gap-6 shadow-sm">
+<!-- Header Section -->
+<div class="text-center flex flex-col items-center gap-2">
+<div class="w-12 h-12 rounded bg-surface-variant flex items-center justify-center border border-outline-variant mb-2">
+<span class="material-symbols-outlined text-primary font-bold">route</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Data Normalization</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Challenge 01</p>
+</div>
+<!-- Detail Section -->
+<div class="flex flex-col gap-4 border-t border-b border-outline-variant py-4">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">GOAL</span>
+<span class="font-body-md text-body-md text-on-surface">Standardize raw inputs</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">ESTIMATE</span>
+<span class="font-data-lg text-data-lg text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">timer</span>
+                        ~10 MIN
+                    </span>
+</div>
+</div>
+<!-- Description Section -->
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant">
+<p class="font-body-md text-body-md text-on-surface">
+                    Transform unstructured dataset Alpha into a predictable schema. The AI Mentor is actively monitoring your stream to provide real-time syntax corrections and structural advice.
+                </p>
+</div>
+<!-- Reassurance -->
+<div class="flex items-start gap-3 mt-2">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<p class="font-data-sm text-data-sm text-on-surface-variant pt-1">
+                    Environment provisioned. Readiness checks complete. You have absolute control.
+                </p>
+</div>
+<!-- Single Ember CTA -->
+<button class="spark-cta w-full py-4 mt-4 font-label-caps text-label-caps tracking-widest uppercase transition-opacity hover:opacity-90 active:opacity-100 border border-transparent focus:ring-2 focus:ring-primary focus:outline-none">
+                Begin
+            </button>
+</article>
+</main>
+<!-- Desktop Fallback Message (Hidden on Mobile) -->
+<div class="hidden md:flex flex-grow items-center justify-center bg-surface-variant p-8 text-center">
+<p class="font-body-lg text-body-lg text-on-surface-variant">This view is optimized for mobile. Please resize your browser.</p>
+</div>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-low border-t border-outline-variant flex flex-col md:flex-row justify-between items-center w-full px-margin-mobile py-4 gap-4 md:gap-0 mt-auto">
+<div class="font-label-caps text-label-caps tracking-widest text-on-surface">
+            © 2024 Foundry AI v2.4.12
+        </div>
+<nav class="flex gap-4">
+<a class="font-data-sm text-data-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">System Health: Optimal</a>
+<a class="font-data-sm text-data-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Documentation</a>
+<a class="font-data-sm text-data-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">API Status</a>
+</nav>
+</footer>
+</body></html>

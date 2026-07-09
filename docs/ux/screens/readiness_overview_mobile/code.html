@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Readiness Overview</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@400..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#ffdbd1",
+                      "on-tertiary-fixed-variant": "#005045",
+                      "on-tertiary-fixed": "#00201b",
+                      "secondary-fixed-dim": "#ffb59f",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "outline-variant": "#c3c5d9",
+                      "on-secondary": "#ffffff",
+                      "surface-container": "#ededf3",
+                      "on-primary-container": "#f3f2ff",
+                      "tertiary-fixed": "#65fade",
+                      "surface-dim": "#d9d9df",
+                      "surface-container-highest": "#e2e2e8",
+                      "on-secondary-fixed": "#3a0a00",
+                      "on-background": "#1a1c20",
+                      "surface-container-high": "#e8e8ed",
+                      "on-primary-fixed": "#001452",
+                      "surface": "#f9f9ff",
+                      "primary-container": "#2b5fff",
+                      "outline": "#747687",
+                      "on-tertiary": "#ffffff",
+                      "inverse-on-surface": "#f0f0f6",
+                      "on-error-container": "#93000a",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#006355",
+                      "surface-variant": "#e2e2e8",
+                      "on-tertiary-container": "#cafff1",
+                      "on-surface": "#1a1c20",
+                      "tertiary-container": "#007e6c",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed-variant": "#862300",
+                      "error": "#ba1a1a",
+                      "secondary-container": "#fd6a3d",
+                      "on-surface-variant": "#434656",
+                      "inverse-surface": "#2f3035",
+                      "tertiary-fixed-dim": "#41ddc2",
+                      "surface-container-low": "#f3f3f9",
+                      "secondary": "#ae3204",
+                      "surface-tint": "#024bee",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#b7c4ff",
+                      "on-secondary-container": "#5f1600",
+                      "background": "#f9f9ff",
+                      "surface-bright": "#f9f9ff",
+                      "primary": "#0045dd",
+                      "on-primary-fixed-variant": "#0038b7",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#dde1ff",
+                      // Custom colors based on prompt specific to this view
+                      "ember": "#E1562A",
+                      "vapor": "#F5F7FA"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px",
+                      "gutter": "16px",
+                      "unit": "4px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "display": [
+                              "Geist"
+                      ],
+                      "headline-md": [
+                              "Geist"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Geist"
+                      ],
+                      "headline-lg": [
+                              "Geist"
+                      ],
+                      "data-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist"
+                      ],
+                      "body-lg": [
+                              "Geist"
+                      ],
+                      "data-lg": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "data-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        /* Custom overrides to ensure 8px grid alignment and precise borders */
+        .grid-8 {
+            gap: 8px;
+        }
+        .pad-8 {
+            padding: 8px;
+        }
+        .pad-16 {
+            padding: 16px;
+        }
+        .hairline {
+            border: 1px solid theme('colors.outline-variant');
+        }
+        .hairline-b {
+            border-bottom: 1px solid theme('colors.outline-variant');
+        }
+        .bg-vapor {
+            background-color: #F5F7FA;
+        }
+        /* Dial ring animation */
+        .dash-array {
+            stroke-dasharray: 283;
+            stroke-dashoffset: 118; /* 58% of 283 */
+            transition: stroke-dashoffset 1s ease-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-vapor text-on-surface antialiased min-h-screen flex flex-col font-body-md pt-16 pb-20">
+<!-- TopNavBar (Shared Component) -->
+<!-- Mobile: TopNavBar, Desktop: Hidden -->
+<nav class="fixed top-0 w-full z-50 md:hidden bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center h-16 px-margin-mobile">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-black text-on-surface">AI Foundry</span>
+</div>
+<div class="flex items-center gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-opacity active:opacity-70 flex flex-col items-center" href="#">
+<span class="material-symbols-outlined" data-icon="notifications" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</a>
+<button class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant hover:opacity-80 transition-opacity">
+<img alt="Professional portrait" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ_t9LSATcFzH6Mnu701ndg1hxAHzW52DuYn8NxabFSXdt1_U0sfnoqpRjaAiz_EQRqOkYbzxwGNza1FAN2SYuT7NL4AZdTlxXLYScfqRsHX5dhmv3rAfIjb9DxoMEUuSbkJ3-kReS4lUDPHsZxcrbC60BglG-hh8x0iHDkwWG0ui7Jvn2ajwzBghv4vbyG9OWfSd5avnVGCDOZVKEuSlIilrhaZvKHK3EGXsLmcVG3mo9BpLFZKp0WQ"/>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col px-margin-mobile py-margin-mobile gap-4 max-w-[600px] mx-auto w-full relative z-10">
+<!-- Header Section -->
+<header class="flex flex-col gap-1 mb-2">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Readiness</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">System-wide evaluation matrix</p>
+</header>
+<!-- Composite Readiness Dial/Card -->
+<section class="bg-surface-container-lowest hairline rounded flex flex-col p-4 relative overflow-hidden">
+<!-- Provisional Tag -->
+<div class="absolute top-4 right-4 border border-outline-variant px-2 py-1 rounded bg-surface font-label-caps text-label-caps text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-ember"></span>
+                provisional
+            </div>
+<h2 class="font-headline-md text-headline-md mb-6">Composite Signal</h2>
+<div class="flex flex-col items-center justify-center py-4">
+<!-- SVG Dial -->
+<div class="relative w-48 h-48 flex items-center justify-center mb-4">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<!-- Background track -->
+<circle class="text-surface-container" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="4"></circle>
+<!-- Value track -->
+<circle class="dash-array" cx="50" cy="50" fill="none" r="45" stroke="#E1562A" stroke-linecap="butt" stroke-width="4"></circle>
+</svg>
+<!-- Center Readout -->
+<div class="absolute flex flex-col items-center">
+<span class="font-data-lg text-[64px] leading-none font-bold text-on-surface mb-1">58</span>
+<div class="bg-surface-container px-2 py-0.5 rounded hairline font-label-caps text-label-caps text-on-surface">L2</div>
+</div>
+</div>
+<!-- Confidence Interval -->
+<div class="flex items-center gap-2 font-data-sm text-data-sm text-on-surface-variant bg-surface px-3 py-1.5 rounded hairline">
+<span class="text-on-surface font-bold">58</span>
+<span class="opacity-50">·</span>
+<span>range 52–64</span>
+</div>
+</div>
+</section>
+<!-- 8 Dimensions Stack -->
+<section class="flex flex-col gap-2 mt-4">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-2">EVALUATION DIMENSIONS</h3>
+<!-- Dimension Row 1 -->
+<div class="bg-surface-container-lowest hairline rounded p-4 flex flex-col gap-3">
+<div class="flex justify-between items-end">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Data Infrastructure</span>
+<a class="font-data-sm text-data-sm text-primary hover:underline flex items-center gap-1 mt-1" href="#">
+                            See the evidence
+                            <span class="material-symbols-outlined text-[12px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<span class="font-data-lg text-data-lg font-bold text-on-surface">82</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 82%"></div>
+</div>
+</div>
+<!-- Dimension Row 2 -->
+<div class="bg-surface-container-lowest hairline rounded p-4 flex flex-col gap-3">
+<div class="flex justify-between items-end">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Model Governance</span>
+<a class="font-data-sm text-data-sm text-primary hover:underline flex items-center gap-1 mt-1" href="#">
+                            See the evidence
+                            <span class="material-symbols-outlined text-[12px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<span class="font-data-lg text-data-lg font-bold text-on-surface">64</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 64%"></div>
+</div>
+</div>
+<!-- Dimension Row 3 -->
+<div class="bg-surface-container-lowest hairline rounded p-4 flex flex-col gap-3">
+<div class="flex justify-between items-end">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Talent Density</span>
+<a class="font-data-sm text-data-sm text-primary hover:underline flex items-center gap-1 mt-1" href="#">
+                            See the evidence
+                            <span class="material-symbols-outlined text-[12px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<span class="font-data-lg text-data-lg font-bold text-on-surface">45</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 45%"></div>
+</div>
+</div>
+<!-- Dimension Row 4 -->
+<div class="bg-surface-container-lowest hairline rounded p-4 flex flex-col gap-3">
+<div class="flex justify-between items-end">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Security Protocol</span>
+<a class="font-data-sm text-data-sm text-primary hover:underline flex items-center gap-1 mt-1" href="#">
+                            See the evidence
+                            <span class="material-symbols-outlined text-[12px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<span class="font-data-lg text-data-lg font-bold text-on-surface">91</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 91%"></div>
+</div>
+</div>
+<!-- Dimension Row 5 -->
+<div class="bg-surface-container-lowest hairline rounded p-4 flex flex-col gap-3">
+<div class="flex justify-between items-end">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Compute Allocation</span>
+<a class="font-data-sm text-data-sm text-primary hover:underline flex items-center gap-1 mt-1" href="#">
+                            See the evidence
+                            <span class="material-symbols-outlined text-[12px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<span class="font-data-lg text-data-lg font-bold text-on-surface">58</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 58%"></div>
+</div>
+</div>
+<!-- Dimension Row 6 -->
+<div class="bg-surface-container-lowest hairline rounded p-4 flex flex-col gap-3 opacity-80">
+<div class="flex justify-between items-end">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface flex items-center gap-2">
+                            Ethical Alignment
+                            <span class="px-1 py-0.5 bg-surface-container text-on-surface-variant font-label-caps text-[9px] rounded">PENDING</span>
+</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant mt-1">Awaiting audit</span>
+</div>
+<span class="font-data-lg text-data-lg font-bold text-on-surface-variant">--</span>
+</div>
+<div class="w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-outline-variant w-0"></div>
+</div>
+</div>
+</section>
+<!-- Footer Trajectory Sparkline -->
+<section class="mt-8 mb-6 p-4">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant">30-DAY TRAJECTORY</span>
+<span class="font-data-sm text-data-sm text-primary">+4 pts</span>
+</div>
+<!-- Simple SVG Sparkline -->
+<div class="w-full h-12 relative border-b border-outline-variant border-dashed">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0,20 L10,18 L20,19 L30,15 L40,16 L50,12 L60,10 L70,11 L80,5 L90,8 L100,2" fill="none" stroke="#0045dd" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<!-- Current point marker -->
+<circle cx="100" cy="2" fill="#0045dd" r="3"></circle>
+</svg>
+</div>
+<div class="flex justify-between mt-1 font-data-sm text-[10px] text-on-surface-variant">
+<span>T-30</span>
+<span>TODAY</span>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (Mobile Only Shell) -->
+<!-- Mimicking TopNavBar style context for bottom nav on mobile as requested by logic rules, though JSON doesn't provide explicit bottom nav, we construct a semantic equivalent based on the SideNav tabs -->
+<nav class="fixed bottom-0 w-full z-50 md:hidden bg-surface-container-lowest border-t border-outline-variant h-16 flex justify-around items-center px-2">
+<a class="flex flex-col items-center gap-1 p-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="today">today</span>
+<span class="font-label-caps text-[9px]">Today</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-primary border-t-2 border-primary -mt-[2px] pt-[10px]" href="#">
+<span class="material-symbols-outlined" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-caps text-[9px] font-bold">Readiness</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-caps text-[9px]">Roadmap</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-label-caps text-[9px]">Workflows</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-caps text-[9px]">More</span>
+</a>
+</nav>
+</body></html>

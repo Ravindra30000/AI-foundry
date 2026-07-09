@@ -1,0 +1,16 @@
+{
+  "colors": {
+    "deepInk": "#14161A",
+    "oneEmber": "#E1562A",
+    "signalBlue": "#2B5FFF",
+    "warmPaper": "#F7F5F0",
+    "vaporBackground": "#0F0F11"
+  },
+  "fonts": {
+    "sans": "Geist, sans-serif",
+    "mono": "JetBrains Mono, monospace"
+  },
+  "grid": {
+    "base": "8px"
+  }
+}

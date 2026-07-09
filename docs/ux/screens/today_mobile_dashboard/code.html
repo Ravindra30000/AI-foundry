@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Today</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Geist:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed-variant": "#0038b7",
+                      "on-primary-fixed": "#001452",
+                      "tertiary-fixed-dim": "#41ddc2",
+                      "surface-container": "#ededf3",
+                      "on-secondary-fixed-variant": "#862300",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed": "#00201b",
+                      "on-primary-container": "#f3f2ff",
+                      "surface-bright": "#f9f9ff",
+                      "secondary": "#ae3204",
+                      "background": "#f9f9ff",
+                      "on-error": "#ffffff",
+                      "on-secondary-container": "#5f1600",
+                      "on-tertiary-container": "#cafff1",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#fd6a3d",
+                      "on-primary": "#ffffff",
+                      "surface-tint": "#024bee",
+                      "tertiary-container": "#007e6c",
+                      "primary-fixed": "#dde1ff",
+                      "inverse-on-surface": "#f0f0f6",
+                      "tertiary": "#006355",
+                      "surface-container-high": "#e8e8ed",
+                      "on-secondary-fixed": "#3a0a00",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#434656",
+                      "on-error-container": "#93000a",
+                      "surface-container-highest": "#e2e2e8",
+                      "on-tertiary-fixed-variant": "#005045",
+                      "on-surface": "#1a1c20",
+                      "tertiary-fixed": "#65fade",
+                      "surface-container-low": "#f3f3f9",
+                      "surface-variant": "#e2e2e8",
+                      "primary": "#0045dd",
+                      "surface": "#f9f9ff",
+                      "secondary-fixed-dim": "#ffb59f",
+                      "inverse-primary": "#b7c4ff",
+                      "surface-dim": "#d9d9df",
+                      "outline-variant": "#c3c5d9",
+                      "on-background": "#1a1c20",
+                      "outline": "#747687",
+                      "secondary-fixed": "#ffdbd1",
+                      "primary-container": "#2b5fff",
+                      "inverse-surface": "#2f3035",
+                      
+                      // Custom brand colors mentioned in prompt/guidance not perfectly mapped to standard material tokens
+                      "vapor": "#F5F7FA",
+                      "ember": "#E1562A",
+                      "deep-ink": "#1a1c20",
+                      "signal-blue": "#0045dd",
+                      "calibration-mint": "#41ddc2",
+                      "border-cool": "#c3c5d9",
+                      "utility-slate": "#434656"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "16px",
+                      "margin-desktop": "32px",
+                      "unit": "4px",
+                      "margin-mobile": "16px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "data-lg": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist Sans"
+                      ],
+                      "body-lg": [
+                              "Geist Sans"
+                      ],
+                      "headline-lg": [
+                              "Geist Sans"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "data-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-md": [
+                              "Geist Sans"
+                      ],
+                      "body-md": [
+                              "Geist Sans"
+                      ],
+                      "display": [
+                              "Geist Sans"
+                      ]
+              },
+              "fontSize": {
+                      "data-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "data-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: theme('colors.vapor');
+        }
+        /* Hide scrollbar for clean aesthetic */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface antialiased flex flex-col h-screen md:hidden">
+<!-- Top Area -->
+<header class="flex justify-between items-center h-16 px-gutter border-b border-border-cool/50 bg-vapor z-40 fixed top-0 w-full shrink-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-signal-blue" style="font-variation-settings: 'FILL' 1;">dataset</span>
+<span class="font-headline-md text-headline-md font-semibold tracking-tight text-deep-ink">AI Foundry</span>
+</div>
+<!-- Readiness Indicator Chip -->
+<div class="flex items-center gap-2 bg-utility-slate px-3 py-1.5 rounded-sm border border-border-cool">
+<span class="font-data-sm text-data-sm text-white">L2 · 58%</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto pt-[80px] pb-[80px] px-gutter flex flex-col gap-6">
+<!-- Today's Mission (The Focus) -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Today's Mission</h2>
+<span class="font-data-sm text-data-sm text-on-surface-variant">~12 min</span>
+</div>
+<!-- Main Action Card -->
+<div class="bg-white border border-border-cool rounded flex flex-col p-4 relative group">
+<!-- Focus Ring indicator (left edge) -->
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-ember"></div>
+<div class="pl-2 flex flex-col gap-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-deep-ink mb-1">Data Stream Normalization</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Align structural parameters across incoming telemetry feeds to establish baseline variance.</p>
+</div>
+<!-- The Spark Button -->
+<button class="bg-[#E1562A] text-white font-data-sm text-data-sm py-3 px-6 rounded-sm w-full flex justify-center items-center gap-2 hover:bg-[#d04a20] transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm">play_arrow</span>
+                        START CALIBRATION
+                    </button>
+</div>
+</div>
+</section>
+<!-- Streak / Consistency -->
+<section class="bg-white border border-border-cool rounded p-4 flex flex-col gap-3">
+<div class="flex justify-between items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Consistency</span>
+<span class="font-data-sm text-data-sm text-signal-blue">7 Day Streak</span>
+</div>
+<div class="flex justify-between items-center px-1">
+<!-- Streak Dots -->
+<div class="w-6 h-6 rounded-full bg-signal-blue flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[12px]">check</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-signal-blue flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[12px]">check</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-signal-blue flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[12px]">check</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-signal-blue flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[12px]">check</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-signal-blue flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[12px]">check</span>
+</div>
+<div class="w-6 h-6 rounded-full bg-signal-blue flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[12px]">check</span>
+</div>
+<!-- Today (active) -->
+<div class="w-6 h-6 rounded-full border-2 border-ember bg-white relative">
+<div class="absolute inset-1 rounded-full bg-ember/20"></div>
+</div>
+</div>
+</section>
+<!-- Up Next / Roadmap Preview -->
+<section class="flex flex-col gap-4">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Up Next</h2>
+<div class="flex flex-col gap-3">
+<!-- Node 1 -->
+<div class="flex items-start gap-4">
+<!-- The Loop vertical line structure -->
+<div class="flex flex-col items-center pt-1 h-full min-h-[48px]">
+<div class="w-3 h-3 rounded-full border border-border-cool bg-white z-10"></div>
+<div class="w-[1px] h-full bg-border-cool/50 -mt-1 flex-1"></div>
+</div>
+<div class="bg-white border border-border-cool rounded p-3 flex-1 flex justify-between items-center">
+<div>
+<p class="font-data-sm text-data-sm text-deep-ink">Heuristic Evaluation</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant text-[9px] mt-1">MODULE 4A</p>
+</div>
+<span class="material-symbols-outlined text-border-cool">lock</span>
+</div>
+</div>
+<!-- Node 2 -->
+<div class="flex items-start gap-4">
+<div class="flex flex-col items-center pt-1 h-full min-h-[48px]">
+<div class="w-3 h-3 rounded-full border border-border-cool bg-white z-10"></div>
+<div class="w-[1px] h-full bg-transparent flex-1"></div>
+</div>
+<div class="bg-white border border-border-cool rounded p-3 flex-1 flex justify-between items-center opacity-70">
+<div>
+<p class="font-data-sm text-data-sm text-deep-ink">Topology Mapping</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant text-[9px] mt-1">MODULE 4B</p>
+</div>
+<span class="material-symbols-outlined text-border-cool">lock</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Shared Component) -->
+<nav class="fixed bottom-0 w-full z-50 bg-vapor md:hidden flex justify-around items-center h-16 px-4 pb-safe border-t-0 shadow-[0_-10px_30px_rgba(0,0,0,0.03)] pb-2 pt-1">
+<!-- Item 1: Today (ACTIVE) -->
+<a class="flex flex-col items-center justify-center text-signal-blue active:bg-surface-container-low transition-transform duration-100 active:scale-95 p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">today</span>
+<span class="font-label-caps text-label-caps">Today</span>
+</a>
+<!-- Item 2: Readiness -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-low transition-transform duration-100 active:scale-95 p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1">monitoring</span>
+<span class="font-label-caps text-label-caps">Readiness</span>
+</a>
+<!-- Item 3: Roadmap -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-low transition-transform duration-100 active:scale-95 p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1">route</span>
+<span class="font-label-caps text-label-caps">Roadmap</span>
+</a>
+<!-- Item 4: Workflows -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-low transition-transform duration-100 active:scale-95 p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1">account_tree</span>
+<span class="font-label-caps text-label-caps">Workflows</span>
+</a>
+<!-- Item 5: Menu -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-low transition-transform duration-100 active:scale-95 p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1">menu</span>
+<span class="font-label-caps text-label-caps">Menu</span>
+</a>
+</nav>
+</body></html>

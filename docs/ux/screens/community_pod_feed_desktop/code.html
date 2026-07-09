@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Pod Feed</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-container": "#2b5fff",
+                    "on-tertiary-container": "#cafff1",
+                    "primary-fixed": "#dde1ff",
+                    "surface-variant": "#e2e2e8",
+                    "surface-container": "#ededf3",
+                    "tertiary-fixed-dim": "#41ddc2",
+                    "on-tertiary-fixed": "#00201b",
+                    "on-background": "#1a1c20",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#007e6c",
+                    "on-primary-fixed": "#001452",
+                    "on-surface-variant": "#434656",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#e8e8ed",
+                    "on-secondary-container": "#5f1600",
+                    "secondary": "#ae3204",
+                    "inverse-primary": "#b7c4ff",
+                    "surface-tint": "#024bee",
+                    "primary": "#0045dd",
+                    "on-secondary-fixed": "#3a0a00",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#65fade",
+                    "secondary-fixed": "#ffdbd1",
+                    "surface": "#f9f9ff",
+                    "inverse-surface": "#2f3035",
+                    "secondary-fixed-dim": "#ffb59f",
+                    "outline-variant": "#c3c5d9",
+                    "secondary-container": "#fd6a3d",
+                    "surface-dim": "#d9d9df",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f3f3f9",
+                    "on-surface": "#1a1c20",
+                    "error-container": "#ffdad6",
+                    "background": "#f9f9ff",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f0f0f6",
+                    "tertiary": "#006355",
+                    "on-secondary-fixed-variant": "#862300",
+                    "on-primary-container": "#f3f2ff",
+                    "on-primary-fixed-variant": "#0038b7",
+                    "surface-bright": "#f9f9ff",
+                    "on-tertiary-fixed-variant": "#005045",
+                    "outline": "#747687",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#e2e2e8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "unit": "4px",
+                    "margin-mobile": "16px",
+                    "gutter": "16px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Geist Sans"],
+                    "data-sm": ["JetBrains Mono"],
+                    "data-lg": ["JetBrains Mono"],
+                    "body-lg": ["Geist Sans"],
+                    "label-caps": ["JetBrains Mono"],
+                    "headline-md": ["Geist Sans"],
+                    "display": ["Geist Sans"],
+                    "headline-lg-mobile": ["Geist Sans"],
+                    "body-md": ["Geist Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "data-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "data-lg": ["16px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["11px", {"lineHeight": "1.1", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-surface h-16 w-full fixed top-0 z-40 border-b border-outline-variant flex justify-between items-center pl-4 md:pl-[312px] pr-margin-desktop w-full transition-all duration-200">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Toggle (Simplified for context) -->
+<button class="md:hidden text-on-surface-variant p-2 -ml-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-md text-headline-md font-black text-on-surface">AI Foundry</span>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors" title="notifications">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors" title="history">
+<span class="material-symbols-outlined">history</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full border border-outline-variant overflow-hidden">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="A small, professional headshot of a user, stylized with high contrast and a clinical, technical aesthetic, suitable for an enterprise software avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDecxkM8puMoQEFH4LIFrmy2vJaI8TIECfW0lR-sBoe7I9hnNEZvN3IqGU8nIltWsccuLv00_-Szry4lVJ__qQjLJtlKc8Yz0EUpXANYzzyhcEY-t9nNCmnjjZDnnsG14nsR3Q04rDCq8au5MJN50_IIbk9LHE-Q6BvcMc1dKMiJJTmrqFTIPXZsNQFYgQq3qa0bFSpkkBs5uwKCmedHOtwhtbuXzOC2bFNKAlog5ZVuQeCctEPOXd6xA"/>
+</div>
+</div>
+</header>
+<div class="flex pt-16 h-screen">
+<!-- SideNavBar (Hidden on Mobile, flex on md+) -->
+<nav class="hidden md:flex bg-surface-container-low w-[280px] h-screen fixed left-0 top-0 border-r border-outline-variant flex-col py-margin-desktop px-4 pt-[80px] z-30">
+<!-- Brand Area -->
+<div class="flex items-center gap-3 mb-8 px-4">
+<div class="w-10 h-10 rounded-DEFAULT bg-primary flex items-center justify-center text-on-primary shadow-[inset_0_1px_rgba(255,255,255,0.2)]">
+<span class="material-symbols-outlined fill-icon">terminal</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight leading-none">AI Foundry</h1>
+<span class="font-data-sm text-data-sm text-on-surface-variant">Instrument Panel</span>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="w-full mb-8 bg-surface border border-outline-variant text-on-surface font-body-md text-body-md py-2 px-4 rounded-DEFAULT flex items-center justify-center gap-2 hover:border-primary hover:text-primary transition-colors cursor-pointer active:scale-[0.98]">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Analysis
+            </button>
+<!-- Nav Links -->
+<div class="flex-1 flex flex-col gap-1 overflow-y-auto pr-2">
+<a class="flex items-center gap-3 px-4 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">today</span>
+<span class="font-body-md text-body-md">Today</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Readiness</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-body-md text-body-md">Roadmap</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-body-md text-body-md">Workflows</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-body-md text-body-md">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-body-md text-body-md">Mentor</span>
+</a>
+<!-- ACTIVE TAB -->
+<a class="flex items-center gap-3 px-4 py-2 rounded-DEFAULT bg-surface text-primary font-bold border-r-2 border-primary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined fill-icon">groups</span>
+<span class="font-body-md text-body-md">Community</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">assignment_ind</span>
+<span class="font-body-md text-body-md">Portfolio</span>
+</a>
+</div>
+<!-- Footer Links -->
+<div class="mt-auto pt-4 border-t border-outline-variant flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 w-full md:ml-[280px] p-margin-mobile md:p-margin-desktop overflow-y-auto">
+<div class="max-w-3xl mx-auto">
+<!-- Pod Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 border-b border-outline-variant pb-6">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase">Community Pod</span>
+<span class="text-outline-variant px-1">•</span>
+<span class="font-data-sm text-data-sm text-on-surface-variant">ID: PA-491</span>
+</div>
+<h2 class="font-display text-display font-semibold text-on-surface">Agentic Architectures</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2 max-w-xl">
+                            High-density discussion and artifact sharing focused on autonomous agent frameworks, multi-agent orchestration, and tooling integrations.
+                        </p>
+</div>
+<!-- The Spark Action -->
+<button class="bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container px-6 py-3 rounded-DEFAULT font-body-md text-body-md flex items-center justify-center gap-2 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.1)] shrink-0">
+<span class="material-symbols-outlined text-[20px]">add_box</span>
+                        Share an Artifact
+                    </button>
+</div>
+<!-- Feed Content -->
+<div class="flex flex-col gap-6">
+<!-- Post Card 1 -->
+<article class="bg-surface border border-outline-variant rounded-lg p-6 relative group hover:border-primary/50 transition-colors">
+<!-- Author Meta -->
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container border border-outline overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist, geometric avatar representing a software engineer, utilizing cool blue and slate tones against a clean white background, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBexXk5E8NjhM-mdffg_yile5maR-NdT5NCH8kfb703TP2jasdDPXInhdzTBr2dZ8nbOzLUrOWzP2Fv3w6m2RcjaBMHNhOJFzikuaCpb2enwAJcWRRjI06A4sqY_MbUw-DstV8IqHiaidydImq4XRXiU0gCoFIMIYi3O4nQZT7RcNUC1U-RG8G6s6D_fkmk7LSILbDHC7yJzyLx-PXGhG8V5i0mkjpSuj_H5CaxROwLE6TqxWMW_d_Saw"/>
+</div>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">Dr. Elena Rostova</div>
+<div class="font-data-sm text-data-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                                        Lvl 4 Readiness
+                                    </div>
+</div>
+</div>
+<span class="font-data-sm text-data-sm text-on-surface-variant">2h ago</span>
+</div>
+<!-- Artifact Payload -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-4 mb-4 flex items-start gap-4">
+<div class="p-2 bg-surface-container-low rounded text-primary border border-outline-variant/50">
+<span class="material-symbols-outlined">data_object</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface mb-1">v2.4 Prompt Spec: Orchestrator Node</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                    Refactored the core system prompt to reduce token consumption during the planning phase. Includes XML structured output definitions for strict parsing.
+                                </p>
+</div>
+</div>
+<!-- Stats/Interaction -->
+<div class="flex items-center gap-6 border-t border-surface-container-highest pt-4">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-data-sm text-data-sm">
+<span class="material-symbols-outlined text-[18px]">forum</span>
+                                8 Feedback
+                            </button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-data-sm text-data-sm">
+<span class="material-symbols-outlined text-[18px]">share</span>
+                                3 Forks
+                            </button>
+</div>
+</article>
+<!-- Post Card 2 -->
+<article class="bg-surface border border-outline-variant rounded-lg p-6 relative group hover:border-primary/50 transition-colors">
+<!-- Author Meta -->
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container border border-outline overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean, flat-design avatar of a data scientist, featuring subtle geometric patterns in deep ink and crisp white, professional and sterile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGhRdfeXSXR6xesYR5_gnAz59zl8GK1gMMbVLxPZP-c0v-jK7wU4IC2j1yNSHyE7hXQYfND0LO3TnxpXrfs63eU56uoSyq7QOybcS7BkA-w4lNdvJ5nvp9vLthDDNyx5L3Li3Ol2o0qCn44dF7Xg369b43ZJMRiyKVpR65pR7o7O36gDWdn491C0X-mzZMQNK0dpCp_O0sTegjrMA9tb4vRpOTw03WctM7VAbSntsJtUYyT7r3EZ5G-Q"/>
+</div>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">J. K. Thorne</div>
+<div class="font-data-sm text-data-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                                        Lvl 3 Readiness
+                                    </div>
+</div>
+</div>
+<span class="font-data-sm text-data-sm text-on-surface-variant">5h ago</span>
+</div>
+<!-- Artifact Payload -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-4 mb-4 flex items-start gap-4">
+<div class="p-2 bg-surface-container-low rounded text-tertiary border border-outline-variant/50">
+<span class="material-symbols-outlined">schema</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface mb-1">Architecture Diagram: Multi-Agent RAG</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                                    Initial draft of the state machine for the new retrieval workflow. Highlighting the bottleneck at the embedding service boundary. Needs review.
+                                </p>
+</div>
+</div>
+<!-- Stats/Interaction -->
+<div class="flex items-center gap-6 border-t border-surface-container-highest pt-4">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-data-sm text-data-sm">
+<span class="material-symbols-outlined text-[18px]">forum</span>
+                                12 Feedback
+                            </button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-data-sm text-data-sm">
+<span class="material-symbols-outlined text-[18px]">share</span>
+                                1 Fork
+                            </button>
+</div>
+</article>
+</div>
+</div>
+</main>
+</div>
+</body></html>

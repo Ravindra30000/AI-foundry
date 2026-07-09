@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Foundry - Projects</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#006355",
+                      "on-primary-fixed-variant": "#0038b7",
+                      "surface-tint": "#024bee",
+                      "on-primary-container": "#f3f2ff",
+                      "on-error": "#ffffff",
+                      "surface-dim": "#d9d9df",
+                      "primary-fixed-dim": "#b7c4ff",
+                      "on-surface-variant": "#434656",
+                      "tertiary-fixed": "#65fade",
+                      "surface-container-lowest": "#ffffff",
+                      "on-background": "#1a1c20",
+                      "surface-bright": "#f9f9ff",
+                      "surface-container-high": "#e8e8ed",
+                      "on-secondary-fixed": "#3a0a00",
+                      "secondary-container": "#fd6a3d",
+                      "on-surface": "#1a1c20",
+                      "on-primary-fixed": "#001452",
+                      "on-secondary-container": "#5f1600",
+                      "inverse-on-surface": "#f0f0f6",
+                      "inverse-primary": "#b7c4ff",
+                      "surface-variant": "#e2e2e8",
+                      "primary": "#0045dd",
+                      "secondary": "#ae3204",
+                      "error-container": "#ffdad6",
+                      "on-secondary": "#ffffff",
+                      "surface-container": "#ededf3",
+                      "tertiary-container": "#007e6c",
+                      "surface": "#f9f9ff",
+                      "on-primary": "#ffffff",
+                      "background": "#f9f9ff",
+                      "secondary-fixed": "#ffdbd1",
+                      "primary-fixed": "#dde1ff",
+                      "on-secondary-fixed-variant": "#862300",
+                      "error": "#ba1a1a",
+                      "on-tertiary": "#ffffff",
+                      "outline": "#747687",
+                      "tertiary-fixed-dim": "#41ddc2",
+                      "secondary-fixed-dim": "#ffb59f",
+                      "outline-variant": "#c3c5d9",
+                      "on-tertiary-container": "#cafff1",
+                      "surface-container-highest": "#e2e2e8",
+                      "on-tertiary-fixed-variant": "#005045",
+                      "surface-container-low": "#f3f3f9",
+                      "on-tertiary-fixed": "#00201b",
+                      "inverse-surface": "#2f3035",
+                      "primary-container": "#2b5fff",
+                      "on-error-container": "#93000a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "margin-desktop": "32px",
+                      "container-max": "1280px",
+                      "gutter": "16px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Geist Sans"
+                      ],
+                      "data-lg": [
+                              "JetBrains Mono"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist Sans"
+                      ],
+                      "headline-lg": [
+                              "Geist Sans"
+                      ],
+                      "display": [
+                              "Geist Sans"
+                      ],
+                      "body-md": [
+                              "Geist Sans"
+                      ],
+                      "body-lg": [
+                              "Geist Sans"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "data-sm": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "data-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #F5F7FA;
+        }
+      </style>
+</head>
+<body class="text-on-background min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="w-[280px] h-screen border-r border-outline-variant bg-white dark:bg-surface-container flex flex-col py-gutter overflow-y-auto hidden md:flex shrink-0 relative z-10">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded-DEFAULT bg-primary text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">build</span>
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-primary-container tracking-tight">AI Foundry</h1>
+<p class="text-label-caps font-label-caps text-on-surface-variant dark:text-surface-variant">Instrument Panel</p>
+</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full bg-secondary text-white rounded-DEFAULT py-2 px-4 text-data-sm font-data-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                New Workflow
+            </button>
+</div>
+<ul class="flex-1 px-4 space-y-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors text-body-md font-body-md active:scale-[0.99] duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">today</span>
+                    Today
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors text-body-md font-body-md active:scale-[0.99] duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+                    Readiness
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors text-body-md font-body-md active:scale-[0.99] duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+                    Roadmap
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors text-body-md font-body-md active:scale-[0.99] duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+                    Workflows
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-surface-container-low dark:bg-surface-container-high text-primary dark:text-primary-fixed-dim font-bold border-r-2 border-primary text-body-md font-body-md active:scale-[0.99] duration-150 rounded-l-DEFAULT rounded-r-none -mr-4 pr-7" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">folder</span>
+                    Projects
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors text-body-md font-body-md active:scale-[0.99] duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+                    Mentor
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors text-body-md font-body-md active:scale-[0.99] duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">import_contacts</span>
+                    Portfolio
+                </a>
+</li>
+</ul>
+<div class="px-6 mt-auto">
+<div class="flex items-center gap-3 pt-4 border-t border-outline-variant">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center overflow-hidden border border-outline-variant">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">person</span>
+</div>
+<div class="flex-1">
+<p class="text-body-md font-body-md font-medium text-on-surface">System Admin</p>
+<p class="text-label-caps font-label-caps text-on-surface-variant">Workspace</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar (Mobile Only - Simplified for this context as sidebar is primary) -->
+<header class="md:hidden h-16 w-full border-b border-outline-variant bg-white dark:bg-surface-container-lowest flex items-center justify-between px-margin-mobile shrink-0 z-20 relative">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-DEFAULT bg-primary text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">build</span>
+</div>
+<span class="text-headline-md font-headline-md font-bold text-on-surface dark:text-on-primary-container">AI Foundry</span>
+</div>
+<button class="text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Page Header -->
+<div class="px-margin-desktop py-8 md:py-10 shrink-0">
+<div class="max-w-container-max mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+<div>
+<p class="text-label-caps font-label-caps text-on-surface-variant mb-2">WORKSPACE DIRECTORY</p>
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Active Projects</h2>
+</div>
+<button class="bg-secondary hover:bg-[#c93b06] text-white px-5 py-2.5 rounded-DEFAULT text-data-sm font-data-sm font-medium flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Project
+                </button>
+</div>
+</div>
+<!-- Scrollable Project List -->
+<div class="flex-1 overflow-y-auto px-margin-mobile md:px-margin-desktop pb-12">
+<div class="max-w-container-max mx-auto space-y-4">
+<!-- Column Headers (Desktop) -->
+<div class="hidden md:grid grid-cols-12 gap-4 px-4 py-2 border-b border-outline-variant text-label-caps font-label-caps text-on-surface-variant mb-2">
+<div class="col-span-5">PROJECT TITLE</div>
+<div class="col-span-2">STATUS</div>
+<div class="col-span-2">ARTIFACTS</div>
+<div class="col-span-3 text-right">LAST ACTIVITY</div>
+</div>
+<!-- Project Row 1 -->
+<div class="group bg-white border border-outline-variant hover:border-primary/30 rounded-DEFAULT p-4 md:p-0 md:px-4 md:py-3 transition-colors cursor-pointer flex flex-col md:grid md:grid-cols-12 md:items-center gap-3 md:gap-4 relative overflow-hidden">
+<!-- Hover Effect Line -->
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="col-span-5 flex items-center gap-3">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface flex items-center justify-center border border-outline-variant shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">troubleshoot</span>
+</div>
+<div>
+<h3 class="text-data-lg font-data-lg text-on-surface">Q3 Automation Audit</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mt-0.5 md:hidden">12 Artifacts • Updated 2h ago</p>
+</div>
+</div>
+<div class="col-span-2 hidden md:flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-data-sm font-data-sm text-primary font-medium">Active</span>
+</div>
+<div class="col-span-2 hidden md:block">
+<span class="inline-block px-2 py-1 bg-surface-container-low border border-outline-variant rounded-DEFAULT text-data-sm font-data-sm text-on-surface">12</span>
+</div>
+<div class="col-span-3 hidden md:flex justify-end">
+<span class="text-data-sm font-data-sm text-on-surface-variant">2023-10-24 14:32 PST</span>
+</div>
+<!-- Mobile Status -->
+<div class="md:hidden flex items-center gap-2 mt-2 pt-2 border-t border-outline-variant/50">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-data-sm font-data-sm text-primary font-medium">Active</span>
+</div>
+</div>
+<!-- Project Row 2 -->
+<div class="group bg-white border border-outline-variant hover:border-primary/30 rounded-DEFAULT p-4 md:p-0 md:px-4 md:py-3 transition-colors cursor-pointer flex flex-col md:grid md:grid-cols-12 md:items-center gap-3 md:gap-4 relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="col-span-5 flex items-center gap-3">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface flex items-center justify-center border border-outline-variant shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">smart_toy</span>
+</div>
+<div>
+<h3 class="text-data-lg font-data-lg text-on-surface">Customer Support Bot V2</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mt-0.5 md:hidden">45 Artifacts • Updated 1d ago</p>
+</div>
+</div>
+<div class="col-span-2 hidden md:flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-data-sm font-data-sm text-primary font-medium">Active</span>
+</div>
+<div class="col-span-2 hidden md:block">
+<span class="inline-block px-2 py-1 bg-surface-container-low border border-outline-variant rounded-DEFAULT text-data-sm font-data-sm text-on-surface">45</span>
+</div>
+<div class="col-span-3 hidden md:flex justify-end">
+<span class="text-data-sm font-data-sm text-on-surface-variant">2023-10-23 09:15 PST</span>
+</div>
+<!-- Mobile Status -->
+<div class="md:hidden flex items-center gap-2 mt-2 pt-2 border-t border-outline-variant/50">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-data-sm font-data-sm text-primary font-medium">Active</span>
+</div>
+</div>
+<!-- Project Row 3 (Paused) -->
+<div class="group bg-white border border-outline-variant hover:border-outline rounded-DEFAULT p-4 md:p-0 md:px-4 md:py-3 transition-colors cursor-pointer flex flex-col md:grid md:grid-cols-12 md:items-center gap-3 md:gap-4 relative overflow-hidden opacity-75">
+<div class="col-span-5 flex items-center gap-3">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface flex items-center justify-center border border-outline-variant shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">dataset</span>
+</div>
+<div>
+<h3 class="text-data-lg font-data-lg text-on-surface">Legacy Data Migration</h3>
+<p class="text-body-md font-body-md text-on-surface-variant mt-0.5 md:hidden">104 Artifacts • Updated 1w ago</p>
+</div>
+</div>
+<div class="col-span-2 hidden md:flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<span class="text-data-sm font-data-sm text-on-surface-variant font-medium">Paused</span>
+</div>
+<div class="col-span-2 hidden md:block">
+<span class="inline-block px-2 py-1 bg-surface-container-low border border-outline-variant rounded-DEFAULT text-data-sm font-data-sm text-on-surface">104</span>
+</div>
+<div class="col-span-3 hidden md:flex justify-end">
+<span class="text-data-sm font-data-sm text-on-surface-variant">2023-10-15 16:45 PST</span>
+</div>
+<!-- Mobile Status -->
+<div class="md:hidden flex items-center gap-2 mt-2 pt-2 border-t border-outline-variant/50">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<span class="text-data-sm font-data-sm text-on-surface-variant font-medium">Paused</span>
+</div>
+</div>
+</div>
+<!-- Plan Gate Notice -->
+<div class="max-w-container-max mx-auto mt-12 mb-8">
+<div class="bg-surface-container-lowest border border-outline-variant p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-DEFAULT">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-on-surface-variant mt-0.5">info</span>
+<div>
+<p class="text-data-sm font-data-sm text-on-surface font-medium">Workspace Capacity</p>
+<p class="text-body-md font-body-md text-on-surface-variant mt-1">You are currently using 3 of unlimited projects available on your Pro+ plan.</p>
+</div>
+</div>
+<button class="text-primary hover:text-primary-fixed-dim text-data-sm font-data-sm font-medium shrink-0 transition-colors">
+                        View Plan Details
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>
