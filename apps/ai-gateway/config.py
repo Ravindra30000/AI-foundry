@@ -2,7 +2,7 @@ import os
 from dotenv import load_dotenv
 
 # Load env variables from a local .env file if it exists
-load_dotenv()
+load_dotenv(override=True)
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
 if not DATABASE_URL:

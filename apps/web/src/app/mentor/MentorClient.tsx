@@ -54,16 +54,28 @@ export function MentorClient({ userId, initialThreads }: MentorClientProps) {
   useEffect(() => {
     async function loadArtifacts() {
       try {
-        const res = await fetch('/api/assessments/start', { method: 'GET' }) // or direct query
-        // Let's query using standard REST for mock/empty state
-        setArtifacts([
-          { id: 'art_parser_01', storage_path: 'work/artifacts/parser.py' },
-          { id: 'art_spec_02', storage_path: 'work/artifacts/Data Ingestion Spec' },
-          { id: 'art_metrics_03', storage_path: 'work/artifacts/user_metrics_v2.csv' }
-        ])
+        const res = await fetch('/api/portfolios/me', { method: 'GET' })
+        if (res.ok) {
+          const data = await res.json()
+          if (data && data.artifacts && data.artifacts.length > 0) {
+            const mapped = data.artifacts.map((art: any) => ({
+              id: art.artifact_id,
+              storage_path: `work/artifacts/${art.title}`
+            }))
+            setArtifacts(mapped)
+            return
+          }
+        }
       } catch (err) {
-        console.error('Error fetching artifacts:', err)
+        console.error('Error fetching real artifacts:', err)
       }
+      
+      // Fallback to mock items (safe to select, will be passed as null)
+      setArtifacts([
+        { id: 'art_parser_01', storage_path: 'work/artifacts/parser.py' },
+        { id: 'art_spec_02', storage_path: 'work/artifacts/Data Ingestion Spec' },
+        { id: 'art_metrics_03', storage_path: 'work/artifacts/user_metrics_v2.csv' }
+      ])
     }
     loadArtifacts()
   }, [])
@@ -115,7 +127,7 @@ export function MentorClient({ userId, initialThreads }: MentorClientProps) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           title: newTitle.trim(),
-          artifact_id: selectedArtifactId || null,
+          artifact_id: (selectedArtifactId && !selectedArtifactId.startsWith('art_')) ? selectedArtifactId : null,
         }),
       })
 

@@ -103,7 +103,7 @@ AGENT_TOOLS = [
             "advice in the user's actual measured capability."
         ),
         "parameters": {
-            "type": "object",
+            "type": "OBJECT",
             "properties": {},
             "required": []
         }
@@ -115,7 +115,7 @@ AGENT_TOOLS = [
             "scores. Use this to recommend targeted improvement areas."
         ),
         "parameters": {
-            "type": "object",
+            "type": "OBJECT",
             "properties": {},
             "required": []
         }
@@ -128,7 +128,7 @@ AGENT_TOOLS = [
             "the user actually submitted."
         ),
         "parameters": {
-            "type": "object",
+            "type": "OBJECT",
             "properties": {},
             "required": []
         }
@@ -140,10 +140,10 @@ AGENT_TOOLS = [
             "next challenge they should work on for maximum capability gain."
         ),
         "parameters": {
-            "type": "object",
+            "type": "OBJECT",
             "properties": {
                 "weakest_dimension": {
-                    "type": "string",
+                    "type": "STRING",
                     "description": "The name of the weakest capability dimension."
                 }
             },
