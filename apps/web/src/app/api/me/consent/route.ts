@@ -1,6 +1,50 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/utils/supabase/server'
 
+export async function GET(req: NextRequest) {
+  try {
+    const supabase = await createClient()
+
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser()
+
+    if (authError || !user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const { data: records } = await supabase
+      .from('consent_records')
+      .select('scope, granted')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false })
+
+    const consents = {
+      telemetry: true,
+      adaptation: true,
+      graph: false,
+    }
+
+    if (records) {
+      const seen = new Set<string>()
+      for (const record of records) {
+        if (!seen.has(record.scope)) {
+          seen.add(record.scope)
+          if (record.scope === 'telemetry') consents.telemetry = record.granted
+          if (record.scope === 'adaptation') consents.adaptation = record.granted
+          if (record.scope === 'graph') consents.graph = record.granted
+        }
+      }
+    }
+
+    return NextResponse.json(consents)
+  } catch (err: any) {
+    console.error('Error in GET /api/me/consent:', err)
+    return NextResponse.json({ error: err.message || 'Internal server error' }, { status: 500 })
+  }
+}
+
 export async function POST(req: NextRequest) {
   try {
     const supabase = await createClient()

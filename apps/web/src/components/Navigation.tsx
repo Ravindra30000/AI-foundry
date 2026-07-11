@@ -24,6 +24,49 @@ export function Navigation({ handle }: NavigationProps) {
     }
   }, [])
 
+  const [unreadCount, setUnreadCount] = useState(0)
+
+  useEffect(() => {
+    // 1. Initial fetch
+    const fetchUnread = async () => {
+      try {
+        const res = await fetch('/api/notifications?limit=50')
+        if (res.ok) {
+          const json = await res.json()
+          const unreads = json.data.filter((n: any) => !n.read).length
+          setUnreadCount(unreads)
+        }
+      } catch (e) {
+        console.error('Failed to fetch unread notifications count', e)
+      }
+    }
+    fetchUnread()
+
+    // 2. SSE subscription
+    let eventSource: EventSource | null = null
+    try {
+      eventSource = new EventSource('/api/notifications/stream')
+      eventSource.onmessage = (event) => {
+        try {
+          const payload = JSON.parse(event.data)
+          if (payload.type === 'notification') {
+            setUnreadCount(prev => prev + 1)
+          }
+        } catch (e) {
+          // ignore
+        }
+      }
+    } catch (err) {
+      console.error('SSE initialization in Navigation failed', err)
+    }
+
+    return () => {
+      if (eventSource) {
+        eventSource.close()
+      }
+    }
+  }, [])
+
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark'
     setTheme(next)
@@ -51,7 +94,7 @@ export function Navigation({ handle }: NavigationProps) {
       <div className="flex items-center gap-8">
         <div className="flex items-center gap-3">
           <Logo size="sm" variant={theme === 'light' ? 'light' : 'default'} className="w-6 h-6" />
-          <span className="font-mono text-xs tracking-wider uppercase text-text-secondary font-bold">
+          <span className="font-mono text-xs tracking-wider uppercase text-text-secondary font-bold font-mono">
             AI FOUNDRY
           </span>
         </div>
@@ -102,6 +145,27 @@ export function Navigation({ handle }: NavigationProps) {
             @{handle}
           </span>
         )}
+
+        <Link
+          href="/notifications"
+          className="relative p-1.5 bg-bg-surface border border-border-primary text-text-primary hover:bg-bg-panel rounded-[6px] flex items-center justify-center transition-all cursor-pointer"
+          title="Notification Center"
+        >
+          <span className="material-symbols-outlined text-[16px] block">notifications</span>
+          {unreadCount > 0 && (
+            <span className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full text-[9px] w-4 h-4 flex items-center justify-center font-sans font-bold">
+              {unreadCount}
+            </span>
+          )}
+        </Link>
+
+        <Link
+          href="/settings"
+          className="p-1.5 bg-bg-surface border border-border-primary text-text-primary hover:bg-bg-panel rounded-[6px] flex items-center justify-center transition-all cursor-pointer mr-1"
+          title="Account Settings"
+        >
+          <span className="material-symbols-outlined text-[16px] block">settings</span>
+        </Link>
 
         <button
           onClick={toggleTheme}

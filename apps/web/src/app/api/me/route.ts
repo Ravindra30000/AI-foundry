@@ -35,6 +35,7 @@ export async function GET(req: NextRequest) {
       goals: profile?.goals || [],
       onboarding_step: profile?.onboarding_step || 'profession',
       created_at: profile?.created_at || null,
+      deletion_scheduled_at: profile?.deletion_scheduled_at || null,
       roles,
     })
   } catch (err: any) {
